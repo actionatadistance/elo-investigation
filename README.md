@@ -1,5 +1,47 @@
 # Do draws hide the size of a great chess player's edge?
 
+Magnus Carlsen's simulated rating reaches **2,963 in December 2026** if
+we ignore draws for him alone from January 2016. His [published standard
+rating](https://ratings.fide.com/profile/1503014/chart) was **2,804**.
+The replay keeps the opponents, their event ratings and every game result
+fixed. It starts at 2,844 and peaks at **3,031 in September 2022**.
+
+## What if a draw counted less?
+
+These are monthly replays of 512 games, including 194 wins, 287 draws and
+31 losses. The weight scales how much a draw changes Carlsen's rating. A win
+or loss always counts in full.
+
+| Draw weight | December 2025 | December 2026 | Peak in replay |
+|--:|--:|--:|--:|
+| 100% (normal) | 2,840 | 2,804 | 2,882 |
+| 75% | 2,858 | 2,822 | 2,896 |
+| 50% | 2,885 | 2,848 | 2,917 |
+| 25% | 2,929 | 2,892 | 2,962 |
+| 0% | 3,001 | 2,963 | 3,031 |
+
+The result depends on when the experiment begins. Start on the January 2024
+list at 2,830 and the 62 games since then only get him to **2,836** with
+draws ignored. Also, the December 2026 list includes 11 games of
+45 minutes plus 30 seconds per move that FIDE rated as standard. Stop
+before that event and the comparison is **2,970 vs 2,823**.
+
+**What rating fits his results across the whole decade?**
+Fit one constant rating to Carlsen's 186 wins and 25 losses in 2016–2025,
+against the opponents he actually beat or lost to, and the result is
+**3,049**. Count all 273 draws as well and it is **2,846**. Extending
+the fit through December 2026 gives **3,018** and **2,839** respectively.
+A constant performance estimate ignores the order of the games. A monthly
+replay starts from an actual rating and adjusts after each list.
+
+All these estimates keep other players on the ordinary FIDE scale.
+The experiment can quantify how much draws narrow the gap in points.
+It cannot identify a unique underlying strength, reconstruct a world
+where every game must end in a win or loss, or say how the entire
+rating pool would change under new rules.
+
+## Carlsen against elite opposition in 2016–2025
+
 Against opponents rated 2700 or higher, Magnus Carlsen won **93 of 112
 decisive games** in the 2016–2025 sample. He also drew 225 games. That gives
 him **83.0% of the decisive games** and **60.98% of all available points**.
@@ -9,7 +51,7 @@ points across those 337 games. Carlsen scored 205.5. The point total came
 remarkably close to the forecast, even though he won almost five games for
 every one he lost.
 
-## What changes as the opposition gets stronger?
+### What changes as the opposition gets stronger?
 
 Each row includes every opponent at or above the indicated rating, so the
 groups overlap. The last two columns compare points per game.
@@ -68,10 +110,16 @@ dominance from a better forecast.
 
 ## Reproduce the results
 
-Use Python 3.10 or newer. The [484-game sample](data/carlsen.csv) is included.
+Use Python 3.10 or newer. The [484-game sample](data/carlsen.csv) and
+[28 additional games](data/carlsen_2026.csv) are included.
 The analysis and tests run offline with the standard library.
 
 ```sh
+python3 counterfactual.py                # Ignore draws from January 2016
+python3 counterfactual.py --through 2025-12
+python3 counterfactual.py --draw-weight 0.5
+python3 counterfactual.py --start-year 2024
+python3 counterfactual.py --history       # CSV, one row per active list
 python3 analyze.py                       # 2700+ opponents, split by color
 python3 analyze.py --min-rating 0        # all opponents
 python3 analyze.py --min-rating 2800
@@ -81,6 +129,6 @@ python3 analyze.py --event 205801        # 2018 world championship, classical on
 python3 -m unittest -v
 ```
 
-Filters combine with the default 2700 minimum. `Δ pts` is the difference
+`analyze.py` covers 2016–2025. Its filters combine with the default 2700 minimum. `Δ pts` is the difference
 between actual and expected tournament points. See the
-[data notes](data/README.md) for sources, checks and how to rebuild the CSV.
+[data notes](data/README.md) for the calculation, sources, rounding check and how to rebuild the CSV.

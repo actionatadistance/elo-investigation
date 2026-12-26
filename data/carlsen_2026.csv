@@ -1,0 +1,29 @@
+period,event_id,event_start,rating,opponent,opponent_rating_used,capped,color,score,expected
+2026-06-01,sigeman,2026-05-01,2840,"Erigaisi, Arjun",2751,0,white,0.50,0.62
+2026-06-01,sigeman,2026-05-01,2840,"Grandelius, Nils",2662,0,black,1.00,0.73
+2026-06-01,sigeman,2026-05-01,2840,"Abdusattorov, Nodirbek",2780,0,white,0.50,0.58
+2026-06-01,sigeman,2026-05-01,2840,"Van Foreest, Jorden",2735,0,black,0.00,0.64
+2026-06-01,sigeman,2026-05-01,2840,"Zhu, Jiner",2546,0,white,1.00,0.85
+2026-06-01,sigeman,2026-05-01,2840,"Woodward, Andy",2635,0,black,1.00,0.76
+2026-06-01,sigeman,2026-05-01,2840,"Erdogmus, Yagiz Kaan",2708,0,white,1.00,0.68
+2026-07-01,478622,2026-05-25,2840,"Firouzja, Alireza",2759,0,black,0.00,0.61
+2026-07-01,478622,2026-05-25,2840,"Keymer, Vincent",2759,0,white,0.50,0.61
+2026-07-01,478622,2026-05-25,2840,"Praggnanandhaa, R",2733,0,black,0.00,0.65
+2026-07-01,478622,2026-05-25,2840,"Gukesh, D",2732,0,black,1.00,0.65
+2026-07-01,478622,2026-05-25,2840,"So, Wesley",2754,0,white,0.00,0.62
+2026-07-01,478622,2026-05-25,2840,"Firouzja, Alireza",2759,0,white,1.00,0.61
+2026-07-01,478622,2026-05-25,2840,"Keymer, Vincent",2759,0,black,0.50,0.61
+2026-07-01,478622,2026-05-25,2840,"Praggnanandhaa, R",2733,0,white,0.00,0.65
+2026-07-01,478622,2026-05-25,2840,"So, Wesley",2754,0,black,0.50,0.62
+2026-07-01,478622,2026-05-25,2840,"Gukesh, D",2732,0,white,1.00,0.65
+2026-12-01,total-c,2026-11-11,2823,"Giri, Anish",2747,0,black,0.50,0.60
+2026-12-01,total-c,2026-11-11,2823,"Giri, Anish",2747,0,white,0.50,0.60
+2026-12-01,total-c,2026-11-11,2823,"Mishra, Abhimanyu",2644,0,white,0.50,0.73
+2026-12-01,total-c,2026-11-11,2823,"Mishra, Abhimanyu",2644,0,black,0.50,0.73
+2026-12-01,total-c,2026-11-11,2823,"Martirosyan, Haik M.",2669,0,black,0.00,0.71
+2026-12-01,total-c,2026-11-11,2823,"Martirosyan, Haik M.",2669,0,white,0.50,0.71
+2026-12-01,total-c,2026-11-11,2823,"Mamedyarov, Shakhriyar",2709,0,white,0.50,0.66
+2026-12-01,total-c,2026-11-11,2823,"Mamedyarov, Shakhriyar",2709,0,black,0.50,0.66
+2026-12-01,total-c,2026-11-11,2823,"Nepomniachtchi, Ian",2719,0,black,0.50,0.64
+2026-12-01,total-c,2026-11-11,2823,"Nepomniachtchi, Ian",2719,0,white,0.50,0.64
+2026-12-01,total-ko,2026-11-17,2823,"Artemiev, Vladislav",2653,0,white,1.00,0.72
