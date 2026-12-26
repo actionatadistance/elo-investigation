@@ -1,12 +1,10 @@
 """Compare actual points, expected points and wins in decisive classical games."""
 
 import argparse
-import csv
 from dataclasses import dataclass
 from decimal import Decimal
-from pathlib import Path
 
-SAMPLE = Path(__file__).resolve().parent / "data" / "carlsen.csv"
+from counterfactual import game_records
 
 
 @dataclass(frozen=True)
@@ -46,9 +44,14 @@ def summarize(games):
     return Summary(scores.count(1), scores.count(0.5), scores.count(0), sum(expected))
 
 
-def load_games():
-    with SAMPLE.open(encoding="utf-8", newline="") as file:
-        return list(csv.DictReader(file))
+def load_games(start=2016, end=2025, min_rating=0, gap=None):
+    return [
+        g
+        for g in game_records()
+        if start <= int(g["event_start"][:4]) <= end
+        and g["opponent_rating"] >= min_rating
+        and (gap is None or gap[0] <= int(g["rating"]) - g["opponent_rating"] <= gap[1])
+    ]
 
 
 def print_row(label, games):
@@ -76,15 +79,35 @@ def main():
     )
     parser.add_argument("--opponent", help="Match part of the opponent's name")
     parser.add_argument("--event", help="Filter by FIDE event ID")
-    parser.add_argument("--year", type=int, help="Filter by event start year")
+    dates = parser.add_mutually_exclusive_group()
+    dates.add_argument("--year", type=int, help="Filter by event start year")
+    dates.add_argument(
+        "--years",
+        type=int,
+        nargs=2,
+        metavar=("FIRST", "LAST"),
+        help="Inclusive event years (default 2016 2025)",
+    )
+    parser.add_argument(
+        "--gap",
+        type=int,
+        nargs=2,
+        metavar=("MIN", "MAX"),
+        help="Carlsen's rating minus his opponent's",
+    )
     args = parser.parse_args()
+    first, last = (
+        (args.year, args.year) if args.year is not None else args.years or (2016, 2025)
+    )
+    if not 2016 <= first <= last <= 2026:
+        parser.error("choose event years between 2016 and 2026")
+    if args.gap and args.gap[0] > args.gap[1]:
+        parser.error("the minimum gap must be no larger than the maximum")
 
     games = [
         g
-        for g in load_games()
-        if int(g["opponent_rating_used"]) >= args.min_rating
-        and (args.event is None or g["event_id"] == args.event)
-        and (args.year is None or int(g["event_start"][:4]) == args.year)
+        for g in load_games(first, last, args.min_rating, args.gap)
+        if (args.event is None or g["event_id"] == args.event)
         and (not args.opponent or args.opponent.casefold() in g["opponent"].casefold())
     ]
     if not games:
@@ -92,7 +115,9 @@ def main():
             "No matching games. Try a lower --min-rating or a different filter."
         )
 
-    filters = ["Carlsen", str(args.year or "2016–2025")]
+    filters = ["Carlsen", str(first) if first == last else f"{first}–{last}"]
+    if args.gap:
+        filters.append(f"rating gap {args.gap[0]} to {args.gap[1]}")
     if args.min_rating:
         filters.append(f"opponents rated {args.min_rating}+")
     if args.opponent:

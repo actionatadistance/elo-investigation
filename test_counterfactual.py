@@ -72,6 +72,11 @@ class ReplayTests(unittest.TestCase):
         sample = load_sample()
         reported = list(rows("carlsen.csv")) + list(rows("carlsen_2026.csv"))
         self.assertEqual(len(sample), 512)
+        self.assertEqual(len({g.event for g in sample}), 62)
+        self.assertEqual(
+            {g.event for g in sample if g.start.startswith("2026")},
+            {"464445", "478622", "504998", "505880"},
+        )
         self.assertEqual(
             Counter(g.period for g in sample),
             {r["period"]: int(r["games"]) for r in rows("published.csv")},

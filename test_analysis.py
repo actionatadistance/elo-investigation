@@ -49,6 +49,15 @@ class SampleTests(unittest.TestCase):
         self.assertEqual(sum(g["color"] == "white" for g in games), 169)
         self.assertFalse(any(int(g["capped"]) for g in games))
 
+    def test_filter_on_rating_advantage_and_event_years(self):
+        earlier = load_games(2016, 2023, 2600, (75, 124))
+        recent = load_games(2024, 2026, 2600, (75, 124))
+        self.assertEqual(summarize(earlier), Summary(47, 89, 8, Decimal("91.36")))
+        self.assertEqual(summarize(recent), Summary(5, 16, 6, Decimal("16.92")))
+        self.assertEqual(sum(g["color"] == "white" for g in earlier), 72)
+        self.assertTrue(all(g["capped"] == "0" for g in load_games(gap=(400, 400))))
+        self.assertEqual(len(load_games(gap=(600, 900))), 2)
+
     def test_classical_world_championship_2018(self):
         match = summarize(g for g in load_games() if g["event_id"] == "205801")
         self.assertEqual(match, Summary(0, 12, 0, Decimal("6.00")))

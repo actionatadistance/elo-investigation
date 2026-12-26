@@ -71,7 +71,7 @@ def parse_period(period, page, game_count):
     for event in page.split("/report.phtml?event=")[1:]:
         event_id = int(event.split("&", 1)[0])
         start, end = re.findall(r'dates_span">([\d-]+)', event)
-        if not "2016-01-01" <= start <= end <= "2025-12-31":
+        if not "2016-01-01" <= start <= end < period <= "2026-12-01":
             raise ValueError(f"Check the date range for event {event_id}")
         rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", event, re.DOTALL)
         summary = cells(rows[1])
@@ -122,18 +122,27 @@ def collect():
         f"/profile/{PLAYER}/chart",
         post=True,
     )
-    # February 2016 through January 2026 rating lists, including inactive months.
-    counts = {}
+    # Every list after our starting rating up to and including December 2026.
+    periods = {}
     for record in json.loads(chart):
         period = datetime.strptime(record["date_2"], "%Y-%b").date().isoformat()
-        if "2016-02-01" <= period <= "2026-01-01":
-            counts[period] = int(record["period_games"])
-    if len(counts) != 120:
-        raise ValueError(f"Expected 120 monthly lists, found {len(counts)}")
+        if "2016-02-01" <= period <= "2026-12-01":
+            periods[period] = {
+                "period": period,
+                "games": int(record["period_games"]),
+                "published": int(record["rating"]),
+            }
+    if len(periods) != 131:
+        raise ValueError(
+            f"Expected 131 monthly lists, found {len(periods)}. Check the cached chart."
+        )
 
     games = []
-    for period, count in sorted(counts.items()):
+    active = []
+    for period, row in sorted(periods.items()):
+        count = row["games"]
         if count:
+            active.append(row)
             print(f"Checking {period} (games reported: {count})", file=sys.stderr)
             page = fetch(
                 f"{period}.html",
@@ -141,14 +150,20 @@ def collect():
                 f"/calculations.phtml?id_number={PLAYER}&period={period}&rating=0",
             )
             games.extend(parse_period(period, page, count))
-    return games
+    return games, active
+
+
+def write_csv(name, records):
+    output = DATA / name
+    with output.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=records[0].keys(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(records)
+    print(f"Wrote {len(records)} rows to {output}")
 
 
 if __name__ == "__main__":
-    games = collect()
-    output = DATA / "carlsen.csv"
-    with output.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=games[0].keys(), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(games)
-    print(f"Wrote {len(games)} games to {output}")
+    games, lists = collect()
+    write_csv("carlsen.csv", [g for g in games if g["event_start"] < "2026"])
+    write_csv("carlsen_2026.csv", [g for g in games if g["event_start"] >= "2026"])
+    write_csv("published.csv", lists)

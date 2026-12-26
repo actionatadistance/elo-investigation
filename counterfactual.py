@@ -82,27 +82,31 @@ def rows(filename):
         yield from csv.DictReader(source)
 
 
-def load_sample():
+def game_records():
+    """Use the published opponent ratings for both filtering and replay."""
     restored = {
         (g["event_id"], g["opponent"]): int(g["opponent_rating"])
         for g in rows("uncapped.csv")
     }
-    games = []
     for name in ("carlsen.csv", "carlsen_2026.csv"):
         for g in rows(name):
             opponent = int(g["opponent_rating_used"])
             if g["capped"] == "1":
                 opponent = restored[g["event_id"], g["opponent"]]
-            games.append(
-                Game(
-                    g["period"],
-                    g["event_id"],
-                    g["event_start"],
-                    opponent,
-                    float(g["score"]),
-                )
-            )
-    return games
+            yield g | {"opponent_rating": opponent}
+
+
+def load_sample():
+    return [
+        Game(
+            g["period"],
+            g["event_id"],
+            g["event_start"],
+            g["opponent_rating"],
+            float(g["score"]),
+        )
+        for g in game_records()
+    ]
 
 
 def published_ratings():
