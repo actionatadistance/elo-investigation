@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-labelledby="title desc">
+<title id="title">Carlsen’s rating under different draw weights</title>
+<desc id="desc">The published rating ends at 2,804. Giving draws half the influence gives 2,848. Ignoring draws gives 2,963.</desc>
+<rect width="1000" height="430" rx="14" fill="#f7f9fb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32.0" y="43.0" fill="#162b42" font-size="25" font-weight="700" text-anchor="start">Carlsen’s rating under different draw weights</text>
+<text x="32.0" y="72.0" fill="#465e74" font-size="17" font-weight="400" text-anchor="start">512 games  ·  January 2016 to December 2026  ·  Opponent ratings held fixed</text>
+<text x="80.0" y="382.0" fill="#465e74" font-size="16" font-weight="400" text-anchor="end">2,800</text>
+<path d="M94 377.0 H768" stroke="#d6dfe7"/>
+<text x="80.0" y="330.5" fill="#465e74" font-size="16" font-weight="400" text-anchor="end">2,850</text>
+<path d="M94 325.5 H768" stroke="#d6dfe7"/>
+<text x="80.0" y="279.0" fill="#465e74" font-size="16" font-weight="400" text-anchor="end">2,900</text>
+<path d="M94 274.0 H768" stroke="#d6dfe7"/>
+<text x="80.0" y="227.5" fill="#465e74" font-size="16" font-weight="400" text-anchor="end">2,950</text>
+<path d="M94 222.5 H768" stroke="#d6dfe7"/>
+<text x="80.0" y="176.0" fill="#465e74" font-size="16" font-weight="400" text-anchor="end">3,000</text>
+<path d="M94 171.0 H768" stroke="#d6dfe7"/>
+<text x="80.0" y="124.5" fill="#465e74" font-size="16" font-weight="400" text-anchor="end">3,050</text>
+<path d="M94 119.5 H768" stroke="#d6dfe7"/>
+<text x="94.0" y="410.0" fill="#465e74" font-size="16" font-weight="400" text-anchor="middle">2016</text>
+<text x="217.5" y="410.0" fill="#465e74" font-size="16" font-weight="400" text-anchor="middle">2018</text>
+<text x="341.0" y="410.0" fill="#465e74" font-size="16" font-weight="400" text-anchor="middle">2020</text>
+<text x="464.4" y="410.0" fill="#465e74" font-size="16" font-weight="400" text-anchor="middle">2022</text>
+<text x="587.9" y="410.0" fill="#465e74" font-size="16" font-weight="400" text-anchor="middle">2024</text>
+<text x="711.4" y="410.0" fill="#465e74" font-size="16" font-weight="400" text-anchor="middle">2026</text>
+<path d="M94 331.7 H94.0 V331.7 H104.3 V315.2 H119.7 V307.0 H130.0 V298.7 H140.3 V290.5 H150.6 V293.6 H160.9 V288.4 H176.3 V286.4 H186.6 V295.6 H196.9 V290.5 H202.0 V292.5 H207.2 V279.1 H217.5 V280.2 H222.6 V266.8 H238.1 V253.4 H248.4 V253.4 H258.6 V247.2 H268.9 V246.2 H274.1 V246.2 H284.4 V232.8 H299.8 V218.4 H304.9 V206.0 H310.1 V200.9 H315.2 V187.5 H320.4 V182.3 H330.7 V177.2 H335.8 V175.1 H341.0 V173.1 H346.1 V167.9 H356.4 V166.9 H392.4 V175.1 H413.0 V178.2 H443.9 V167.9 H449.0 V166.9 H459.3 V165.8 H464.4 V156.6 H474.7 V147.3 H495.3 V142.2 H505.6 V139.1 H510.7 V146.3 H515.9 V142.2 H531.3 V151.4 H541.6 V149.4 H557.1 V157.6 H567.3 V157.6 H577.6 V170.0 H582.8 V165.8 H618.8 V167.9 H634.2 V172.0 H654.8 V171.0 H665.1 V168.9 H680.5 V170.0 H706.3 V170.0 H737.1 V174.1 H742.3 V201.9 H768.0 V209.1" fill="none" stroke="#007563" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="768" cy="209.1" r="5" fill="#007563"/>
+<text x="785.0" y="215.1" fill="#007563" font-size="19" font-weight="700" text-anchor="start">2,963</text>
+<text x="845.0" y="215.1" fill="#007563" font-size="17" font-weight="400" text-anchor="start">Ignore draws</text>
+<path d="M94 331.7 H94.0 V331.7 H104.3 V320.4 H119.7 V314.2 H130.0 V309.0 H140.3 V308.0 H150.6 V317.3 H160.9 V317.3 H176.3 V320.4 H186.6 V330.6 H196.9 V325.5 H202.0 V326.5 H207.2 V314.2 H217.5 V317.3 H222.6 V307.0 H238.1 V301.8 H248.4 V303.9 H258.6 V303.9 H268.9 V305.9 H274.1 V309.0 H284.4 V298.7 H299.8 V283.3 H304.9 V269.9 H310.1 V269.9 H315.2 V258.6 H320.4 V260.6 H330.7 V261.6 H335.8 V259.6 H341.0 V259.6 H346.1 V263.7 H356.4 V262.7 H392.4 V266.8 H413.0 V278.1 H443.9 V269.9 H449.0 V270.9 H459.3 V269.9 H464.4 V261.6 H474.7 V258.6 H495.3 V256.5 H505.6 V256.5 H510.7 V262.7 H515.9 V259.6 H531.3 V268.9 H541.6 V267.8 H557.1 V284.3 H567.3 V282.2 H577.6 V293.6 H582.8 V291.5 H618.8 V292.5 H634.2 V294.6 H654.8 V293.6 H665.1 V290.5 H680.5 V290.5 H706.3 V289.4 H737.1 V290.5 H742.3 V312.1 H768.0 V327.6" fill="none" stroke="#b4462c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="768" cy="327.6" r="5" fill="#b4462c"/>
+<text x="785.0" y="333.6" fill="#b4462c" font-size="19" font-weight="700" text-anchor="start">2,848</text>
+<text x="845.0" y="333.6" fill="#b4462c" font-size="17" font-weight="400" text-anchor="start">Half weight</text>
+<path d="M94 331.7 H94.0 V331.7 H104.3 V324.5 H119.7 V320.4 H130.0 V318.3 H140.3 V322.4 H150.6 V335.8 H160.9 V337.9 H176.3 V344.0 H186.6 V354.3 H196.9 V349.2 H202.0 V350.2 H207.2 V338.9 H217.5 V342.0 H222.6 V332.7 H238.1 V332.7 H248.4 V333.7 H258.6 V336.8 H268.9 V340.9 H274.1 V340.9 H284.4 V330.6 H299.8 V314.2 H304.9 V299.8 H310.1 V302.8 H315.2 V292.5 H320.4 V298.7 H330.7 V304.9 H335.8 V302.8 H341.0 V302.8 H346.1 V313.1 H356.4 V312.1 H392.4 V313.1 H413.0 V328.6 H443.9 V320.4 H449.0 V320.4 H459.3 V319.3 H464.4 V310.1 H474.7 V311.1 H495.3 V311.1 H505.6 V314.2 H510.7 V319.3 H515.9 V316.2 H531.3 V323.4 H541.6 V322.4 H557.1 V340.9 H567.3 V336.8 H577.6 V347.1 H582.8 V346.1 H618.8 V344.0 H634.2 V345.1 H654.8 V343.0 H665.1 V338.9 H680.5 V336.8 H706.3 V335.8 H737.1 V334.8 H742.3 V353.3 H768.0 V372.9" fill="none" stroke="#365da0" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="768" cy="372.9" r="5" fill="#365da0"/>
+<text x="785.0" y="378.9" fill="#365da0" font-size="19" font-weight="700" text-anchor="start">2,804</text>
+<text x="845.0" y="378.9" fill="#365da0" font-size="17" font-weight="400" text-anchor="start">Published</text>
+<circle cx="505.6" cy="139.1" r="5" fill="#007563"/>
+<text x="505.6" y="110.1" fill="#007563" font-size="16" font-weight="700" text-anchor="middle">3,031 peak  ·  Sep 2022</text>
+</g>
+</svg>

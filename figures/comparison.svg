@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-labelledby="title desc">
+<title id="title">What a 100-point advantage looks like at different levels</title>
+<desc id="desc">Draw rates rise from 37.5% to 56.4%. The favorite’s share of decisive games rises from 66.6% to 74.1%, while point share stays near 60%.</desc>
+<rect width="1000" height="430" rx="14" fill="#f7f9fb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32.0" y="43.0" fill="#162b42" font-size="25" font-weight="700" text-anchor="start">What a 100-point advantage looks like at different levels</text>
+<text x="32.0" y="72.0" fill="#465e74" font-size="17" font-weight="400" text-anchor="start">Results for the favorite, giving every rating gap from 75 to 124 equal weight for each color.</text>
+<text x="32.0" y="118.0" fill="#465e74" font-size="16" font-weight="700" text-anchor="start">Opponent</text>
+<text x="175.0" y="118.0" fill="#007563" font-size="16" font-weight="700" text-anchor="start">Win</text>
+<text x="379.0" y="118.0" fill="#465e74" font-size="16" font-weight="700" text-anchor="start">Draw</text>
+<text x="644.0" y="118.0" fill="#b4462c" font-size="16" font-weight="700" text-anchor="start">Loss</text>
+<text x="778.0" y="118.0" fill="#465e74" font-size="16" font-weight="700" text-anchor="middle">Points</text>
+<text x="902.0" y="118.0" fill="#465e74" font-size="16" font-weight="700" text-anchor="middle">Won if decisive</text>
+<text x="32.0" y="148.0" fill="#162b42" font-size="18" font-weight="700" text-anchor="start">2000–2199</text>
+<text x="32.0" y="168.0" fill="#465e74" font-size="14" font-weight="400" text-anchor="start">14,049 games</text>
+<rect x="161.0" y="132" width="228.3" height="40" fill="#007563"/>
+<text x="275.1" y="158.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">41.7%</text>
+<rect x="389.3" y="132" width="205.4" height="40" fill="#dce5ee"/>
+<text x="492.0" y="158.0" fill="#162b42" font-size="16" font-weight="700" text-anchor="middle">37.5%</text>
+<rect x="594.7" y="132" width="114.3" height="40" fill="#b4462c"/>
+<text x="651.9" y="158.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">20.9%</text>
+<text x="778.0" y="158.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">60.4%</text>
+<text x="902.0" y="158.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">66.6%</text>
+<text x="32.0" y="201.0" fill="#162b42" font-size="18" font-weight="700" text-anchor="start">2200–2399</text>
+<text x="32.0" y="221.0" fill="#465e74" font-size="14" font-weight="400" text-anchor="start">17,110 games</text>
+<rect x="161.0" y="185" width="216.8" height="40" fill="#007563"/>
+<text x="269.4" y="211.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">39.6%</text>
+<rect x="377.8" y="185" width="240.7" height="40" fill="#dce5ee"/>
+<text x="498.1" y="211.0" fill="#162b42" font-size="16" font-weight="700" text-anchor="middle">43.9%</text>
+<rect x="618.5" y="185" width="90.5" height="40" fill="#b4462c"/>
+<text x="663.7" y="211.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">16.5%</text>
+<text x="778.0" y="211.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">61.5%</text>
+<text x="902.0" y="211.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">70.5%</text>
+<text x="32.0" y="254.0" fill="#162b42" font-size="18" font-weight="700" text-anchor="start">2400–2499</text>
+<text x="32.0" y="274.0" fill="#465e74" font-size="14" font-weight="400" text-anchor="start">5,970 games</text>
+<rect x="161.0" y="238" width="191.2" height="40" fill="#007563"/>
+<text x="256.6" y="264.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">34.9%</text>
+<rect x="352.2" y="238" width="280.0" height="40" fill="#dce5ee"/>
+<text x="492.2" y="264.0" fill="#162b42" font-size="16" font-weight="700" text-anchor="middle">51.1%</text>
+<rect x="632.2" y="238" width="76.8" height="40" fill="#b4462c"/>
+<text x="670.6" y="264.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">14.0%</text>
+<text x="778.0" y="264.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">60.4%</text>
+<text x="902.0" y="264.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">71.3%</text>
+<text x="32.0" y="307.0" fill="#162b42" font-size="18" font-weight="700" text-anchor="start">2500–2599</text>
+<text x="32.0" y="327.0" fill="#465e74" font-size="14" font-weight="400" text-anchor="start">2,488 games</text>
+<rect x="161.0" y="291" width="172.6" height="40" fill="#007563"/>
+<text x="247.3" y="317.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">31.5%</text>
+<rect x="333.6" y="291" width="317.1" height="40" fill="#dce5ee"/>
+<text x="492.2" y="317.0" fill="#162b42" font-size="16" font-weight="700" text-anchor="middle">57.9%</text>
+<rect x="650.7" y="291" width="58.3" height="40" fill="#b4462c"/>
+<text x="679.9" y="317.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">10.6%</text>
+<text x="778.0" y="317.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">60.4%</text>
+<text x="902.0" y="317.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">74.8%</text>
+<text x="32.0" y="360.0" fill="#162b42" font-size="18" font-weight="700" text-anchor="start">2600+</text>
+<text x="32.0" y="380.0" fill="#465e74" font-size="14" font-weight="400" text-anchor="start">789 games</text>
+<rect x="161.0" y="344" width="177.0" height="40" fill="#007563"/>
+<text x="249.5" y="370.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">32.3%</text>
+<rect x="338.0" y="344" width="308.9" height="40" fill="#dce5ee"/>
+<text x="492.5" y="370.0" fill="#162b42" font-size="16" font-weight="700" text-anchor="middle">56.4%</text>
+<rect x="647.0" y="344" width="62.0" height="40" fill="#b4462c"/>
+<text x="678.0" y="370.0" fill="white" font-size="16" font-weight="700" text-anchor="middle">11.3%</text>
+<text x="778.0" y="370.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">60.5%</text>
+<text x="902.0" y="370.0" fill="#162b42" font-size="19" font-weight="700" text-anchor="middle">74.1%</text>
+<text x="32.0" y="409.0" fill="#465e74" font-size="15" font-weight="400" text-anchor="start">40,406 games  ·  Lichess broadcasts (CC BY-SA 4.0) and FIDE standard rating lists  ·  2024–26</text>
+</g>
+</svg>

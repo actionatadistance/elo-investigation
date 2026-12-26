@@ -1,9 +1,10 @@
 # Carlsen sample
 
-[carlsen.csv](carlsen.csv) contains one row per game from Magnus Carlsen's
+[carlsen.csv](carlsen.csv) and [carlsen_2026.csv](carlsen_2026.csv)
+contain one row per game from Magnus Carlsen's
 [FIDE standard rating calculations](https://ratings.fide.com/profile/1503014/calculations).
-The sample covers 58 events in 2016–2025. The source was retrieved on
-26 December 2026. No rapid, blitz or Armageddon results are included.
+There are 58 events in 2016–2025 and four in 2026. The reports were
+retrieved on 26 December 2026. No rapid, blitz or Armageddon results are included.
 
 ## Reading the rows
 
@@ -27,7 +28,7 @@ The [400-point rule in 2022](https://handbook.fide.com/chapter/B022022)
 limited the adjustment to one game per tournament. The
 [regulations from March 2024](https://handbook.fide.com/chapter/B022024)
 changed it again. Preserving the calculation for each game avoids applying
-one rule retrospectively. The 484 expected scores were checked against
+one rule retrospectively. All 512 expected scores were checked against
 table 8.1.2 using the rating differences displayed in the reports.
 
 ## Rebuild from FIDE
@@ -37,24 +38,27 @@ needs network access on the first run. It uses the same public data as the
 [FIDE rating chart](https://ratings.fide.com/profile/1503014/chart) and
 individual reports. Raw responses are cached in the ignored `data/raw/`
 directory. If FIDE returns an empty page, the importer retries. If it stops,
-run the same command later to resume. The CSV is left intact if a report
+run the same command later to resume. The CSVs are left intact if a report
 is missing. Use a fresh checkout to fetch a new copy.
 
-The importer checks all 120 monthly lists from February 2016 through January
-2026, then reads the 52 periods with standard games. The January 2016 list
-covers December 2015 events and the January 2026 list has no standard games.
-The importer checks event dates, game counts, point totals and the sum of
-each event's unscaled changes before writing the CSV. It also compares each
-period's game count with the chart. FIDE can change its page layout, so the
-committed CSV is the input for the published results.
+The importer checks 131 monthly lists from February 2016 through December
+2026, then reads the 55 periods with standard games. The January 2016 list
+covers December 2015 events. The importer checks event dates, game counts,
+point totals and the sum of each event's unscaled changes. It also compares
+each period's game count with the chart. It writes both game files and
+[published.csv](published.csv). The games are split by event year to keep
+the original decade available. The committed files allow the analysis to
+run even if FIDE changes its site.
 
 ## The 2026 extension
 
-[carlsen_2026.csv](carlsen_2026.csv) adds the 28 standard games on the
-June, July and December 2026 lists. It uses game headers from Mark Crowther's
-*The Week in Chess*. FIDE's individual reports were unavailable for this
-extension. The game counts and new ratings can be checked on
-[Carlsen's FIDE chart](https://ratings.fide.com/profile/1503014/chart).
+The 28 standard games come from the
+[June](https://ratings.fide.com/calculations.phtml?id_number=1503014&period=2026-06-01&rating=0),
+[July](https://ratings.fide.com/calculations.phtml?id_number=1503014&period=2026-07-01&rating=0)
+and [December](https://ratings.fide.com/calculations.phtml?id_number=1503014&period=2026-12-01&rating=0)
+calculation reports. All opponents, colors, ratings and results also
+match an independent reconstruction from Mark Crowther's *The Week in
+Chess* tournament files linked below.
 The starting ratings agree with the official
 [May](https://ratings.fide.com/download/standard_may26frl.zip) and
 [November](https://ratings.fide.com/download/standard_nov26frl.zip) lists.
@@ -77,7 +81,8 @@ and the game against Artemiev in [knockout round 2.31](https://theweekinchess.co
 The other three classical results in the knockout file have either no moves
 or just White's first move. Exclude those [forfeits](https://www.fide.com/anish-giri-and-alireza-firouzja-reach-total-chess-final/),
 blitz, rapid and tiebreaks. This selection reproduces the December list.
-`sigeman`, `total-c` and `total-ko` are local labels.
+FIDE event IDs are 464445 for Sigeman, 478622 for Norway, 504998 for
+the Budapest group and 505880 for the knockout.
 
 ## Replaying the lists
 
@@ -121,3 +126,11 @@ zero draw weight it fits the share of wins **conditional on a decisive
 result**. No decisive games give no estimate. All wins or all losses give
 no finite solution. The resulting number is on a different scale from a
 rating for points in all games.
+
+## Other public samples
+
+See the [broader study](../STUDY.md) for data sources, filtering and
+reproduction of [broadcasts.csv.gz](broadcasts.csv.gz) and
+[online.csv.gz](online.csv.gz). The broadcast sample uses
+[Lichess broadcasts](https://database.lichess.org/#broadcasts) by Lichess
+and contributors, adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

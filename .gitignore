@@ -7,6 +7,7 @@ __pycache__/
 
 # Keep raw downloads and local configuration out of the public repo
 data/raw/
+data/*.csv.tmp
 .env
 .env.*
 .DS_Store
