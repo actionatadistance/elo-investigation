@@ -1,0 +1,12 @@
+# Local analysis and environments
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Keep raw downloads and local configuration out of the public repo
+data/raw/
+.env
+.env.*
+.DS_Store
