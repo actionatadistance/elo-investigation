@@ -43,12 +43,18 @@ legend {padding:0; margin-bottom:5px}
 #player {font-size:clamp(17px,1.6vw,22px); letter-spacing:-.5px; max-width:100%; padding:5px 8px; margin-left:-8px; border-color:transparent}
 #player:hover {border-color:var(--rule)}
 #month {border-radius:6px; color:var(--ink); font-weight:700; font-size:15px}
-.metrics {display:grid; grid-template-columns:1fr 1fr .75fr; margin:20px 0 5px; gap:8px}
+.metrics {display:grid; grid-template-columns:1fr 1fr .75fr; margin:15px 0 12px; gap:8px}
 .metrics div:nth-child(n+2) {border-left:1px solid var(--rule); padding-left:clamp(10px,1.7vw,29px)}
 .metrics span {font-size:13px; display:flex; align-items:center; gap:7px; font-weight:600}
 .metrics b {display:block; font-size:clamp(28px,3.2vw,44px); letter-spacing:-1.4px; line-height:1.25}
-.metrics .line::before {content:""; width:18px; border-top:3px solid currentColor; display:inline-block}
-.metrics .line.published::before {border-top-style:dashed}
+.line::before {content:""; width:18px; border-top:3px solid currentColor; display:inline-block}
+.line.published::before {border-top-style:dashed}
+.chart-nav {border-top:1px solid var(--rule); padding-top:12px}
+.chart-nav button {min-height:30px; padding:4px 9px; font-size:13px}
+.chart-nav .hint {font-size:12px}
+.chart-nav small {display:flex; gap:14px; flex-wrap:wrap}
+.chart-nav small span {display:flex; gap:6px; align-items:center; font-weight:600}
+.chart-nav small[hidden],.comparing .metrics .line::before {display:none}
 .published {color:var(--blue)}
 .simulated,.up {color:var(--teal)}
 .down {color:var(--down)}
@@ -102,7 +108,8 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
   .choices button {font-size:13px; padding-inline:8px}
   .metrics span {font-size:12px; gap:4px}
   .metrics b {font-size:28px}
-  .metrics .line::before {width:11px}
+  .line::before {width:11px}
+  .chart-nav small {gap:8px}
   .metrics div:nth-child(n+2) {padding-left:8px}
   .metrics {margin-top:10px}
   #month {font-size:13px}
@@ -154,6 +161,17 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
         <div class="simulated"><span class="line">Simulated</span><b id="sim"></b></div>
         <div><span>Gap</span><b id="gap"></b></div>
       </div>
+      <div class="row chart-nav">
+        <div class="choices" role="group" aria-label="Chart view">
+          <button id="ratingsView" aria-pressed="true">Ratings</button>
+          <button id="gapsView" aria-pressed="false">Compare gaps</button>
+        </div>
+        <span id="chartHelp" class="hint">Drag across the chart to choose a month</span>
+        <small id="legend" hidden>
+          <span class="line simulated" id="gapLabel">Player gap</span>
+          <span class="line published">Other 19 median</span>
+        </small>
+      </div>
       <svg id="chart" role="img" aria-label="Monthly Elo history"></svg>
       <div class="month-nav">
         <button id="prev" aria-label="Previous month">←</button>
@@ -165,6 +183,7 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
         <div class="row"><span id="periodLabel">This list</span><strong id="record"></strong></div>
         <div class="row"><span id="runningLabel">Since the start</span><strong id="running"></strong></div>
         <div class="row"><span>Simulated peak to date</span><strong id="peak"></strong></div>
+        <div class="row"><span>Median gap of the other 19</span><strong id="peers"></strong></div>
       </div>
       <p class="hint" id="explain"></p>
       <div class="row">
@@ -194,6 +213,7 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
       <p>We start each player at the published rating on the selected list. Each replay changes only that player's rating, using all their FIDE standard games against all opponents. Opponents keep their historical ratings, even for games between two players shown here. The simulated ratings are independent scenarios.</p>
       <p>We use the player's simulated rating at the start of each event, FIDE's expected score table, the applicable rating gap rule and the recorded K factor. If an event began before the selected starting list, we use its reported opening rating. Changes are added and rounded once per monthly list. A month with no new games carries both ratings forward.</p>
       <p>The published line comes directly from FIDE's rating histories. The simulated line describes the same game results under a different scoring rule. It does not predict future ratings or how players would change their strategy. A large gap can reflect the starting date, opponents, draw frequency and decisive results.</p>
+      <p>In Compare gaps, each gray line shows another player's simulated Elo minus their published Elo. The dashed line follows the middle value among those 19 gaps each month. Players without new games stay in the comparison.</p>
       <p>The roster is fixed to the <a href="https://ratings.fide.com/download/standard_dec26frl.zip">December 2026 standard list</a>. Earlier months follow those same people. The table shows no other players who were in the top 20 at the time.</p>
       <p><a href="https://github.com/actionatadistance/elo-investigation">Data, checks and source code on GitHub ↗</a></p>
     </details>
@@ -201,7 +221,7 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
   <noscript>Enable JavaScript to use the tracker. The monthly CSV is also available in the repository.</noscript>
 </main>
 <script type="application/json" id="data">
-{"months":["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"players":[{"name":"Magnus Carlsen","id":1503014,"published":[2840,2841,2823,2823,2823,2823,2823,2804],"record":[[0,0,0],[4,2,1],[3,3,4],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[1,9,1]]},{"name":"Fabiano Caruana","id":2020009,"published":[2788,2792,2792,2792,2789,2784,2783,2792],"record":[[0,0,0],[2,7,0],[0,0,0],[0,0,0],[3,8,2],[3,5,1],[4,6,1],[5,8,1]]},{"name":"Hikaru Nakamura","id":2016192,"published":[2792,2792,2792,2792,2792,2792,2792,2792],"record":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]},{"name":"Javokhir Sindarov","id":14205483,"published":[2776,2777,2777,2777,2778,2782,2782,2782],"record":[[0,0,0],[2,6,1],[0,0,0],[0,0,0],[2,6,1],[5,4,1],[0,0,0],[0,0,0]]},{"name":"Wei Yi","id":8603405,"published":[2753,2753,2753,2752,2752,2758,2761,2758],"record":[[0,0,0],[0,0,0],[0,0,0],[0,2,0],[0,0,0],[5,5,0],[5,2,0],[1,3,0]]},{"name":"Wesley So","id":5202213,"published":[2754,2753,2765,2765,2774,2770,2771,2757],"record":[[0,0,0],[0,8,0],[2,8,0],[0,0,0],[2,11,0],[4,4,1],[4,6,1],[4,7,3]]},{"name":"Alireza Firouzja","id":12573981,"published":[2759,2744,2749,2757,2757,2757,2757,2756],"record":[[0,0,0],[0,2,3],[3,5,2],[2,5,0],[0,0,0],[0,0,0],[0,0,0],[3,9,2]]},{"name":"Anish Giri","id":24116068,"published":[2767,2764,2764,2764,2757,2752,2747,2756],"record":[[0,0,0],[1,7,1],[0,0,0],[0,0,0],[1,6,2],[5,3,2],[4,1,2],[4,9,1]]},{"name":"Nodirbek Abdusattorov","id":14204118,"published":[2780,2777,2766,2762,2762,2780,2772,2751],"record":[[0,0,0],[1,6,0],[1,7,1],[1,5,1],[0,0,0],[6,5,0],[2,1,2],[3,7,4]]},{"name":"R Praggnanandhaa","id":25059530,"published":[2733,2735,2750,2750,2761,2763,2763,2751],"record":[[0,0,0],[1,7,1],[5,2,3],[0,0,0],[4,7,2],[3,7,0],[0,0,0],[2,9,3]]},{"name":"Vincent Keymer","id":12940690,"published":[2759,2767,2767,2767,2764,2761,2761,2750],"record":[[0,0,0],[3,4,1],[1,8,1],[0,0,0],[3,7,3],[2,7,1],[0,0,0],[2,9,3]]},{"name":"Jan-Krzysztof Duda","id":1170546,"published":[2739,2739,2743,2743,2743,2741,2741,2740],"record":[[0,0,0],[0,0,0],[2,0,0],[0,0,0],[0,0,0],[4,5,1],[0,0,0],[4,7,3]]},{"name":"Viswanathan Anand","id":5000017,"published":[2739,2739,2739,2739,2739,2739,2739,2739],"record":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]},{"name":"Leinier Dominguez Perez","id":3503240,"published":[2732,2732,2732,2732,2732,2732,2732,2732],"record":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]},{"name":"Le Quang Liem","id":12401137,"published":[2731,2731,2731,2732,2732,2732,2732,2731],"record":[[0,0,0],[0,0,0],[0,0,0],[2,5,1],[0,0,0],[0,0,0],[0,0,0],[3,8,3]]},{"name":"Ian Nepomniachtchi","id":4168119,"published":[2729,2733,2735,2719,2719,2719,2719,2725],"record":[[0,0,0],[5,4,0],[4,10,3],[5,2,2],[0,0,0],[0,0,0],[0,0,0],[4,7,3]]},{"name":"Arjun Erigaisi","id":35009192,"published":[2751,2761,2757,2759,2759,2746,2746,2724],"record":[[0,0,0],[3,4,0],[2,6,1],[2,4,1],[0,0,0],[2,7,1],[3,4,0],[4,5,5]]},{"name":"Jorden Van Foreest","id":1039784,"published":[2735,2728,2728,2728,2706,2716,2715,2722],"record":[[0,0,0],[2,10,3],[3,5,1],[0,0,0],[0,4,5],[6,2,1],[4,0,2],[5,4,4]]},{"name":"Levon Aronian","id":13300474,"published":[2724,2724,2724,2721,2725,2725,2719,2720],"record":[[0,0,0],[0,0,0],[0,0,0],[0,8,0],[1,7,1],[4,4,0],[2,7,2],[1,12,1]]},{"name":"M. Amin Tabatabaei","id":12521213,"published":[2714,2714,2722,2726,2737,2728,2720,2720],"record":[[0,0,0],[0,0,0],[5,6,0],[5,3,0],[5,2,0],[6,5,3],[3,3,1],[0,0,0]]}],"runs":{"0":{"0":[[2840,2843,2829,2829,2829,2829,2829,2825],[2788,2797,2797,2797,2799,2800,2805,2819],[2792,2792,2792,2792,2792,2792,2792,2792],[2776,2780,2780,2780,2784,2792,2792,2792],[2753,2753,2753,2753,2753,2765,2770,2771],[2754,2754,2765,2765,2775,2779,2786,2779],[2759,2744,2750,2758,2758,2758,2758,2759],[2767,2765,2765,2765,2759,2756,2753,2763],[2780,2782,2779,2777,2777,2797,2790,2774],[2733,2734,2749,2749,2760,2771,2771,2764],[2759,2767,2766,2766,2766,2764,2764,2757],[2739,2739,2743,2743,2743,2745,2745,2747],[2739,2739,2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732,2732,2732],[2731,2731,2731,2733,2733,2733,2733,2731],[2729,2738,2740,2731,2731,2731,2731,2734],[2751,2762,2764,2767,2767,2765,2770,2747],[2735,2731,2738,2738,2715,2726,2724,2728],[2724,2724,2724,2724,2726,2735,2731,2731],[2714,2714,2730,2739,2751,2745,2745,2745]],"50":[[2840,2842,2826,2826,2826,2826,2826,2814],[2788,2794,2794,2794,2793,2791,2793,2805],[2792,2792,2792,2792,2792,2792,2792,2792],[2776,2778,2778,2778,2780,2786,2786,2786],[2753,2753,2753,2753,2753,2762,2766,2765],[2754,2753,2764,2764,2773,2773,2777,2766],[2759,2744,2750,2758,2758,2758,2758,2758],[2767,2765,2765,2765,2758,2754,2750,2760],[2780,2780,2773,2770,2770,2788,2780,2761],[2733,2735,2750,2750,2761,2767,2767,2757],[2759,2767,2767,2767,2765,2762,2762,2753],[2739,2739,2743,2743,2743,2743,2743,2744],[2739,2739,2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732,2732,2732],[2731,2731,2731,2733,2733,2733,2733,2731],[2729,2735,2737,2725,2725,2725,2725,2729],[2751,2762,2761,2763,2763,2755,2757,2734],[2735,2729,2733,2733,2710,2721,2720,2725],[2724,2724,2724,2722,2725,2729,2724,2724],[2714,2714,2726,2733,2744,2736,2732,2732]]}}}
+{"months":["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"players":[{"name":"Magnus Carlsen","id":1503014,"published":[2840,2841,2823,2823,2823,2823,2823,2804],"record":[[0,0,0],[4,2,1],[3,3,4],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[1,9,1]]},{"name":"Fabiano Caruana","id":2020009,"published":[2788,2792,2792,2792,2789,2784,2783,2792],"record":[[0,0,0],[2,7,0],[0,0,0],[0,0,0],[3,8,2],[3,5,1],[4,6,1],[5,8,1]]},{"name":"Hikaru Nakamura","id":2016192,"published":[2792,2792,2792,2792,2792,2792,2792,2792],"record":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]},{"name":"Javokhir Sindarov","id":14205483,"published":[2776,2777,2777,2777,2778,2782,2782,2782],"record":[[0,0,0],[2,6,1],[0,0,0],[0,0,0],[2,6,1],[5,4,1],[0,0,0],[0,0,0]]},{"name":"Wei Yi","id":8603405,"published":[2753,2753,2753,2752,2752,2758,2761,2758],"record":[[0,0,0],[0,0,0],[0,0,0],[0,2,0],[0,0,0],[5,5,0],[5,2,0],[1,3,0]]},{"name":"Wesley So","id":5202213,"published":[2754,2753,2765,2765,2774,2770,2771,2757],"record":[[0,0,0],[0,8,0],[2,8,0],[0,0,0],[2,11,0],[4,4,1],[4,6,1],[4,7,3]]},{"name":"Alireza Firouzja","id":12573981,"published":[2759,2744,2749,2757,2757,2757,2757,2756],"record":[[0,0,0],[0,2,3],[3,5,2],[2,5,0],[0,0,0],[0,0,0],[0,0,0],[3,9,2]]},{"name":"Anish Giri","id":24116068,"published":[2767,2764,2764,2764,2757,2752,2747,2756],"record":[[0,0,0],[1,7,1],[0,0,0],[0,0,0],[1,6,2],[5,3,2],[4,1,2],[4,9,1]]},{"name":"Nodirbek Abdusattorov","id":14204118,"published":[2780,2777,2766,2762,2762,2780,2772,2751],"record":[[0,0,0],[1,6,0],[1,7,1],[1,5,1],[0,0,0],[6,5,0],[2,1,2],[3,7,4]]},{"name":"R Praggnanandhaa","id":25059530,"published":[2733,2735,2750,2750,2761,2763,2763,2751],"record":[[0,0,0],[1,7,1],[5,2,3],[0,0,0],[4,7,2],[3,7,0],[0,0,0],[2,9,3]]},{"name":"Vincent Keymer","id":12940690,"published":[2759,2767,2767,2767,2764,2761,2761,2750],"record":[[0,0,0],[3,4,1],[1,8,1],[0,0,0],[3,7,3],[2,7,1],[0,0,0],[2,9,3]]},{"name":"Jan-Krzysztof Duda","id":1170546,"published":[2739,2739,2743,2743,2743,2741,2741,2740],"record":[[0,0,0],[0,0,0],[2,0,0],[0,0,0],[0,0,0],[4,5,1],[0,0,0],[4,7,3]]},{"name":"Viswanathan Anand","id":5000017,"published":[2739,2739,2739,2739,2739,2739,2739,2739],"record":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]},{"name":"Leinier Dominguez Perez","id":3503240,"published":[2732,2732,2732,2732,2732,2732,2732,2732],"record":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]},{"name":"Le Quang Liem","id":12401137,"published":[2731,2731,2731,2732,2732,2732,2732,2731],"record":[[0,0,0],[0,0,0],[0,0,0],[2,5,1],[0,0,0],[0,0,0],[0,0,0],[3,8,3]]},{"name":"Ian Nepomniachtchi","id":4168119,"published":[2729,2733,2735,2719,2719,2719,2719,2725],"record":[[0,0,0],[5,4,0],[4,10,3],[5,2,2],[0,0,0],[0,0,0],[0,0,0],[4,7,3]]},{"name":"Arjun Erigaisi","id":35009192,"published":[2751,2761,2757,2759,2759,2746,2746,2724],"record":[[0,0,0],[3,4,0],[2,6,1],[2,4,1],[0,0,0],[2,7,1],[3,4,0],[4,5,5]]},{"name":"Jorden Van Foreest","id":1039784,"published":[2735,2728,2728,2728,2706,2716,2715,2722],"record":[[0,0,0],[2,10,3],[3,5,1],[0,0,0],[0,4,5],[6,2,1],[4,0,2],[5,4,4]]},{"name":"Levon Aronian","id":13300474,"published":[2724,2724,2724,2721,2725,2725,2719,2720],"record":[[0,0,0],[0,0,0],[0,0,0],[0,8,0],[1,7,1],[4,4,0],[2,7,2],[1,12,1]]},{"name":"M. Amin Tabatabaei","id":12521213,"published":[2714,2714,2722,2726,2737,2728,2720,2720],"record":[[0,0,0],[0,0,0],[5,6,0],[5,3,0],[5,2,0],[6,5,3],[3,3,1],[0,0,0]]}],"runs":{"0":{"0":[[2840,2843,2829,2829,2829,2829,2829,2825],[2788,2797,2797,2797,2799,2800,2805,2819],[2792,2792,2792,2792,2792,2792,2792,2792],[2776,2780,2780,2780,2784,2792,2792,2792],[2753,2753,2753,2753,2753,2765,2770,2771],[2754,2754,2765,2765,2775,2779,2786,2779],[2759,2744,2750,2758,2758,2758,2758,2759],[2767,2765,2765,2765,2759,2756,2753,2763],[2780,2782,2779,2777,2777,2797,2790,2774],[2733,2734,2749,2749,2760,2771,2771,2764],[2759,2767,2766,2766,2766,2764,2764,2757],[2739,2739,2743,2743,2743,2745,2745,2747],[2739,2739,2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732,2732,2732],[2731,2731,2731,2733,2733,2733,2733,2731],[2729,2738,2740,2731,2731,2731,2731,2734],[2751,2762,2764,2767,2767,2765,2770,2747],[2735,2731,2738,2738,2715,2726,2724,2728],[2724,2724,2724,2724,2726,2735,2731,2731],[2714,2714,2730,2739,2751,2745,2745,2745]],"50":[[2840,2842,2826,2826,2826,2826,2826,2814],[2788,2794,2794,2794,2793,2791,2793,2805],[2792,2792,2792,2792,2792,2792,2792,2792],[2776,2778,2778,2778,2780,2786,2786,2786],[2753,2753,2753,2753,2753,2762,2766,2765],[2754,2753,2764,2764,2773,2773,2777,2766],[2759,2744,2750,2758,2758,2758,2758,2758],[2767,2765,2765,2765,2758,2754,2750,2760],[2780,2780,2773,2770,2770,2788,2780,2761],[2733,2735,2750,2750,2761,2767,2767,2757],[2759,2767,2767,2767,2765,2762,2762,2753],[2739,2739,2743,2743,2743,2743,2743,2744],[2739,2739,2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732,2732,2732],[2731,2731,2731,2733,2733,2733,2733,2731],[2729,2735,2737,2725,2725,2725,2725,2729],[2751,2762,2761,2763,2763,2755,2757,2734],[2735,2729,2733,2733,2710,2721,2720,2725],[2724,2724,2724,2722,2725,2729,2724,2724],[2714,2714,2726,2733,2744,2736,2732,2732]]},"1":{"0":[[2841,2827,2827,2827,2827,2827,2823],[2792,2792,2792,2794,2796,2801,2816],[2792,2792,2792,2792,2792,2792,2792],[2777,2777,2777,2781,2789,2789,2789],[2753,2753,2753,2753,2765,2770,2771],[2753,2764,2764,2774,2778,2785,2778],[2744,2750,2758,2758,2758,2758,2759],[2764,2764,2764,2758,2756,2753,2763],[2777,2774,2772,2772,2792,2785,2769],[2735,2750,2750,2761,2772,2772,2765],[2767,2766,2766,2766,2764,2764,2757],[2739,2743,2743,2743,2745,2745,2747],[2739,2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732,2732],[2731,2731,2733,2733,2733,2733,2731],[2733,2735,2726,2726,2726,2726,2730],[2761,2763,2766,2766,2764,2769,2746],[2728,2735,2735,2712,2723,2722,2726],[2724,2724,2724,2726,2735,2731,2731],[2714,2730,2739,2751,2745,2745,2745]],"50":[[2841,2825,2825,2825,2825,2825,2813],[2792,2792,2792,2791,2789,2791,2803],[2792,2792,2792,2792,2792,2792,2792],[2777,2777,2777,2779,2785,2785,2785],[2753,2753,2753,2753,2762,2766,2765],[2753,2764,2764,2773,2773,2777,2766],[2744,2750,2758,2758,2758,2758,2758],[2764,2764,2764,2757,2753,2749,2759],[2777,2770,2767,2767,2786,2778,2759],[2735,2750,2750,2761,2767,2767,2757],[2767,2767,2767,2765,2762,2762,2753],[2739,2743,2743,2743,2743,2743,2744],[2739,2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732,2732],[2731,2731,2733,2733,2733,2733,2731],[2733,2735,2723,2723,2723,2723,2728],[2761,2760,2762,2762,2754,2756,2733],[2728,2732,2732,2709,2720,2719,2724],[2724,2724,2722,2725,2729,2724,2724],[2714,2726,2733,2744,2736,2732,2732]]},"2":{"0":[[2823,2823,2823,2823,2823,2819],[2792,2792,2794,2796,2801,2816],[2792,2792,2792,2792,2792,2792],[2777,2777,2781,2789,2789,2789],[2753,2753,2753,2765,2770,2771],[2765,2765,2775,2779,2786,2779],[2749,2758,2758,2758,2758,2759],[2764,2764,2758,2756,2753,2763],[2766,2764,2764,2785,2778,2763],[2750,2750,2761,2772,2772,2765],[2767,2767,2766,2764,2764,2757],[2743,2743,2743,2745,2745,2747],[2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732],[2731,2733,2733,2733,2733,2731],[2735,2726,2726,2726,2726,2730],[2757,2760,2760,2758,2763,2741],[2728,2728,2706,2718,2717,2721],[2724,2724,2726,2735,2731,2731],[2722,2732,2745,2740,2740,2740]],"50":[[2823,2823,2823,2823,2823,2811],[2792,2792,2791,2789,2791,2803],[2792,2792,2792,2792,2792,2792],[2777,2777,2779,2785,2785,2785],[2753,2753,2753,2762,2766,2765],[2765,2765,2774,2774,2778,2767],[2749,2757,2757,2757,2757,2757],[2764,2764,2757,2753,2749,2759],[2766,2763,2763,2782,2775,2757],[2750,2750,2761,2767,2767,2757],[2767,2767,2765,2762,2762,2753],[2743,2743,2743,2743,2743,2744],[2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732],[2731,2733,2733,2733,2733,2731],[2735,2723,2723,2723,2723,2728],[2757,2759,2759,2752,2754,2732],[2728,2728,2706,2717,2716,2721],[2724,2722,2725,2729,2724,2724],[2722,2729,2740,2732,2728,2728]]},"3":{"0":[[2823,2823,2823,2823,2819],[2792,2794,2796,2801,2816],[2792,2792,2792,2792,2792],[2777,2781,2789,2789,2789],[2752,2752,2764,2769,2770],[2765,2775,2779,2786,2779],[2757,2757,2757,2757,2758],[2764,2758,2756,2753,2763],[2762,2762,2783,2777,2762],[2750,2761,2772,2772,2765],[2767,2766,2764,2764,2757],[2743,2743,2745,2745,2747],[2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732],[2732,2732,2732,2732,2730],[2719,2719,2719,2719,2724],[2759,2759,2757,2762,2740],[2728,2706,2718,2717,2721],[2721,2723,2732,2728,2728],[2726,2739,2734,2735,2735]],"50":[[2823,2823,2823,2823,2811],[2792,2791,2789,2791,2803],[2792,2792,2792,2792,2792],[2777,2779,2785,2785,2785],[2752,2752,2761,2765,2764],[2765,2774,2774,2778,2767],[2757,2757,2757,2757,2757],[2764,2757,2753,2749,2759],[2762,2762,2781,2774,2756],[2750,2761,2767,2767,2757],[2767,2765,2762,2762,2753],[2743,2743,2743,2743,2744],[2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732],[2732,2732,2732,2732,2730],[2719,2719,2719,2719,2724],[2759,2759,2752,2754,2732],[2728,2706,2717,2716,2721],[2721,2724,2729,2724,2724],[2726,2738,2731,2727,2727]]},"4":{"0":[[2823,2823,2823,2819],[2789,2791,2797,2812],[2792,2792,2792,2792],[2778,2786,2786,2786],[2752,2764,2769,2770],[2774,2778,2785,2778],[2757,2757,2757,2758],[2757,2755,2752,2762],[2762,2783,2777,2762],[2761,2772,2772,2765],[2764,2762,2762,2755],[2743,2745,2745,2747],[2739,2739,2739,2739],[2732,2732,2732,2732],[2732,2732,2732,2730],[2719,2719,2719,2724],[2759,2757,2762,2740],[2706,2718,2717,2721],[2725,2734,2730,2730],[2737,2732,2733,2733]],"50":[[2823,2823,2823,2811],[2789,2787,2789,2801],[2792,2792,2792,2792],[2778,2784,2784,2784],[2752,2761,2765,2764],[2774,2774,2778,2767],[2757,2757,2757,2757],[2757,2753,2749,2759],[2762,2781,2774,2756],[2761,2767,2767,2757],[2764,2761,2761,2752],[2743,2743,2743,2744],[2739,2739,2739,2739],[2732,2732,2732,2732],[2732,2732,2732,2730],[2719,2719,2719,2724],[2759,2752,2754,2732],[2706,2717,2716,2721],[2725,2729,2724,2724],[2737,2730,2726,2726]]},"5":{"0":[[2823,2823,2819],[2784,2790,2806],[2792,2792,2792],[2782,2782,2782],[2758,2763,2764],[2770,2777,2771],[2757,2757,2758],[2752,2749,2759],[2780,2774,2759],[2763,2763,2756],[2761,2761,2754],[2741,2741,2744],[2739,2739,2739],[2732,2732,2732],[2732,2732,2730],[2719,2719,2724],[2746,2751,2730],[2716,2715,2720],[2725,2721,2721],[2728,2729,2729]],"50":[[2823,2823,2811],[2784,2787,2799],[2792,2792,2792],[2782,2782,2782],[2758,2762,2761],[2770,2774,2763],[2757,2757,2757],[2752,2748,2758],[2780,2773,2755],[2763,2763,2754],[2761,2761,2752],[2741,2741,2742],[2739,2739,2739],[2732,2732,2732],[2732,2732,2730],[2719,2719,2724],[2746,2749,2727],[2716,2715,2721],[2725,2720,2720],[2728,2724,2724]]},"6":{"0":[[2823,2819],[2783,2799],[2792,2792],[2782,2782],[2761,2762],[2771,2765],[2757,2758],[2747,2757],[2772,2758],[2763,2756],[2761,2754],[2741,2744],[2739,2739],[2732,2732],[2732,2730],[2719,2724],[2746,2726],[2715,2720],[2719,2719],[2720,2720]],"50":[[2823,2811],[2783,2796],[2792,2792],[2782,2782],[2761,2760],[2771,2761],[2757,2757],[2747,2757],[2772,2754],[2763,2754],[2761,2752],[2741,2742],[2739,2739],[2732,2732],[2732,2730],[2719,2724],[2746,2725],[2715,2721],[2719,2719],[2720,2720]]}}}
 </script>
 <script>
 'use strict';
@@ -220,36 +240,48 @@ const direction = n => n > 0 ? 'up' : n < 0 ? 'down' : '';
 let start = starts.find(i => months[i] === params.get('start')) ?? 0;
 let who = Math.max(0, players.findIndex(p => String(p.id) === params.get('player')));
 let weight = params.get('draw') === '50' ? 50 : 0;
+let compare = params.get('view') === 'gaps';
 let date = months.indexOf(params.get('month'));
 if (date < start) date = last;
 let sortKey = 'pub', order = -1;
 const simulated = p => runs[start][weight][p];
 const save = () => {
   const query = new URLSearchParams({
-    player:players[who].id, start:months[start], month:months[date], draw:weight
+    player:players[who].id, start:months[start], month:months[date], draw:weight,
+    view:compare ? 'gaps' : 'ratings'
   });
   try { history.replaceState(null, '', '#' + query); } catch { /* Local viewer without URL access. */ }
 };
 const graph = $('chart');
-let axes;
+let axes, cohort, median;
+function gaps() {
+  cohort = players.map((player,i) =>
+    simulated(i).map((value,j) => value-player.published[start+j])
+  );
+  const others = cohort.filter((_,i) => i!==who);
+  median = cohort[who].map((_,j) => others.map(line => line[j]).sort((a,b) => a-b)[9]);
+}
 function drawChart() {
   const W = graph.clientWidth, H = graph.clientHeight;
   if (!W || !H) return;
-  const pub = players[who].published.slice(start), sim = simulated(who);
-  const low = Math.min(...pub, ...sim), high = Math.max(...pub, ...sim);
+  const pub = compare ? median : players[who].published.slice(start);
+  const sim = compare ? cohort[who] : simulated(who);
+  const extent = compare ? cohort.flat() : pub.concat(sim);
+  const low = Math.min(...extent), high = Math.max(...extent);
   const tick = [2,5,10,20,25,50,75,100,125,150,200,250].find(n => n >= (high-low)/5) ?? 300;
   const min = Math.floor((low - .2*tick)/tick)*tick;
   const max = Math.ceil((high + .2*tick)/tick)*tick;
   const L = 44, R = W-13, T = 22, B = H-31;
   const x = i => L + (i-start)*(R-L)/(last-start);
   const y = n => T + (max-n)*(B-T)/(max-min);
-  axes = {L,R,T,B,x,y};
+  axes = {L,R,T,B,x,y,pub,sim};
   graph.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  graph.setAttribute('aria-label', players[who].name + ' published and simulated ratings, ' + labels[start] + ' through ' + labels[last]);
+  const metric = compare ? ' Elo gap vs the other 19 players, ' : ' published and simulated ratings, ';
+  graph.setAttribute('aria-label', players[who].name + metric + labels[start] + ' through ' + labels[last]);
   const parts = [];
   for (let value = min; value <= max; value += tick) {
     parts.push('<path stroke="#dce5e5" d="M' + L + ' ' + y(value) + 'H' + R + '"/>');
-    parts.push('<text text-anchor="end" x="' + (L-8) + '" y="' + (y(value)+4) + '">' + elo(value) + '</text>');
+    parts.push('<text text-anchor="end" x="' + (L-8) + '" y="' + (y(value)+4) + '">' + (compare ? signed(value) : elo(value)) + '</text>');
   }
   const slots = Math.min(last-start,Math.max(2,Math.floor((R-L)/76)));
   for (let i=0; i<=slots; i++) {
@@ -266,6 +298,12 @@ function drawChart() {
     return line;
   }
   parts.push('<g fill="none" stroke-linejoin="round" stroke-linecap="round">');
+  if (compare) {
+    parts.push('<path stroke="#88989f" d="M' + L + ' ' + y(0) + 'H' + R + '"/>');
+    cohort.forEach((line,i) => {
+      if (i!==who) parts.push('<path d="' + steps(line) + '" stroke="#9aadb5" opacity=".43" stroke-width="1.4"/>');
+    });
+  }
   parts.push('<path d="' + steps(sim) + '" stroke="var(--teal)" stroke-width="2.8"/>');
   parts.push('<path d="' + steps(pub) + '" stroke="var(--blue)" stroke-width="2.3" stroke-dasharray="5 4"/>');
   parts.push('<path id="cursor" stroke="#84959c" stroke-width="1.2" stroke-dasharray="3 4"/>');
@@ -277,7 +315,7 @@ function drawChart() {
 function mark() {
   if (!axes) return;
   const {x,y,T,B} = axes, point = x(date);
-  const pub = players[who].published[date], sim = simulated(who)[date-start];
+  const pub = axes.pub[date-start], sim = axes.sim[date-start];
   $('cursor').setAttribute('d','M' + point + ' ' + T + 'V' + B);
   for (const [id,v] of [['pubDot',pub],['simDot',sim]]) {
     $(id).setAttribute('cx',point);
@@ -321,6 +359,7 @@ function showMonth(value) {
   $('sim').textContent = elo(sim);
   $('gap').textContent = signed(gap);
   $('gap').className = direction(gap);
+  $('peers').textContent = signed(median[date-start]);
   const [w,d,l] = player.record[date];
   $('periodLabel').textContent = labels[date] + ' list';
   $('record').textContent = date === start ? 'Starting rating' : w+d+l===0 ? 'No rated games' :
@@ -339,12 +378,19 @@ function showMonth(value) {
   table();
 }
 function refresh() {
+  gaps();
   $('start').value = start;
   $('player').value = who;
   $('slider').min = start;
   $('slider').max = last;
   $('zero').setAttribute('aria-pressed',weight===0);
   $('half').setAttribute('aria-pressed',weight===50);
+  $('gapsView').setAttribute('aria-pressed',compare);
+  $('ratingsView').setAttribute('aria-pressed',!compare);
+  $('legend').hidden = !compare;
+  $('chartHelp').hidden = compare;
+  $('gapLabel').textContent = players[who].name;
+  document.body.classList.toggle('comparing',compare);
   $('source').href = 'https://ratings.fide.com/profile/' + players[who].id + '/chart';
   $('explain').textContent = (weight===0 ? 'Draws cause no rating change.' : 'Draws have half their usual effect on the rating.') +
     ' Wins and losses count in full. Each opponent keeps their historical rating. The gap is simulated Elo minus published Elo.';
@@ -375,6 +421,8 @@ $('player').onchange = e => choose(+e.target.value);
 $('start').onchange = e => { start=+e.target.value; refresh(); save(); };
 $('zero').onclick = () => { weight=0; refresh(); save(); };
 $('half').onclick = () => { weight=50; refresh(); save(); };
+$('gapsView').onclick = () => { compare=true; refresh(); save(); };
+$('ratingsView').onclick = () => { compare=false; refresh(); save(); };
 for (const button of document.querySelectorAll('th button')) {
   button.onclick = () => {
     const key = button.dataset.key;

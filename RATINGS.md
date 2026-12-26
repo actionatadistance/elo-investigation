@@ -1,11 +1,13 @@
 # Published vs simulated Elo for the top 20
 
-[Download the interactive tracker](https://github.com/actionatadistance/elo-investigation/raw/refs/heads/main/tracker.html) · [Monthly ratings and results](data/top20_history.csv) · [Published histories since 2016](data/top20_lists.csv)
+[Download tracker and data (ZIP)](https://github.com/actionatadistance/elo-investigation/archive/refs/heads/main.zip) · [Monthly ratings and results](data/top20_history.csv) · [Published histories since 2016](data/top20_lists.csv)
 
-Open the downloaded HTML file in a browser. Select a player, drag across the
+Unzip the download and open `tracker.html` in a browser. Select a player, drag across the
 chart or use the month slider. The table shows everyone at that same date.
 Select **Gap** to sort by the difference between simulated and published
-ratings. **Half** gives draws half their usual effect on the rating.
+ratings. **Compare gaps** overlays that difference with all 19 peers and
+their monthly median. **Half** gives draws half their usual effect on the
+rating. **Start replay** resets everyone to a chosen published list.
 
 The group is fixed to the [December 2026 FIDE Open top 20](https://ratings.fide.com/download/standard_dec26frl.zip).
 Each line uses **all of that player's standard-rated opponents**, including

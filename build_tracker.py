@@ -47,8 +47,6 @@ def build_data(start=REPLAY_START, end=LAST):
             }
         )
     for i, first in enumerate(dates[:-1]):
-        if i and first[5:7] != "01":
-            continue
         games = period_games(sample, first, end)
         runs = {}
         for weight in (0, 0.5):

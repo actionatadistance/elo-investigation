@@ -10,9 +10,9 @@ fixed. It starts at 2,844 and peaks at **3,031 in September 2022**.
 
 ## Follow the top 20 month by month
 
-[**See all 20 rating charts**](RATINGS.md) · [Download the interactive tracker](https://github.com/actionatadistance/elo-investigation/raw/refs/heads/main/tracker.html) · [Monthly CSV](data/top20_history.csv)
+[**See all 20 rating charts**](RATINGS.md) · [Download tracker and data (ZIP)](https://github.com/actionatadistance/elo-investigation/archive/refs/heads/main.zip) · [Monthly CSV](data/top20_history.csv)
 
-Open `tracker.html` in a browser, choose a player and move the month slider.
+Unzip the download and open `tracker.html` in a browser. Choose a player and move the month slider.
 The table follows the selected month. The common replay currently starts
 in **May 2026**. It resets everyone to that month's published rating, so
 Carlsen ends at 2,825 in this shorter replay. The 2,963 result above
