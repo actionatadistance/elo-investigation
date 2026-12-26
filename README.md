@@ -8,6 +8,18 @@ fixed. It starts at 2,844 and peaks at **3,031 in September 2022**.
 
 ![Monthly ratings for Carlsen under three treatments of draws](figures/carlsen.svg)
 
+## Follow the top 20 month by month
+
+[**See all 20 rating charts**](RATINGS.md) · [Download the interactive tracker](https://github.com/actionatadistance/elo-investigation/raw/refs/heads/main/tracker.html) · [Monthly CSV](data/top20_history.csv)
+
+Open `tracker.html` in a browser, choose a player and move the month slider.
+The table follows the selected month. The common replay currently starts
+in **May 2026**. It resets everyone to that month's published rating, so
+Carlsen ends at 2,825 in this shorter replay. The 2,963 result above
+carries his earlier results forward from January 2016.
+
+## What the gap means
+
 **How much does that say about strength?** A draw still earns half a point.
 In 337 games against 2700+ players in 2016–2025, he won **83% of the
 decisive games**. Yet he scored **205.5 points against 205.73 expected**.
@@ -155,7 +167,11 @@ python3 compare.py                       # Matched tournament comparison
 python3 compare.py --resamples 2000      # Reweight whole broadcasts
 python3 compare.py --source online       # Separate online Glicko-2 sample
 python3 forecast.py                      # Predict points in 2026
-python3 charts.py                        # Regenerate the figures
+python3 top20.py                         # Published vs simulated for each player
+python3 top20.py --history --player Caruana
+python3 top20.py --history --draw-weight 0.5
+python3 build_tracker.py                 # Refresh tracker.html and the chart grid
+python3 charts.py                        # Refresh the Carlsen and comparison figures
 python3 -m unittest -v
 ```
 

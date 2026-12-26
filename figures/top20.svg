@@ -1,0 +1,433 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1880" width="1040" height="1880" role="img" aria-labelledby="title desc">
+<title id="title">Published vs simulated Elo for the December 2026 FIDE Open top 20</title>
+<desc id="desc">One chart per player, May 2026 to Dec 2026. Dashed blue is published, solid green ignores draws. Each chart has its own vertical scale. Ratings and gaps are for the last month.</desc>
+<rect width="1040" height="1880" fill="#f4f6f6" rx="15"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="24" y="38" fill="#172c36" font-size="29" font-weight="700" text-anchor="start">Published vs simulated Elo</text>
+<text x="24" y="71" fill="#52646e" font-size="18" font-weight="400" text-anchor="start">May 2026 – Dec 2026  ·  Scales vary by player</text>
+<path d="M550 31h30" stroke="#36599d" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="589" y="37" fill="#36599d" font-size="18" font-weight="700" text-anchor="start">Published</text>
+<path d="M725 31h30" stroke="#00735b" stroke-width="3"/>
+<text x="764" y="37" fill="#00735b" font-size="18" font-weight="700" text-anchor="start">Simulated, draws ignored</text>
+<text x="550" y="71" fill="#52646e" font-size="18" font-weight="400" text-anchor="start">Ratings and gaps shown for Dec 2026</text>
+<g transform="translate(16 95)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Magnus Carlsen</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,804</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,825</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+21</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,800</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,860</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 75.0H121.9V71.0H179.7V89.8H469.0V95.2H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="95.2" r="3.7" fill="#00735b"/>
+<path d="M64 75.0H121.9V73.7H179.7V98.0H469.0V123.6H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="123.6" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 95)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Fabiano Caruana</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,792</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,819</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+27</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,770</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,830</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 104.7H121.9V92.5H295.4V89.8H353.3V88.5H411.1V81.8H469.0V62.9H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="62.9" r="3.7" fill="#00735b"/>
+<path d="M64 104.7H121.9V99.3H295.4V103.3H353.3V110.1H411.1V111.5H469.0V99.3H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="99.3" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(16 272)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Hikaru Nakamura</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,792</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,792</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">0</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,760</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,820</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 85.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="85.8" r="3.7" fill="#00735b"/>
+<path d="M64 85.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="85.8" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 272)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Javokhir Sindarov</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,782</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,792</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+10</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,760</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,820</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 107.4H121.9V102.0H295.4V96.6H353.3V85.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="85.8" r="3.7" fill="#00735b"/>
+<path d="M64 107.4H121.9V106.0H295.4V104.7H353.3V99.3H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="99.3" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(16 449)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Wei Yi</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,758</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,771</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+13</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,730</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,790</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 98.0H353.3V81.8H411.1V75.0H469.0V73.7H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="73.7" r="3.7" fill="#00735b"/>
+<path d="M64 98.0H237.6V99.3H353.3V91.2H411.1V87.2H469.0V91.2H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="91.2" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 449)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Wesley So</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,757</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,779</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+22</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,740</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,800</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 110.1H179.7V95.2H295.4V81.8H353.3V76.3H411.1V66.9H469.0V76.3H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="76.3" r="3.7" fill="#00735b"/>
+<path d="M64 110.1H121.9V111.5H179.7V95.2H295.4V83.1H353.3V88.5H411.1V87.2H469.0V106.0H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="106.0" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(16 626)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Alireza Firouzja</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,756</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,759</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+3</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,730</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,790</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 89.8H121.9V110.1H179.7V102.0H237.6V91.2H469.0V89.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="89.8" r="3.7" fill="#00735b"/>
+<path d="M64 89.8H121.9V110.1H179.7V103.3H237.6V92.5H469.0V93.9H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="93.9" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 626)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Anish Giri</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,756</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,763</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+7</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,730</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,790</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 79.0H121.9V81.8H295.4V89.8H353.3V93.9H411.1V98.0H469.0V84.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="84.5" r="3.7" fill="#00735b"/>
+<path d="M64 79.0H121.9V83.1H295.4V92.5H353.3V99.3H411.1V106.0H469.0V93.9H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="93.9" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(16 803)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Nodirbek Abdusattorov</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,751</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,774</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+23</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,740</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,810</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 82.7H121.9V80.4H179.7V83.9H237.6V86.2H353.3V63.0H411.1V71.1H469.0V89.7H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="89.7" r="3.7" fill="#00735b"/>
+<path d="M64 82.7H121.9V86.2H179.7V98.9H237.6V103.5H353.3V82.7H411.1V92.0H469.0V116.3H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="116.3" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 803)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">R Praggnanandhaa</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,751</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,764</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+13</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,720</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,780</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 111.5H121.9V110.1H179.7V89.8H295.4V75.0H353.3V60.1H469.0V69.6H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="69.6" r="3.7" fill="#00735b"/>
+<path d="M64 111.5H121.9V108.8H179.7V88.5H295.4V73.7H353.3V71.0H469.0V87.2H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="87.2" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(16 980)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Vincent Keymer</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,750</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,757</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+7</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,730</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,790</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 89.8H121.9V79.0H179.7V80.4H353.3V83.1H469.0V92.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="92.5" r="3.7" fill="#00735b"/>
+<path d="M64 89.8H121.9V79.0H295.4V83.1H353.3V87.2H469.0V102.0H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="102.0" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 980)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Jan-Krzysztof Duda</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,740</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,747</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+7</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,720</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,780</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 103.3H179.7V98.0H353.3V95.2H469.0V92.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="92.5" r="3.7" fill="#00735b"/>
+<path d="M64 103.3H179.7V98.0H353.3V100.7H469.0V102.0H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="102.0" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(16 1157)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Viswanathan Anand</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,739</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,739</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">0</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,710</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,770</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 89.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="89.8" r="3.7" fill="#00735b"/>
+<path d="M64 89.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="89.8" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 1157)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Leinier Dominguez Perez</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,732</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,732</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">0</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,700</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,760</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 85.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="85.8" r="3.7" fill="#00735b"/>
+<path d="M64 85.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="85.8" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(16 1334)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Le Quang Liem</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,731</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,731</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">0</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,700</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,760</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 87.2H237.6V84.5H469.0V87.2H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="87.2" r="3.7" fill="#00735b"/>
+<path d="M64 87.2H237.6V85.8H469.0V87.2H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="87.2" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 1334)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Ian Nepomniachtchi</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,725</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,734</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+9</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,700</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,760</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 89.8H121.9V77.7H179.7V75.0H237.6V87.2H469.0V83.1H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="83.1" r="3.7" fill="#00735b"/>
+<path d="M64 89.8H121.9V84.5H179.7V81.8H237.6V103.3H469.0V95.2H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="95.2" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(16 1511)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Arjun Erigaisi</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,724</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,747</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+23</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,720</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,780</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 87.2H121.9V72.3H179.7V69.6H237.6V65.5H353.3V68.2H411.1V61.5H469.0V92.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="92.5" r="3.7" fill="#00735b"/>
+<path d="M64 87.2H121.9V73.7H179.7V79.0H237.6V76.3H353.3V93.9H469.0V123.6H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="123.6" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 1511)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Jorden Van Foreest</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,722</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,728</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+6</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,700</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,760</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 81.8H121.9V87.2H179.7V77.7H295.4V108.8H353.3V93.9H411.1V96.6H469.0V91.2H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="91.2" r="3.7" fill="#00735b"/>
+<path d="M64 81.8H121.9V91.2H295.4V120.9H353.3V107.4H411.1V108.8H469.0V99.3H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="99.3" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(16 1688)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Levon Aronian</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,720</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,731</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+11</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,700</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,760</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 96.6H295.4V93.9H353.3V81.8H411.1V87.2H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="87.2" r="3.7" fill="#00735b"/>
+<path d="M64 96.6H237.6V100.7H295.4V95.2H411.1V103.3H469.0V102.0H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="102.0" r="3.7" fill="#36599d"/>
+</g>
+<g transform="translate(526 1688)">
+<rect width="498" height="164" fill="#fff" rx="10"/>
+<text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">M. Amin Tabatabaei</text>
+<text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,720</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,745</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+25</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,710</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,770</text>
+<path d="M64 129.0h405" stroke="#e0e5e8"/>
+<path d="M64 88.5h405" stroke="#e0e5e8"/>
+<path d="M64 48.0h405" stroke="#e0e5e8"/>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">May</text>
+<text x="180" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Jul</text>
+<text x="295" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Sep</text>
+<text x="353" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Oct</text>
+<text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">Dec</text>
+<path d="M64 123.6H179.7V102.0H237.6V89.8H295.4V73.7H353.3V81.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="81.8" r="3.7" fill="#00735b"/>
+<path d="M64 123.6H179.7V112.8H237.6V107.4H295.4V92.5H353.3V104.7H411.1V115.5H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="115.5" r="3.7" fill="#36599d"/>
+</g>
+</g></svg>

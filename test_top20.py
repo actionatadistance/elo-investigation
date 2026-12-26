@@ -1,0 +1,176 @@
+"""Offline checks for the roster, individual replays and displayed results."""
+
+import csv
+import gzip
+import unittest
+from collections import Counter
+from decimal import Decimal
+from itertools import groupby
+from xml.etree import ElementTree
+
+from build_tracker import ROOT, build_data, embed, preview
+from counterfactual import (
+    DATA,
+    Game,
+    as_of,
+    event_change,
+    expected_percent,
+    load_sample,
+    replay,
+    rows,
+)
+from top20 import (
+    FIRST,
+    LAST,
+    REPLAY_START,
+    monthly,
+    period_games,
+    players,
+    rating_lists,
+    results,
+)
+
+
+class CohortTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.roster = players()
+        cls.sample = results()
+        cls.lists = rating_lists()
+        cls.history = list(
+            monthly(cls.roster, cls.sample, cls.lists, REPLAY_START, LAST)
+        )
+
+    def test_complete_roster_and_charts(self):
+        self.assertEqual([p.rank for p in self.roster], list(range(1, 21)))
+        self.assertEqual(len(self.lists), 20)
+        self.assertEqual(len(list(rows("top20_lists.csv"))), 20 * 132)
+        months = {
+            f"{year}-{month:02}-01"
+            for year in range(2016, 2027)
+            for month in range(1, 13)
+        }
+        for player in self.roster:
+            ratings = self.lists[player.fide_id]
+            self.assertEqual(set(ratings), months)
+            self.assertEqual(ratings[LAST], player.published)
+        self.assertEqual(min(months), FIRST)
+        self.assertEqual(
+            sum(
+                int(r["games"]) for r in rows("top20_lists.csv") if r["period"] > FIRST
+            ),
+            13714,
+        )
+
+    def test_counts_and_reciprocal_games(self):
+        expected = Counter(
+            {
+                (int(r["fide_id"]), r["period"]): int(r["games"])
+                for r in rows("top20_lists.csv")
+                if r["period"] > REPLAY_START
+            }
+        )
+        actual = Counter((pid, g.period) for pid, gs in self.sample.items() for g in gs)
+        self.assertEqual(actual, expected)
+        pairs = Counter(
+            (g.period, g.event, pid, g.peer, g.score)
+            for pid, games in self.sample.items()
+            for g in games
+            if g.peer is not None
+        )
+        self.assertTrue(pairs)
+        for (t, e, a, b, x), n in pairs.items():
+            self.assertEqual(pairs[t, e, b, a, 1 - x], n)
+        with self.assertRaises(ValueError):
+            period_games({1503014: []}, REPLAY_START, LAST)
+
+    def test_expectations_and_restored_opponents(self):
+        with gzip.open(DATA / "top20_games.csv.gz", "rt", encoding="ascii") as f:
+            for g in csv.DictReader(f):
+                own = int(g["rating"])
+                used, original = (
+                    int(g["opponent_rating_used"]),
+                    int(g["opponent_rating"]),
+                )
+                self.assertEqual(int(g["expected_pct"]), expected_percent(own - used))
+                self.assertIn(g["color"], ("white", "black"))
+                self.assertIn(float(g["score"]), (0, 0.5, 1))
+                self.assertGreater(int(g["k"]), 0)
+                self.assertLess(g["event_start"], g["period"])
+                if g["archive_id"]:
+                    self.assertEqual(abs(own - used), 400)
+                    self.assertGreater(abs(own - original), 400)
+                else:
+                    self.assertEqual(used, original)
+
+    def test_normal_replay_and_published_line(self):
+        normal = list(
+            monthly(self.roster, self.sample, self.lists, REPLAY_START, LAST, 1)
+        )
+        self.assertEqual([r["gap"] for r in normal], [0] * len(normal))
+        for pid, history in groupby(self.history, key=lambda r: r["fide_id"]):
+            prior, *following = history
+            self.assertEqual(prior["gap"], 0)
+            for row in following:
+                self.assertEqual(row["published"], self.lists[pid][row["period"]])
+                self.assertEqual(row["gap"], row["simulated"] - row["published"])
+                if row["wins"] == row["losses"] == 0:
+                    self.assertEqual(row["simulated"], prior["simulated"])
+                if row["wins"] + row["draws"] + row["losses"] == 0:
+                    self.assertEqual(row["published"], prior["published"])
+                prior = row
+
+    def test_carlsen_matches_independent_import(self):
+        def key(g):
+            return g.period, g.event, g.start, g.opponent_rating, g.score, g.k
+
+        self.assertEqual(
+            Counter(key(g) for g in self.sample[1503014]),
+            Counter(key(g) for g in load_sample() if g.period > REPLAY_START),
+        )
+        start = "2026-05-01"
+        reset = list(monthly(self.roster, self.sample, self.lists, start, LAST))
+        final = {r["fide_id"]: r["simulated"] for r in reset if r["period"] == LAST}
+        self.assertEqual(final[1503014], 2825)
+        self.assertEqual(final[2020009], 2819)
+        self.assertEqual(final[2016192], 2792)
+        self.assertEqual(sum(r["draws"] for r in reset if r["fide_id"] == 1503014), 14)
+
+    def test_historical_k_and_event_before_restart(self):
+        game = Game(
+            "2020-03-01", "one", "2020-01-27", 2200, 1, k=40, opening_rating=2200
+        )
+        self.assertEqual(event_change([game], 2200, 1), Decimal(20))
+        path = replay([game], 0, "2020-02-01", initial_rating=2230)
+        self.assertEqual(as_of(path, "2020-03-01"), 2250)
+
+    def test_monthly_csv_and_tracker_agree(self):
+        self.assertEqual(
+            list(rows("top20_history.csv")),
+            [{k: str(v) for k, v in r.items()} for r in self.history],
+        )
+        data = build_data()
+        page = (ROOT / "tracker.html").read_text(encoding="utf-8")
+        self.assertEqual(embed(page, data), page)
+        grid = preview(data)
+        ElementTree.fromstring(grid)
+        self.assertEqual(
+            grid, (ROOT / "figures" / "top20.svg").read_text(encoding="utf-8")
+        )
+        for i, p in enumerate(data["players"]):
+            records = [r for r in self.history if r["fide_id"] == p["id"]]
+            self.assertEqual(
+                data["runs"]["0"]["0"][i], [r["simulated"] for r in records]
+            )
+            self.assertEqual(p["published"], [r["published"] for r in records])
+            self.assertEqual(
+                p["record"], [[r["wins"], r["draws"], r["losses"]] for r in records]
+            )
+            for j, weights in data["runs"].items():
+                for run in weights.values():
+                    self.assertEqual(run[i][0], p["published"][int(j)])
+                    self.assertEqual(len(run[i]), len(records) - int(j))
+
+
+if __name__ == "__main__":
+    unittest.main()

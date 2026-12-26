@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Published vs simulated Elo · Classical chess</title>
+<style>
+:root {
+  color-scheme:light; --bg:#f5f4f0; --ink:#172c36; --muted:#52646e; --rule:#d9e0df;
+  --paper:#fff; --blue:#36599d; --teal:#00735b; --wash:#e2f3ed; --down:#a54426;
+  --shadow:0 3px 12px #16383306; --tabular:tabular-nums;
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; font-variant-numeric:var(--tabular)}
+main {width:min(1430px,100%); margin:auto; padding:clamp(15px,3.1vw,48px)}
+a {color:var(--blue); text-decoration-thickness:1px; text-underline-offset:3px}
+header {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:24px}
+.kicker,.label {font-weight:700; text-transform:uppercase; font-size:11px; letter-spacing:1.3px; color:var(--muted)}
+.kicker {display:flex; align-items:center; gap:9px; color:var(--teal)}
+.mark {width:19px; height:19px; border-radius:3px; background:conic-gradient(var(--teal) 25%,#a6d7c6 25% 50%,var(--teal) 50% 75%,#a6d7c6 75%)}
+h1,h2,p {margin:0}
+h1 {font:normal clamp(32px,4vw,51px)/1.12 Georgia,serif; letter-spacing:-1.6px; margin:7px 0 10px}
+h2 {font-size:21px; line-height:1.25; letter-spacing:-.6px}
+header p,.hint,footer {color:var(--muted)}
+header p {max-width:740px}
+button,select,input {font:inherit; color:inherit; cursor:pointer; accent-color:var(--teal)}
+button,select {border-radius:8px; border:1px solid #c9d3d2; background:var(--paper); font-size:14px; font-weight:600; padding:8px 12px; min-height:40px}
+select {padding-right:9px}
+button:disabled {cursor:default; opacity:.38}
+button:hover:not(:disabled),select:hover {background:#f0f6f4}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible {outline:3px solid #208976; outline-offset:2px}
+.controls {display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap}
+.controls label,.controls fieldset {display:flex; flex-direction:column; gap:5px}
+fieldset {min-width:0; padding:0; margin:0; border:0}
+legend {padding:0; margin-bottom:5px}
+.choices {display:flex; background:var(--paper); border:1px solid #c9d3d2; padding:3px; border-radius:9px}
+.choices button {border:0; min-height:32px; padding:5px 11px; border-radius:6px}
+.choices button[aria-pressed="true"] {color:white; background:var(--teal)}
+.workspace {display:grid; grid-template-columns:minmax(0,1.62fr) minmax(417px,1fr); gap:20px; align-items:start}
+.panel {min-width:0; background:var(--paper); border:1px solid var(--rule); border-radius:16px; box-shadow:var(--shadow)}
+.detail {padding:clamp(15px,2vw,28px); position:sticky; top:12px}
+.row {display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+#player {font-size:clamp(17px,1.6vw,22px); letter-spacing:-.5px; max-width:100%; padding:5px 8px; margin-left:-8px; border-color:transparent}
+#player:hover {border-color:var(--rule)}
+#month {border-radius:6px; color:var(--ink); font-weight:700; font-size:15px}
+.metrics {display:grid; grid-template-columns:1fr 1fr .75fr; margin:20px 0 5px; gap:8px}
+.metrics div:nth-child(n+2) {border-left:1px solid var(--rule); padding-left:clamp(10px,1.7vw,29px)}
+.metrics span {font-size:13px; display:flex; align-items:center; gap:7px; font-weight:600}
+.metrics b {display:block; font-size:clamp(28px,3.2vw,44px); letter-spacing:-1.4px; line-height:1.25}
+.metrics .line::before {content:""; width:18px; border-top:3px solid currentColor; display:inline-block}
+.metrics .line.published::before {border-top-style:dashed}
+.published {color:var(--blue)}
+.simulated,.up {color:var(--teal)}
+.down {color:var(--down)}
+#chart {width:100%; height:clamp(245px,34vh,380px); display:block; touch-action:pan-y; cursor:crosshair; user-select:none}
+#chart text {fill:var(--muted); font:12px system-ui,sans-serif}
+.month-nav {display:flex; align-items:center; gap:6px}
+.month-nav button {font-size:18px; min-width:38px; min-height:38px; padding:3px}
+#slider {min-width:0; width:100%; flex:1; margin:0; height:36px}
+#latest {font-size:13px; padding-inline:10px}
+.summary {display:grid; gap:8px; margin:18px 0; padding:15px 0; border:solid var(--rule); border-width:1px 0; font-size:14px}
+.summary span {color:var(--muted)}
+.summary strong {font-weight:600}
+.hint,footer {font-size:13px; line-height:1.55}
+.plain {border:0; padding:0; color:var(--teal); min-height:32px; font-weight:600; font-size:13px}
+.roster {overflow:hidden}
+.roster-head {padding:20px 18px 10px}
+.roster-head .hint {margin-top:6px}
+table {width:100%; border-collapse:collapse; text-align:right; font-size:14px; white-space:nowrap}
+td,th {padding:0 7px; border-bottom:1px solid #e8edeb}
+th {background:#f7f9f8; font-size:12px; color:var(--muted)}
+th:first-child,td:first-child {padding-left:18px; text-align:left}
+th:last-child,td:last-child {padding-right:18px}
+td button,th button {padding:0; border:0; font:inherit; font-weight:inherit; background:transparent; text-align:inherit; width:100%; min-height:36px}
+th button::after {content:""; display:inline-block; width:10px; margin-left:2px}
+th[aria-sort=descending] button::after {content:"↓"}
+th[aria-sort=ascending] button::after {content:"↑"}
+th button:focus-visible,td button:focus-visible {outline-offset:-2px}
+td button:hover:not(:disabled),th button:hover:not(:disabled) {background:transparent; text-decoration:underline; text-underline-offset:3px}
+tbody tr {cursor:pointer}
+tbody tr:hover {background:#f6faf8}
+tbody tr.selected {background:var(--wash); font-weight:700; box-shadow:inset 3px 0 var(--teal)}
+tr:last-child td {border-bottom:0}
+td:last-child {font-weight:600}
+#asof {font-size:13px; color:var(--muted)}
+footer {max-width:870px; margin-top:20px}
+footer p {margin-top:9px}
+summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; width:fit-content}
+@media (max-width:1010px) {
+  .workspace {grid-template-columns:minmax(0,1fr)}
+  main {max-width:830px}
+  .detail {position:static}
+  #chart {height:clamp(240px,40vw,320px)}
+  .controls {width:100%}
+}
+@media (max-width:510px) {
+  main {padding:16px 10px}
+  header {padding:0 5px; margin-bottom:15px}
+  h1 {font-size:33px}
+  header p {font-size:14px}
+  .controls {justify-content:space-between; gap:5px}
+  .choices button {font-size:13px; padding-inline:8px}
+  .metrics span {font-size:12px; gap:4px}
+  .metrics b {font-size:28px}
+  .metrics .line::before {width:11px}
+  .metrics div:nth-child(n+2) {padding-left:8px}
+  .metrics {margin-top:10px}
+  #month {font-size:13px}
+  .detail {padding:13px}
+  #chart {height:220px}
+  th,td {padding:0 4px; font-size:12px}
+  th:first-child,td:first-child {padding-left:10px}
+  th:last-child,td:last-child {padding-right:10px}
+  td:first-child button {max-width:39vw; overflow:hidden; text-overflow:ellipsis; vertical-align:middle}
+  .summary {font-size:13px}
+  .summary .row {gap:2px 6px}
+}
+@media print {
+  body {background:#fff}
+  .workspace {display:block}
+  .detail {position:static}
+  .roster {break-inside:avoid}
+  button,.month-nav,.controls {display:none}
+  td button,th button {display:block; min-height:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="kicker"><span class="mark" aria-hidden="true"></span>Classical chess &nbsp;/&nbsp; FIDE Open top 20</div>
+      <h1>Published vs simulated Elo</h1>
+      <p id="intro">Follow the December 2026 top 20, one monthly rating list at a time.</p>
+    </div>
+    <div class="controls">
+      <label><span class="label">Start replay</span><select id="start"></select></label>
+      <fieldset><legend class="label">Draw weight</legend>
+        <div class="choices">
+          <button id="zero" type="button" aria-pressed="true">Ignore draws</button>
+          <button id="half" type="button" aria-pressed="false">Half</button>
+        </div>
+      </fieldset>
+    </div>
+  </header>
+  <div class="workspace">
+    <section class="panel detail" aria-label="Selected player">
+      <div class="row">
+        <select id="player" aria-label="Player"></select>
+        <output id="month" for="slider"></output>
+      </div>
+      <div class="metrics">
+        <div class="published"><span class="line published">Published</span><b id="pub"></b></div>
+        <div class="simulated"><span class="line">Simulated</span><b id="sim"></b></div>
+        <div><span>Gap</span><b id="gap"></b></div>
+      </div>
+      <svg id="chart" role="img" aria-label="Monthly Elo history"></svg>
+      <div class="month-nav">
+        <button id="prev" aria-label="Previous month">←</button>
+        <input type="range" id="slider" min="0" step="1" aria-label="Rating list month">
+        <button id="next" aria-label="Next month">→</button>
+        <button id="latest">Latest</button>
+      </div>
+      <div class="summary">
+        <div class="row"><span id="periodLabel">This list</span><strong id="record"></strong></div>
+        <div class="row"><span id="runningLabel">Since the start</span><strong id="running"></strong></div>
+        <div class="row"><span>Simulated peak to date</span><strong id="peak"></strong></div>
+      </div>
+      <p class="hint" id="explain"></p>
+      <div class="row">
+        <button class="plain" id="csv">Download player CSV ↓</button>
+        <a id="source" class="hint" target="_blank" rel="noopener">FIDE rating history ↗</a>
+      </div>
+    </section>
+    <section class="panel roster" aria-labelledby="cohort">
+      <div class="roster-head">
+        <div class="row"><h2 id="cohort">All 20 players</h2><b id="asof"></b></div>
+        <p class="hint">Select a player to trace their ratings. Select a heading to sort.</p>
+      </div>
+      <table aria-label="Monthly Elo comparison for the December 2026 top 20">
+        <thead><tr>
+          <th scope="col"><button data-key="name">Player</button></th>
+          <th scope="col"><button data-key="pub">FIDE</button></th>
+          <th scope="col"><button data-key="sim">Sim</button></th>
+          <th scope="col"><button data-key="gap">Gap</button></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </div>
+  <footer>
+    <details>
+      <summary>How the simulation works</summary>
+      <p>We start each player at the published rating on the selected list. Each replay changes only that player's rating, using all their FIDE standard games against all opponents. Opponents keep their historical ratings, even for games between two players shown here. The simulated ratings are independent scenarios.</p>
+      <p>We use the player's simulated rating at the start of each event, FIDE's expected score table, the applicable rating gap rule and the recorded K factor. If an event began before the selected starting list, we use its reported opening rating. Changes are added and rounded once per monthly list. A month with no new games carries both ratings forward.</p>
+      <p>The published line comes directly from FIDE's rating histories. The simulated line describes the same game results under a different scoring rule. It does not predict future ratings or how players would change their strategy. A large gap can reflect the starting date, opponents, draw frequency and decisive results.</p>
+      <p>The roster is fixed to the <a href="https://ratings.fide.com/download/standard_dec26frl.zip">December 2026 standard list</a>. Earlier months follow those same people. The table shows no other players who were in the top 20 at the time.</p>
+      <p><a href="https://github.com/actionatadistance/elo-investigation">Data, checks and source code on GitHub ↗</a></p>
+    </details>
+  </footer>
+  <noscript>Enable JavaScript to use the tracker. The monthly CSV is also available in the repository.</noscript>
+</main>
+<script type="application/json" id="data">
+{"months":["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"players":[{"name":"Magnus Carlsen","id":1503014,"published":[2840,2841,2823,2823,2823,2823,2823,2804],"record":[[0,0,0],[4,2,1],[3,3,4],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[1,9,1]]},{"name":"Fabiano Caruana","id":2020009,"published":[2788,2792,2792,2792,2789,2784,2783,2792],"record":[[0,0,0],[2,7,0],[0,0,0],[0,0,0],[3,8,2],[3,5,1],[4,6,1],[5,8,1]]},{"name":"Hikaru Nakamura","id":2016192,"published":[2792,2792,2792,2792,2792,2792,2792,2792],"record":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]},{"name":"Javokhir Sindarov","id":14205483,"published":[2776,2777,2777,2777,2778,2782,2782,2782],"record":[[0,0,0],[2,6,1],[0,0,0],[0,0,0],[2,6,1],[5,4,1],[0,0,0],[0,0,0]]},{"name":"Wei Yi","id":8603405,"published":[2753,2753,2753,2752,2752,2758,2761,2758],"record":[[0,0,0],[0,0,0],[0,0,0],[0,2,0],[0,0,0],[5,5,0],[5,2,0],[1,3,0]]},{"name":"Wesley So","id":5202213,"published":[2754,2753,2765,2765,2774,2770,2771,2757],"record":[[0,0,0],[0,8,0],[2,8,0],[0,0,0],[2,11,0],[4,4,1],[4,6,1],[4,7,3]]},{"name":"Alireza Firouzja","id":12573981,"published":[2759,2744,2749,2757,2757,2757,2757,2756],"record":[[0,0,0],[0,2,3],[3,5,2],[2,5,0],[0,0,0],[0,0,0],[0,0,0],[3,9,2]]},{"name":"Anish Giri","id":24116068,"published":[2767,2764,2764,2764,2757,2752,2747,2756],"record":[[0,0,0],[1,7,1],[0,0,0],[0,0,0],[1,6,2],[5,3,2],[4,1,2],[4,9,1]]},{"name":"Nodirbek Abdusattorov","id":14204118,"published":[2780,2777,2766,2762,2762,2780,2772,2751],"record":[[0,0,0],[1,6,0],[1,7,1],[1,5,1],[0,0,0],[6,5,0],[2,1,2],[3,7,4]]},{"name":"R Praggnanandhaa","id":25059530,"published":[2733,2735,2750,2750,2761,2763,2763,2751],"record":[[0,0,0],[1,7,1],[5,2,3],[0,0,0],[4,7,2],[3,7,0],[0,0,0],[2,9,3]]},{"name":"Vincent Keymer","id":12940690,"published":[2759,2767,2767,2767,2764,2761,2761,2750],"record":[[0,0,0],[3,4,1],[1,8,1],[0,0,0],[3,7,3],[2,7,1],[0,0,0],[2,9,3]]},{"name":"Jan-Krzysztof Duda","id":1170546,"published":[2739,2739,2743,2743,2743,2741,2741,2740],"record":[[0,0,0],[0,0,0],[2,0,0],[0,0,0],[0,0,0],[4,5,1],[0,0,0],[4,7,3]]},{"name":"Viswanathan Anand","id":5000017,"published":[2739,2739,2739,2739,2739,2739,2739,2739],"record":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]},{"name":"Leinier Dominguez Perez","id":3503240,"published":[2732,2732,2732,2732,2732,2732,2732,2732],"record":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]},{"name":"Le Quang Liem","id":12401137,"published":[2731,2731,2731,2732,2732,2732,2732,2731],"record":[[0,0,0],[0,0,0],[0,0,0],[2,5,1],[0,0,0],[0,0,0],[0,0,0],[3,8,3]]},{"name":"Ian Nepomniachtchi","id":4168119,"published":[2729,2733,2735,2719,2719,2719,2719,2725],"record":[[0,0,0],[5,4,0],[4,10,3],[5,2,2],[0,0,0],[0,0,0],[0,0,0],[4,7,3]]},{"name":"Arjun Erigaisi","id":35009192,"published":[2751,2761,2757,2759,2759,2746,2746,2724],"record":[[0,0,0],[3,4,0],[2,6,1],[2,4,1],[0,0,0],[2,7,1],[3,4,0],[4,5,5]]},{"name":"Jorden Van Foreest","id":1039784,"published":[2735,2728,2728,2728,2706,2716,2715,2722],"record":[[0,0,0],[2,10,3],[3,5,1],[0,0,0],[0,4,5],[6,2,1],[4,0,2],[5,4,4]]},{"name":"Levon Aronian","id":13300474,"published":[2724,2724,2724,2721,2725,2725,2719,2720],"record":[[0,0,0],[0,0,0],[0,0,0],[0,8,0],[1,7,1],[4,4,0],[2,7,2],[1,12,1]]},{"name":"M. Amin Tabatabaei","id":12521213,"published":[2714,2714,2722,2726,2737,2728,2720,2720],"record":[[0,0,0],[0,0,0],[5,6,0],[5,3,0],[5,2,0],[6,5,3],[3,3,1],[0,0,0]]}],"runs":{"0":{"0":[[2840,2843,2829,2829,2829,2829,2829,2825],[2788,2797,2797,2797,2799,2800,2805,2819],[2792,2792,2792,2792,2792,2792,2792,2792],[2776,2780,2780,2780,2784,2792,2792,2792],[2753,2753,2753,2753,2753,2765,2770,2771],[2754,2754,2765,2765,2775,2779,2786,2779],[2759,2744,2750,2758,2758,2758,2758,2759],[2767,2765,2765,2765,2759,2756,2753,2763],[2780,2782,2779,2777,2777,2797,2790,2774],[2733,2734,2749,2749,2760,2771,2771,2764],[2759,2767,2766,2766,2766,2764,2764,2757],[2739,2739,2743,2743,2743,2745,2745,2747],[2739,2739,2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732,2732,2732],[2731,2731,2731,2733,2733,2733,2733,2731],[2729,2738,2740,2731,2731,2731,2731,2734],[2751,2762,2764,2767,2767,2765,2770,2747],[2735,2731,2738,2738,2715,2726,2724,2728],[2724,2724,2724,2724,2726,2735,2731,2731],[2714,2714,2730,2739,2751,2745,2745,2745]],"50":[[2840,2842,2826,2826,2826,2826,2826,2814],[2788,2794,2794,2794,2793,2791,2793,2805],[2792,2792,2792,2792,2792,2792,2792,2792],[2776,2778,2778,2778,2780,2786,2786,2786],[2753,2753,2753,2753,2753,2762,2766,2765],[2754,2753,2764,2764,2773,2773,2777,2766],[2759,2744,2750,2758,2758,2758,2758,2758],[2767,2765,2765,2765,2758,2754,2750,2760],[2780,2780,2773,2770,2770,2788,2780,2761],[2733,2735,2750,2750,2761,2767,2767,2757],[2759,2767,2767,2767,2765,2762,2762,2753],[2739,2739,2743,2743,2743,2743,2743,2744],[2739,2739,2739,2739,2739,2739,2739,2739],[2732,2732,2732,2732,2732,2732,2732,2732],[2731,2731,2731,2733,2733,2733,2733,2731],[2729,2735,2737,2725,2725,2725,2725,2729],[2751,2762,2761,2763,2763,2755,2757,2734],[2735,2729,2733,2733,2710,2721,2720,2725],[2724,2724,2724,2722,2725,2729,2724,2724],[2714,2714,2726,2733,2744,2736,2732,2732]]}}}
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {months, players, runs} = JSON.parse($('data').textContent);
+const last = months.length - 1;
+const starts = Object.keys(runs).map(Number);
+const params = new URLSearchParams(location.hash.slice(1));
+const monthName = i => new Date(months[i] + '-01T00:00:00Z').toLocaleDateString('en-US', {
+  month:'short', year:'numeric', timeZone:'UTC'
+});
+const labels = months.map((_,i) => monthName(i));
+const elo = value => value.toLocaleString('en-US');
+const signed = n => n > 0 ? '+' + n : n < 0 ? '−' + (-n) : '0';
+const direction = n => n > 0 ? 'up' : n < 0 ? 'down' : '';
+let start = starts.find(i => months[i] === params.get('start')) ?? 0;
+let who = Math.max(0, players.findIndex(p => String(p.id) === params.get('player')));
+let weight = params.get('draw') === '50' ? 50 : 0;
+let date = months.indexOf(params.get('month'));
+if (date < start) date = last;
+let sortKey = 'pub', order = -1;
+const simulated = p => runs[start][weight][p];
+const save = () => {
+  const query = new URLSearchParams({
+    player:players[who].id, start:months[start], month:months[date], draw:weight
+  });
+  try { history.replaceState(null, '', '#' + query); } catch { /* Local viewer without URL access. */ }
+};
+const graph = $('chart');
+let axes;
+function drawChart() {
+  const W = graph.clientWidth, H = graph.clientHeight;
+  if (!W || !H) return;
+  const pub = players[who].published.slice(start), sim = simulated(who);
+  const low = Math.min(...pub, ...sim), high = Math.max(...pub, ...sim);
+  const tick = [2,5,10,20,25,50,75,100,125,150,200,250].find(n => n >= (high-low)/5) ?? 300;
+  const min = Math.floor((low - .2*tick)/tick)*tick;
+  const max = Math.ceil((high + .2*tick)/tick)*tick;
+  const L = 44, R = W-13, T = 22, B = H-31;
+  const x = i => L + (i-start)*(R-L)/(last-start);
+  const y = n => T + (max-n)*(B-T)/(max-min);
+  axes = {L,R,T,B,x,y};
+  graph.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  graph.setAttribute('aria-label', players[who].name + ' published and simulated ratings, ' + labels[start] + ' through ' + labels[last]);
+  const parts = [];
+  for (let value = min; value <= max; value += tick) {
+    parts.push('<path stroke="#dce5e5" d="M' + L + ' ' + y(value) + 'H' + R + '"/>');
+    parts.push('<text text-anchor="end" x="' + (L-8) + '" y="' + (y(value)+4) + '">' + elo(value) + '</text>');
+  }
+  const slots = Math.min(last-start,Math.max(2,Math.floor((R-L)/76)));
+  for (let i=0; i<=slots; i++) {
+    const index = start + Math.round((last-start)*i/slots);
+    const anchor = i===0 ? 'start' : i===slots ? 'end' : 'middle';
+    const label = last-start < 12 ? labels[index].slice(0,3) : labels[index].replace(' 20',' ’');
+    parts.push('<text text-anchor="' + anchor + '" x="' + x(index) + '" y="' + (H-7) + '">' + label + '</text>');
+  }
+  function steps(values) {
+    let line = 'M' + L + ' ' + y(values[0]);
+    for (let i=1; i<values.length; i++) {
+      line += 'H' + x(start+i).toFixed(2) + 'V' + y(values[i]).toFixed(2);
+    }
+    return line;
+  }
+  parts.push('<g fill="none" stroke-linejoin="round" stroke-linecap="round">');
+  parts.push('<path d="' + steps(sim) + '" stroke="var(--teal)" stroke-width="2.8"/>');
+  parts.push('<path d="' + steps(pub) + '" stroke="var(--blue)" stroke-width="2.3" stroke-dasharray="5 4"/>');
+  parts.push('<path id="cursor" stroke="#84959c" stroke-width="1.2" stroke-dasharray="3 4"/>');
+  parts.push('<circle id="simDot" fill="var(--teal)" r="5" stroke="white" stroke-width="1.8"/>');
+  parts.push('<circle id="pubDot" fill="var(--blue)" r="4.2" stroke="white" stroke-width="1.6"/></g>');
+  graph.innerHTML = parts.join('');
+  mark();
+}
+function mark() {
+  if (!axes) return;
+  const {x,y,T,B} = axes, point = x(date);
+  const pub = players[who].published[date], sim = simulated(who)[date-start];
+  $('cursor').setAttribute('d','M' + point + ' ' + T + 'V' + B);
+  for (const [id,v] of [['pubDot',pub],['simDot',sim]]) {
+    $(id).setAttribute('cx',point);
+    $(id).setAttribute('cy',y(v));
+  }
+  $('simDot').setAttribute('r',pub === sim ? 7 : 5);
+}
+function table() {
+  const values = players.map((p,i) => {
+    const pub = p.published[date], sim = simulated(i)[date-start];
+    return {i,name:p.name,pub,sim,gap:sim-pub};
+  });
+  values.sort((a,b) => order * (sortKey==='name' ? a.name.localeCompare(b.name) : a[sortKey]-b[sortKey]) || a.i-b.i);
+  const active = document.activeElement;
+  for (const item of values) {
+    const tr = $('row' + item.i);
+    tr.classList.toggle('selected',item.i===who);
+    tr.cells[0].firstChild.setAttribute('aria-pressed',item.i===who);
+    tr.cells[1].textContent = elo(item.pub);
+    tr.cells[2].textContent = elo(item.sim);
+    tr.cells[3].textContent = signed(item.gap);
+    tr.cells[3].className = direction(item.gap);
+    $('rows').append(tr);
+  }
+  if (active && $('rows').contains(active)) active.focus({preventScroll:true});
+  for (const button of document.querySelectorAll('th button')) {
+    if (button.dataset.key===sortKey) button.parentNode.setAttribute('aria-sort',order===1?'ascending':'descending');
+    else button.parentNode.removeAttribute('aria-sort');
+  }
+}
+function showMonth(value) {
+  date = Math.min(last,Math.max(start,value));
+  const player = players[who], line = simulated(who);
+  const pub = player.published[date], sim = line[date-start], gap = sim-pub;
+  $('slider').value = date;
+  $('slider').setAttribute('aria-valuetext',labels[date]);
+  $('prev').disabled = start===date;
+  $('next').disabled = $('latest').disabled = last===date;
+  $('month').textContent = $('asof').textContent = labels[date];
+  $('pub').textContent = elo(pub);
+  $('sim').textContent = elo(sim);
+  $('gap').textContent = signed(gap);
+  $('gap').className = direction(gap);
+  const [w,d,l] = player.record[date];
+  $('periodLabel').textContent = labels[date] + ' list';
+  $('record').textContent = date === start ? 'Starting rating' : w+d+l===0 ? 'No rated games' :
+    w + ' W  ·  ' + d + ' D  ·  ' + l + ' L';
+  let games=0,draws=0;
+  for (let i=start+1; i<=date; i++) {
+    const [a,b,c] = player.record[i];
+    games += a+b+c;
+    draws += b;
+  }
+  $('runningLabel').textContent = 'Since ' + labels[start];
+  $('running').textContent = elo(games) + (games===1?' game':' games') + '  ·  ' + elo(draws) + (draws===1?' draw':' draws');
+  const peak = Math.max(...line.slice(0,date-start+1));
+  $('peak').textContent = elo(peak) + '  ·  ' + labels[start+line.indexOf(peak)];
+  mark();
+  table();
+}
+function refresh() {
+  $('start').value = start;
+  $('player').value = who;
+  $('slider').min = start;
+  $('slider').max = last;
+  $('zero').setAttribute('aria-pressed',weight===0);
+  $('half').setAttribute('aria-pressed',weight===50);
+  $('source').href = 'https://ratings.fide.com/profile/' + players[who].id + '/chart';
+  $('explain').textContent = (weight===0 ? 'Draws cause no rating change.' : 'Draws have half their usual effect on the rating.') +
+    ' Wins and losses count in full. Each opponent keeps their historical rating. The gap is simulated Elo minus published Elo.';
+  date = Math.max(date,start);
+  drawChart();
+  showMonth(date);
+}
+function choose(i) {
+  who=i; refresh(); save();
+}
+for (const i of starts) $('start').add(new Option(labels[i],i));
+if (starts.length===1) $('start').disabled = true;
+players.forEach((p,i) => {
+  $('player').add(new Option(p.name,i));
+  const tr=$('rows').insertRow();
+  tr.id='row' + i;
+  const button=document.createElement('button');
+  button.textContent=p.name;
+  button.title=p.name;
+  tr.insertCell().append(button);
+  for (let j=0;j<3;j++) tr.insertCell();
+  tr.addEventListener('click',() => {
+    choose(i);
+    if (matchMedia('(max-width:1010px)').matches) document.querySelector('.detail').scrollIntoView({block:'start'});
+  });
+});
+$('player').onchange = e => choose(+e.target.value);
+$('start').onchange = e => { start=+e.target.value; refresh(); save(); };
+$('zero').onclick = () => { weight=0; refresh(); save(); };
+$('half').onclick = () => { weight=50; refresh(); save(); };
+for (const button of document.querySelectorAll('th button')) {
+  button.onclick = () => {
+    const key = button.dataset.key;
+    order = key === sortKey ? -order : key==='name' ? 1 : -1;
+    sortKey=key; table();
+  };
+}
+$('prev').onclick = () => { showMonth(date-1); save(); };
+$('next').onclick = () => { showMonth(date+1); save(); };
+$('latest').onclick = () => { showMonth(last); save(); };
+$('slider').oninput = e => showMonth(+e.target.value);
+$('slider').onchange = save;
+function seek(e) {
+  if (!axes) return;
+  const pos = e.clientX-graph.getBoundingClientRect().left-axes.L;
+  showMonth(start+Math.round(pos/(axes.R-axes.L)*(last-start)));
+}
+graph.onpointerdown = e => { graph.setPointerCapture(e.pointerId); seek(e); };
+graph.onpointermove = e => { if (graph.hasPointerCapture(e.pointerId)) seek(e); };
+graph.onpointerup = e => { seek(e); save(); };
+$('csv').onclick = () => {
+  const p = players[who];
+  const data = ['fide_id,player,period,draw_weight,published,simulated,gap,wins,draws,losses'];
+  for (let i=start; i<=last; i++) {
+    const pub=p.published[i], sim=simulated(who)[i-start];
+    data.push([p.id,p.name,months[i]+'-01',weight/100,pub,sim,sim-pub,...(i===start?[0,0,0]:p.record[i])].join(','));
+  }
+  const url = URL.createObjectURL(new Blob([data.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href=url;
+  link.download='elo-'+p.id+'-'+months[start]+'-draws-'+weight+'.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+refresh();
+new ResizeObserver(drawChart).observe(graph);
+</script>
+</body>
+</html>

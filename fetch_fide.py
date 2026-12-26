@@ -63,7 +63,7 @@ def cells(row):
     return [unescape(re.sub(r"<[^>]+>", "", text)).strip() for text in fields]
 
 
-def parse_period(period, page, game_count):
+def parse_period(period, page, game_count, *, include_k=False):
     month = datetime.fromisoformat(period).strftime("%B %Y")
     if f"Standard Ratings {month}" not in page:
         raise ValueError(f"{period} is missing the standard rating report")
@@ -100,6 +100,11 @@ def parse_period(period, page, game_count):
                     "expected": expected,
                 }
             )
+            if include_k:
+                k = int(fields[8])
+                if k <= 0 or k * Decimal(fields[7]) != Decimal(fields[9]):
+                    raise ValueError(f"Check the K factor in event {event_id}")
+                event_games[-1]["k"] = k
         if (
             len(event_games) != int(summary[6])
             or sum(g["score"] for g in event_games) != Decimal(summary[5])

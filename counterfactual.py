@@ -75,6 +75,9 @@ class Game:
     start: str
     opponent_rating: int
     score: float
+    k: int = 10
+    # An event may have begun before the replay's first rating list.
+    opening_rating: int | None = None
 
 
 def rows(filename):
@@ -122,7 +125,7 @@ def as_of(history, date):
 
 
 def event_change(event, rating, draw_weight):
-    """Unrounded change at K=10, for one event at Carlsen's tournament-start rating."""
+    """Unrounded change using the tournament-start rating and recorded K."""
     if draw_weight == 0:
         event = [g for g in event if g.score != 0.5]
     if not event:
@@ -141,16 +144,18 @@ def event_change(event, rating, draw_weight):
             gap = min(400, max(-400, gap))
         error = int(game.score * 100) - expected_percent(gap)
         weight = draw_weight if game.score == 0.5 else 1
-        change += Decimal(error) * weight / 10
+        change += Decimal(error) * game.k * weight / 100
     return change
 
 
-def replay(games, draw_weight, start=START):
-    """Keep opponents fixed. Change only Carlsen's rating after each rating period."""
+def replay(games, draw_weight, start=START, *, initial_rating=None):
+    """Keep opponents fixed. Update one player's rating after each rating period."""
     weight = Decimal(str(draw_weight))
     if not weight.is_finite() or not 0 <= weight <= 1:
         raise ValueError("Draw weight must be between 0 and 1")
-    current = as_of(published_ratings(), start)
+    current = (
+        as_of(published_ratings(), start) if initial_rating is None else initial_rating
+    )
     history = {start: current}
     ordered = sorted(games, key=lambda g: (g.period, g.event))
     for period, month in groupby(ordered, key=lambda g: g.period):
@@ -158,7 +163,15 @@ def replay(games, draw_weight, start=START):
         for _, group in groupby(month, key=lambda g: g.event):
             event = list(group)
             # An event can start before a different tournament is rated.
-            delta += event_change(event, as_of(history, event[0].start), weight)
+            first = event[0]
+            opening = (
+                as_of(history, first.start)
+                if first.start >= start
+                else first.opening_rating
+            )
+            if opening is None:
+                raise ValueError(f"Missing pre-replay rating for {first.event}")
+            delta += event_change(event, opening, weight)
         current += int(delta.quantize(Decimal(1), rounding=ROUND_HALF_UP))
         history[period] = current
     return history
