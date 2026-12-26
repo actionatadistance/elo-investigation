@@ -14,6 +14,10 @@ decisive games**. Yet he scored **205.5 points against 205.73 expected**.
 Ignoring draws measures how often he wins when somebody wins. It cannot
 tell us what his drawn games would have become under different rules.
 
+[Carlsen against the December 2026 top 20](TOP20.md) covers 207 meetings
+with the other members of that list, including a 7–31–1 record against
+Fabiano Caruana.
+
 ## Does the same pattern show up for other players?
 
 We checked [197,442 long games](data/broadcasts.csv.gz) from
