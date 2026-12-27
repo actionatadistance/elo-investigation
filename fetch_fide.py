@@ -71,10 +71,21 @@ def parse_period(period, page, game_count, *, include_k=False):
     for event in page.split("/report.phtml?event=")[1:]:
         event_id = int(event.split("&", 1)[0])
         start, end = re.findall(r'dates_span">([\d-]+)', event)
-        if not "2016-01-01" <= start <= end < period <= "2026-12-01":
+        # A December event can be posted late, after the January baseline.
+        if not "2015-12-01" <= start <= end < period <= "2026-12-01":
             raise ValueError(f"Check the date range for event {event_id}")
         rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", event, re.DOTALL)
-        summary = cells(rows[1])
+        # When the player's K changes between events FIDE adds a note row.
+        summary = next(
+            (
+                fields
+                for fields in map(cells, rows)
+                if len(fields) == 10 and fields[1].isdigit() and fields[6].isdigit()
+            ),
+            None,
+        )
+        if summary is None:
+            raise ValueError(f"Missing summary for event {event_id}")
         event_games = []
         for row in rows:
             color = re.search(r'class="(white|black)_note"', row)

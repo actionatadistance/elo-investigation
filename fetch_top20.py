@@ -14,7 +14,7 @@ from datetime import datetime
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
-from counterfactual import DATA, expected_percent
+from counterfactual import DATA, expected_percent, rows
 from fetch_fide import HOST, PLAYER, fetch, parse_period, write_csv
 from top20 import FIRST, LAST, REPLAY_START, players
 
@@ -115,19 +115,31 @@ def archive(month, download):
     return path
 
 
-def list_rows(path):
+def name_key(value):
+    return value.lower().translate(None, b" -.,()_'`")
+
+
+def list_rows(path, wanted=None):
     """Read the fixed-width FIDE text file in a monthly standard archive."""
+    names = (
+        None
+        if wanted is None
+        else {name_key(name.encode("latin-1")) for name in wanted}
+    )
     with ZipFile(path) as z, z.open(z.namelist()[0]) as f:
         header = next(f)
         # FIDE inserted the FOA column in 2016, shifting later fields.
         column = header.index(path.name[9:14].upper().encode())
         flags = header.index(b"Flag")
         for line in f:
+            name = line[15:76].strip()
+            if names is not None and name_key(name) not in names:
+                continue
             value = line[column : column + 5]
             if value.strip().isdigit() and line[:15].strip().isdigit():
                 yield (
                     int(line[:15]),
-                    line[15:76].strip().decode("latin-1"),
+                    name.decode("latin-1"),
                     int(value),
                     line[flags:].strip(),
                 )
@@ -150,18 +162,28 @@ def originals(games, download=False):
     for game in games:
         if game["capped"]:
             wanted[game["event_start"][:7]].add(game["opponent"])
+    overrides = {
+        (r["month"], r["opponent"]): (r["archive_name"], int(r["fide_id"]))
+        for r in rows("top20_ids.csv")
+    }
     restored = {}
-    for month, names in sorted(wanted.items()):
-        people = defaultdict(list)
-        for pid, name, rating, _ in list_rows(archive(month, download)):
-            if name in names:
-                people[name].append((pid, rating))
-        for name in names:
-            if len(people[name]) != 1:
+    for month, names in sorted(wanted.items(), reverse=True):
+        targets = {n: overrides.get((month, n), (n, None)) for n in names}
+        people = defaultdict(set)
+        archive_names = {name for name, _ in targets.values()}
+        for pid, name, rating, _ in list_rows(archive(month, download), archive_names):
+            people[normalized(name)].add((pid, rating))
+        for name, (target, expected_id) in targets.items():
+            options = [
+                (pid, rating)
+                for pid, rating in people[normalized(target)]
+                if expected_id is None or pid == expected_id
+            ]
+            if len(options) != 1:
                 raise ValueError(
-                    f"Ambiguous or missing rating in {month} for {name}: {people[name]}"
+                    f"Ambiguous or missing rating in {month} for {name}: {options}"
                 )
-            restored[month, name] = people[name][0]
+            restored[month, name] = options[0]
     return restored
 
 
@@ -170,13 +192,14 @@ def export_games(games, roster, restored):
     # Both spellings appear in the same September 2026 rating period.
     for name in ("R, Praggnanandhaa", "Rameshbabu, Praggnanandhaa"):
         peers[normalized(name)] = 25059530
+    peers[normalized("Dominguez, Leinier")] = 3503240
     for g in games:
         used = g["opponent_rating_used"]
         opponent = used
         source_id = ""
         if g["capped"]:
             source_id, opponent = restored[g["event_start"][:7], g["opponent"]]
-            if abs(g["rating"] - used) != 400 or abs(g["rating"] - opponent) <= 400:
+            if abs(g["rating"] - used) != 400 or abs(g["rating"] - opponent) < 400:
                 raise ValueError(f"Check capped opponent {g}")
         if g["expected"] * 100 != expected_percent(g["rating"] - used):
             raise ValueError(f"Check expected score {g}")

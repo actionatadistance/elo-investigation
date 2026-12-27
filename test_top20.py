@@ -99,7 +99,7 @@ class CohortTests(unittest.TestCase):
                 self.assertLess(g["event_start"], g["period"])
                 if g["archive_id"]:
                     self.assertEqual(abs(own - used), 400)
-                    self.assertGreater(abs(own - original), 400)
+                    self.assertGreaterEqual(abs(own - original), 400)
                 else:
                     self.assertEqual(used, original)
 

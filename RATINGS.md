@@ -12,15 +12,30 @@ rating. **Start replay** resets everyone to a chosen published list.
 The group is fixed to the [December 2026 FIDE Open top 20](https://ratings.fide.com/download/standard_dec26frl.zip).
 Each line uses **all of that player's standard-rated opponents**, including
 players outside the top 20. The comparison starts with everyone's published
-rating on the **May 2026** list and follows seven monthly updates through
-December. A flat line can mean the player had no rated games in a month.
+rating on the **July 2021** list and follows 65 monthly updates through
+December 2026. A flat line can mean the player had no rated games in a month.
 
 ![Published and simulated Elo over time for the December 2026 top 20](figures/top20.svg)
 
-In this window Carlsen goes from 2,840 to **2,804 published** and **2,825
-simulated**. Caruana goes from 2,788 to **2,792** and **2,819**. The gap
-between them narrows from 12 points on the actual December list to 6 in the
-two independent replays.
+Carlsen's published lead over Caruana is **12 points** on the December
+2026 list. In the replay from July 2021, the lead is **11**. Ignoring
+draws lifts both players by almost the same amount over this interval.
+
+## How much does the start date matter?
+
+Each row starts over from that month's official rating and ends at the
+December 2026 list. The final column is the median of the other 19
+players' simulated ratings minus their individual published ratings.
+
+| Starting list | Carlsen simulated | Gap vs 2,804 | Caruana simulated | Gap vs 2,792 | Median gap among Carlsen's peers |
+|:--|--:|--:|--:|--:|--:|
+| July 2021 | 2,898 | +94 | 2,887 | +95 | +51 |
+| January 2022 | 2,887 | +83 | 2,885 | +93 | +52 |
+| January 2023 | 2,867 | +63 | 2,878 | +86 | +43 |
+| January 2024 | 2,836 | +32 | 2,867 | +75 | +36 |
+| January 2025 | 2,829 | +25 | 2,852 | +60 | +27 |
+| January 2026 | 2,825 | +21 | 2,836 | +44 | +12 |
+| May 2026 | 2,825 | +21 | 2,819 | +27 | +9 |
 
 ## How to read the simulations
 
@@ -45,10 +60,10 @@ starting rating.
 
 ## Checks and sources
 
-The 758 player results come from 77 individual FIDE standard calculations.
-There are 168 meetings within the group. Each contributes a result to
-both players' histories, leaving 590 distinct games. The normal-weight
-replay reproduces all 160 published values in the comparison, including
+The 6,265 player results come from 654 individual FIDE standard calculations.
+There are 898 meetings within the group. Each contributes a result to
+both players' histories, leaving 5,367 distinct games. The normal-weight
+replay reproduces all 1,320 published values in the comparison, including
 starting ratings and inactive months.
 
 - [Players and FIDE IDs](data/top20.csv) fix the cohort. [Published lists](data/top20_lists.csv)
@@ -66,6 +81,12 @@ starting ratings and inactive months.
   for example [Caruana in December](https://ratings.fide.com/calculations.phtml?id_number=2020009&period=2026-12-01&rating=0).
   The peer ID links games within the 20. The importer checks for a reverse
   result in the opponent's report.
+- For games affected by the rating cap, we restore the opponent's
+  rating from the event's opening list before reapplying the rule.
+  [Name and ID matches](data/top20_ids.csv) resolve ambiguous names
+  and spelling differences. Tournament records from
+  [The Week in Chess](https://theweekinchess.com/twic) identify the
+  participants. Ratings come from the FIDE list for that month.
 - [Method and rules](data/README.md) describe how the replay deals with
   rating caps, the expected-score table and rounding. A weight of 1
   provides an independent check against the published values.

@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from counterfactual import DATA, Game, replay, rows
 
 FIRST = "2016-01-01"
-REPLAY_START = "2026-05-01"
+REPLAY_START = "2021-07-01"
 LAST = "2026-12-01"
 
 

@@ -12,11 +12,14 @@ fixed. It starts at 2,844 and peaks at **3,031 in September 2022**.
 
 [**See all 20 rating charts**](RATINGS.md) · [Download tracker and data (ZIP)](https://github.com/actionatadistance/elo-investigation/archive/refs/heads/main.zip) · [Monthly CSV](data/top20_history.csv)
 
-Unzip the download and open `tracker.html` in a browser. Choose a player and move the month slider.
-The table follows the selected month. The common replay currently starts
-in **May 2026**. It resets everyone to that month's published rating, so
-Carlsen ends at 2,825 in this shorter replay. The 2,963 result above
-carries his earlier results forward from January 2016.
+Unzip the download and open `tracker.html` in a browser. Choose a player
+and drag across the chart. The table follows the selected month.
+
+Starting all 20 on the **July 2021** list, Carlsen finishes **94 points**
+above his published rating. Caruana gains **95** and the median for
+Carlsen's 19 peers is **51**. Try a later starting month to see how
+much of the difference reflects earlier games. The 2,963 result above
+starts Carlsen in January 2016.
 
 ## What the gap means
 
