@@ -156,6 +156,15 @@ def rounded_change(period, delta):
     return int(delta.quantize(Decimal(1), rounding=mode))
 
 
+def event_rating(history, first, start):
+    """Use the rating in force when the event opened, including before a reset."""
+    if first.start >= start:
+        return as_of(history, first.start)
+    if first.opening_rating is None:
+        raise ValueError(f"Missing pre-replay rating for {first.event}")
+    return first.opening_rating
+
+
 def replay(games, draw_weight, start=START, *, initial_rating=None):
     """Keep opponents fixed. Update one player's rating after each rating period."""
     weight = Decimal(str(draw_weight))
@@ -170,16 +179,7 @@ def replay(games, draw_weight, start=START, *, initial_rating=None):
         delta = Decimal(0)
         for _, group in groupby(month, key=lambda g: g.event):
             event = list(group)
-            # An event can start before a different tournament is rated.
-            first = event[0]
-            opening = (
-                as_of(history, first.start)
-                if first.start >= start
-                else first.opening_rating
-            )
-            if opening is None:
-                raise ValueError(f"Missing pre-replay rating for {first.event}")
-            delta += event_change(event, opening, weight)
+            delta += event_change(event, event_rating(history, event[0], start), weight)
         current += rounded_change(period, delta)
         history[period] = current
     return history

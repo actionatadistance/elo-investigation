@@ -25,6 +25,7 @@ from top20 import (
     FIRST,
     LAST,
     REPLAY_START,
+    effects,
     monthly,
     period_games,
     players,
@@ -191,6 +192,22 @@ class CohortTests(unittest.TestCase):
         self.assertEqual(event_change([game], 2200, 1), Decimal(20))
         path = replay([game], 0, "2020-02-01", initial_rating=2230)
         self.assertEqual(as_of(path, "2020-03-01"), 2250)
+
+    def test_explain_gap(self):
+        for weight, expected in ((0, 159), (0.5, 44), (1, 0)):
+            summary = list(
+                effects(self.roster, self.sample, self.lists, FIRST, LAST, weight)
+            )
+            self.assertEqual(summary[0]["gap"], expected)
+            if weight == 0:
+                self.assertEqual(summary[0]["draw_effect"], Decimal("392.1"))
+                self.assertEqual(summary[0]["recalculation"], Decimal("-235.1"))
+                self.assertEqual(summary[0]["rounding"], 2)
+            for row in summary:
+                terms = [row[k] for k in ("draw_effect", "recalculation", "rounding")]
+                self.assertEqual(sum(terms), row["gap"])
+                if weight == 1:
+                    self.assertEqual(terms, [0, 0, 0])
 
     def test_monthly_csv_and_tracker_agree(self):
         self.assertEqual(

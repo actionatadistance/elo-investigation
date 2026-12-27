@@ -36,6 +36,26 @@ peaks earlier at **3,031** in September 2022.
 
 ![Simulated minus published Elo for Carlsen, the other 19 and their median](figures/top20-gap.svg)
 
+### Why does Carlsen gain 159 points?
+
+At Carlsen's published ratings, his 287 draws cost him **392.1 Elo**
+before rounding. Removing those changes raises his simulated rating.
+That in turn raises his expected score in later games. His 194 wins and
+31 losses were worth +350.1 in the original reports, but only +115.0
+on the new path. The difference offsets **235.1** of the initial gain.
+Rounding each monthly update adds another **2.0** to the difference.
+
+```text
++392.1  draws removed at the published ratings
+−235.1  wins and losses revalued at the simulated ratings
+  +2.0  difference from monthly rounding
+------
++159.0  simulated minus published in December 2026
+```
+
+Run `python3 top20.py --effects` for all 20. With partial draw weights
+the recalculation term includes the remaining fraction of each draw.
+
 ## Follow each player's ratings
 
 The chart scales vary by player to show how both lines evolved, including
@@ -100,6 +120,67 @@ Starting the simulation in 2016 widens that lead to **62 points**.
 Starting in July 2021 leaves just **11**. Starting in January 2026 puts
 **Caruana 11 points ahead**. A large part of the long-run difference
 comes from carrying the earlier results forward.
+
+## Which rating predicted later results better?
+
+For **19 of the 20 players**, using the published rating in the FIDE
+table gave smaller errors on game scores than using the no-draw rating.
+On decisive games alone, the no-draw rating beat that same benchmark
+for **18 of the 20**. The benchmark matters. FIDE's table estimates
+points, which include draws. We also learned a separate curve for the
+chance of winning a decisive game. With that adjustment and the color
+of the pieces, the published rating was more accurate for **19 of 20**
+on decisive games too.
+
+The table reports mean squared error on later games. Lower is better
+within each row. The last column compares ignoring draws with published
+ratings, using each player's own error.
+
+| Target | Conversion from Elo | Published | Half weight | Ignore draws | Players helped by ignoring draws |
+|:--|:--|--:|--:|--:|--:|
+| Points, 6,030 results | FIDE table | **0.089098** | 0.089483 | 0.092009 | 1 of 20 |
+| Points, 6,030 results | Fitted by color | **0.086042** | 0.086559 | 0.087874 | 1 of 20 |
+| Winner, 2,675 decisions | FIDE table | 0.182592 | 0.179936 | **0.177395** | 18 of 20 |
+| Winner, 2,675 decisions | Fitted by color | **0.155556** | 0.156795 | 0.160022 | 1 of 20 |
+
+For Carlsen, the 182 eligible games yielded **120.5 points** against
+124.16 expected with his published ratings and 136.32 using his no-draw
+ratings in the same FIDE table. He won **75 of the 91 decisions**.
+
+### How we tested the ratings
+
+1. Split the history near its midpoint. Start the first replay in January
+   2016 and use results posted through July 2021 for training. Start the
+   second replay from the actual July 2021 ratings and score games through
+   December 2026. The training period includes the provisional tournament
+   records. All test games come from individual FIDE reports.
+2. For each player, use their rating when the tournament began, before
+   its results were known. Keep their opponent's published rating.
+   All games update the paths. For scoring, exclude tournaments already
+   underway at the start of a replay. Keep the same games for all three
+   paths, requiring each absolute gap to be at most 400. This avoids
+   having to decide which game qualifies for a rating cap in advance.
+3. Convert the gap to a prediction with the FIDE table. For the fitted
+   alternative use `logistic(a + b × gap / 100)`. Estimate a separate
+   intercept and slope for each draw rule, color and target from 6,983
+   earlier player results for points and 3,521 decisions for winners.
+   Freeze these coefficients for the later games. The ratings themselves
+   still update every month.
+4. Compare the prediction with the actual score of 1, ½ or 0. For the
+   winner rows, score only games where somebody won. The table conversion
+   is the same in both rows, while the fitted conversion learns the
+   relationship for each target separately.
+
+Each meeting within the roster can contribute two player results.
+Repeating both training and testing with only opponents outside the
+roster leaves 4,234 test games and 2,063 decisions. The fitted published
+rating still has the lowest pooled error for both targets.
+See [each player's errors and sample sizes](data/top20_accuracy.csv).
+
+These are retrospective comparisons. We selected the roster using the
+final list, and many games share players or events. The counts of players
+favoring each method describe this group. They do not measure statistical
+significance or establish how a new rating system would change play.
 
 ## How to read the simulations
 
@@ -191,6 +272,9 @@ python3 top20.py
 python3 top20.py --player Carlsen --history
 python3 top20.py --start 2026-06 --through 2026-11 --draw-weight 0.5
 python3 top20.py --draw-weight 1
+python3 top20.py --effects --player Carlsen
+python3 evaluate_top20.py
+python3 evaluate_top20.py --csv > data/top20_accuracy.csv
 python3 top20.py --history > data/top20_history.csv
 python3 build_tracker.py
 python3 -m unittest -q

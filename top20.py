@@ -6,8 +6,10 @@ import gzip
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
+from itertools import groupby
 
-from counterfactual import DATA, Game, replay, rows
+from counterfactual import DATA, Game, as_of, event_change, event_rating, replay, rows
 
 FIRST = "2016-01-01"
 REPLAY_START = FIRST
@@ -143,6 +145,37 @@ def monthly(roster, sample, lists, start, end, weight=0):
             }
 
 
+def effects(roster, sample, lists, start, end, weight=0):
+    """Split the final gap into draw weighting, updated expectations and rounding."""
+    games = period_games(sample, start, end)
+    simulated = paths(games, lists, start, weight)
+    weight = Decimal(str(weight))
+    for p in roster:
+        pid = p.fide_id
+        history = simulated[pid]
+        original = drawn = revised = Decimal(0)
+        ordered = sorted(games[pid], key=lambda g: (g.period, g.event))
+        for _, group in groupby(ordered, key=lambda g: (g.period, g.event)):
+            event = list(group)
+            opening = event_rating(history, event[0], start)
+            revised += event_change(event, opening, weight)
+            for g in event:
+                delta = Decimal(int(100 * g.score) - g.expected) * g.k / 100
+                original += delta
+                if g.score == 0.5:
+                    drawn += delta
+        direct = (weight - 1) * drawn or Decimal(0)
+        gap = as_of(history, end) - lists[pid][end]
+        yield {
+            "fide_id": pid,
+            "player": p.display,
+            "draw_effect": direct,
+            "recalculation": revised - original - direct,
+            "rounding": gap - (revised - original),
+            "gap": gap,
+        }
+
+
 def ratings_table(roster, sample, lists, start, end, weight):
     games = period_games(sample, start, end)
     simulated = paths(games, lists, start, weight)
@@ -203,6 +236,9 @@ def main():
         "--history", action="store_true", help="Monthly CSV, including inactive lists"
     )
     mode.add_argument(
+        "--effects", action="store_true", help="CSV breaking down the final rating gap"
+    )
+    mode.add_argument(
         "--versus",
         action="store_true",
         help="Head-to-head records for --player (default Carlsen)",
@@ -236,8 +272,9 @@ def main():
         versus_table(roster, period_games(sample, start, end), selected[0].fide_id)
     else:
         sample = {p.fide_id: sample[p.fide_id] for p in selected}
-        if args.history:
-            records = monthly(selected, sample, lists, start, end, args.draw_weight)
+        if args.history or args.effects:
+            build = monthly if args.history else effects
+            records = build(selected, sample, lists, start, end, args.draw_weight)
             first = next(records)
             writer = csv.DictWriter(sys.stdout, fieldnames=first, lineterminator="\n")
             writer.writeheader()
