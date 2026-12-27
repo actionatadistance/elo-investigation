@@ -2,8 +2,11 @@
 
 import json
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
+from statistics import median
 
+from charts import BLUE, INK, MUTED, TEAL, label
 from top20 import (
     LAST,
     REPLAY_START,
@@ -66,7 +69,6 @@ def build_data(start=REPLAY_START, end=LAST):
 
 def preview(data):
     """Small multiples for readers viewing the repository without JavaScript."""
-    from datetime import datetime
     from html import escape
 
     months = data["months"]
@@ -153,9 +155,94 @@ def preview(data):
     return "\n".join(out) + "\n"
 
 
+def gap_chart(data):
+    """One time and rating scale for the whole cohort, highlighting Carlsen."""
+    dates = [datetime.strptime(m, "%Y-%m") for m in data["months"]]
+    paths = data["runs"]["0"]["0"]
+    gaps = {
+        p["id"]: [s - r for s, r in zip(values, p["published"], strict=True)]
+        for p, values in zip(data["players"], paths, strict=True)
+    }
+    magnus = gaps.pop(1503014)
+    peers = [median(row) for row in zip(*gaps.values(), strict=True)]
+    values = [v for line in [magnus, *gaps.values()] for v in line]
+    step = next(
+        t for t in (10, 20, 25, 50, 100, 200, 500) if max(values) - min(values) <= 6 * t
+    )
+    lo = (min(values) // step) * step
+    hi = max(step, -(-max(values) // step) * step)
+    left, right, top, bottom = 82, 798, 105, 395
+
+    def x(j):
+        return left + (right - left) * j / (len(dates) - 1)
+
+    def y(n):
+        return top + (hi - n) * (bottom - top) / (hi - lo)
+
+    def diff(n):
+        return f"{n:+d}".replace("-", "−") if n else "0"
+
+    def series(line):
+        commands = [f"M{left} {y(line[0]):.1f}"]
+        for j, value in enumerate(line[1:], 1):
+            if value != line[j - 1]:
+                commands.append(f"H{x(j):.1f}V{y(value):.1f}")
+        return "".join(commands) + f"H{right}"
+
+    title = "How far does simulated Elo move from published Elo?"
+    out = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 452" width="1000" height="452" role="img" aria-labelledby="title desc">',
+        f'<title id="title">{title}</title>',
+        f'<desc id="desc">Each player starts at their own published rating in {dates[0]:%B %Y}. In {dates[-1]:%B %Y}, Carlsen’s gap is {diff(magnus[-1])} and the median gap of the other 19 is {diff(peers[-1])}.</desc>',
+        '<rect width="1000" height="452" rx="15" fill="#f7f9fb"/>',
+        '<g font-family="Arial, Helvetica, sans-serif">',
+        label(30, 40, title, 26, INK, 700),
+        label(
+            30,
+            72,
+            f"Draws ignored  ·  {dates[0]:%b %Y} to {dates[-1]:%b %Y}  ·  Each gray line shows one of the other 19 players",
+            17,
+            MUTED,
+        ),
+    ]
+    for n in range(lo, hi + 1, step):
+        stroke = "#84939c" if n == 0 else "#dce4e8"
+        out.append(f'<path d="M{left} {y(n):.1f}H{right}" stroke="{stroke}"/>')
+        out.append(label(left - 11, y(n) + 5, diff(n), 15, MUTED, 400, "end"))
+    for k in range(6):
+        j = round((len(dates) - 1) * k / 5)
+        out.append(
+            label(x(j), 427, dates[j].strftime("%b %Y"), 15, MUTED, 400, "middle")
+        )
+    out.append('<g fill="none" stroke-linejoin="round">')
+    for line in gaps.values():
+        out.append(
+            f'<path d="{series(line)}" stroke="#94a5af" stroke-width="1.4" opacity=".56"/>'
+        )
+    out.append(
+        f'<path d="{series(peers)}" stroke="{BLUE}" stroke-dasharray="7 4" stroke-width="3"/>'
+    )
+    out.append(f'<path d="{series(magnus)}" stroke="{TEAL}" stroke-width="3.6"/>')
+    out.append("</g>")
+    y_magnus = y(magnus[-1])
+    y_peers = max(y(peers[-1]), y_magnus + 56)
+    for value, name, color, text_y in (
+        (magnus[-1], "Carlsen", TEAL, y_magnus),
+        (peers[-1], "Peer median", BLUE, y_peers),
+    ):
+        out.append(
+            f'<circle cx="{right}" cy="{y(value):.1f}" r="5" fill="{color}" stroke="#fff" stroke-width="1.5"/>'
+        )
+        out.append(label(right + 16, text_y - 5, name, 17, color, 700))
+        out.append(label(right + 16, text_y + 22, diff(value), 25, color, 700))
+    out.append("</g></svg>")
+    return "\n".join(out) + "\n"
+
+
 def build(start=REPLAY_START, end=LAST):
     data = build_data(start, end)
     (ROOT / "figures" / "top20.svg").write_text(preview(data), encoding="utf-8")
+    (ROOT / "figures" / "top20-gap.svg").write_text(gap_chart(data), encoding="utf-8")
     page = ROOT / "tracker.html"
     page.write_text(embed(page.read_text(encoding="utf-8"), data), encoding="utf-8")
 

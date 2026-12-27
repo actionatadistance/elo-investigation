@@ -8,7 +8,7 @@ from decimal import Decimal
 from itertools import groupby
 from xml.etree import ElementTree
 
-from build_tracker import ROOT, build_data, embed, preview
+from build_tracker import ROOT, build_data, embed, gap_chart, preview
 from counterfactual import (
     DATA,
     Game,
@@ -152,6 +152,11 @@ class CohortTests(unittest.TestCase):
         data = build_data()
         page = (ROOT / "tracker.html").read_text(encoding="utf-8")
         self.assertEqual(embed(page, data), page)
+        gap = gap_chart(data)
+        ElementTree.fromstring(gap)
+        self.assertEqual(
+            gap, (ROOT / "figures" / "top20-gap.svg").read_text(encoding="utf-8")
+        )
         grid = preview(data)
         ElementTree.fromstring(grid)
         self.assertEqual(

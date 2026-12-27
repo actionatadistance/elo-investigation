@@ -7,7 +7,7 @@ import re
 from bisect import bisect_left
 from collections import Counter
 from dataclasses import dataclass
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_HALF_DOWN, ROUND_HALF_UP, Decimal
 from itertools import groupby
 from pathlib import Path
 
@@ -148,6 +148,14 @@ def event_change(event, rating, draw_weight):
     return change
 
 
+def rounded_change(period, delta):
+    """Reproduce the list convention at exact half-points. See data/README.md."""
+    # Before the September 2018 list, -1.50 took a player from 2843 to 2842.
+    # Later lists put negative ties away from zero, so -1.50 becomes -2.
+    mode = ROUND_HALF_DOWN if delta < 0 and period < "2018-09-01" else ROUND_HALF_UP
+    return int(delta.quantize(Decimal(1), rounding=mode))
+
+
 def replay(games, draw_weight, start=START, *, initial_rating=None):
     """Keep opponents fixed. Update one player's rating after each rating period."""
     weight = Decimal(str(draw_weight))
@@ -172,7 +180,7 @@ def replay(games, draw_weight, start=START, *, initial_rating=None):
             if opening is None:
                 raise ValueError(f"Missing pre-replay rating for {first.event}")
             delta += event_change(event, opening, weight)
-        current += int(delta.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+        current += rounded_change(period, delta)
         history[period] = current
     return history
 

@@ -21,6 +21,8 @@ Carlsen's 19 peers is **51**. Try a later starting month to see how
 much of the difference reflects earlier games. The 2,963 result above
 starts Carlsen in January 2016.
 
+![Carlsen’s gap over time alongside the other 19 players and their median](figures/top20-gap.svg)
+
 ## What the gap means
 
 **How much does that say about strength?** A draw still earns half a point.
@@ -181,7 +183,7 @@ python3 -m unittest -v
 `analyze.py` defaults to 2016–2025 against 2700+ opponents. The year filters
 use event start dates. `counterfactual.py` defaults to the December 2026
 rating list. See the [Carlsen data notes](data/README.md) for the calculation
-and one-point rounding discrepancy, and the [study](STUDY.md) to rebuild
+and [2018 rounding check](data/README.md#why-the-rounding-convention-changes-in-2018), and the [study](STUDY.md) to rebuild
 the larger samples.
 
 The broadcast comparison uses adapted [Lichess broadcast data](https://database.lichess.org/#broadcasts)

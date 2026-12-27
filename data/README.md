@@ -105,16 +105,48 @@ would already bake Carlsen's original rating into the replay.
    When ignoring draws, remove them before deciding which game gets the cap.
 3. Sum `10 × weight × (score − expected)` across all the month's events.
    Wins and losses have weight 1. A draw still scores half a point and only
-   its rating change is scaled. Round the monthly change once, with exact
-   half points away from zero. Add this to the previous list rating.
+   its rating change is scaled. Round the monthly change once as described
+   below and add it to the previous list rating.
 
-With normal scoring the replay agrees exactly with 49 of the 55 active lists
-and ends at 2,804. For [July 2018](https://ratings.fide.com/calculations.phtml?id_number=1503014&period=2018-07-01&rating=0)
-the eight games give exactly −1.50, so rounding the change gives 2,841 from
-2,843. The list says 2,842. The replay stays one point below the list for
-six active months, then agrees again in June 2019. The code leaves the
-difference visible. A check with binary floating-point sums in report order
-moved the final no-draw result by one point. Treat these as estimates.
+With normal scoring the replay agrees with all 55 active lists and ends
+at 2,804. Ignoring draws produces a 2,963 endpoint under either rounding
+convention.
+
+## Why the rounding convention changes in 2018
+
+The [July 2018 calculation](https://ratings.fide.com/calculations.phtml?id_number=1503014&period=2018-07-01&rating=0)
+gives Carlsen exactly −1.50 over eight games. FIDE published 2,842 after
+2,843. Rounding the signed change away from zero would give 2,841.
+
+We tested the switch on [30 player-months outside the top 20](rounding_2018.csv).
+In both months all nine positive half-point changes rounded up. All six
+negative ties on the **August 2018** list rounded toward zero. All six
+on the **September 2018** list rounded away from zero. For example,
+[2810301 in August](https://ratings.fide.com/calculations.phtml?id_number=2810301&period=2018-08-01&rating=0)
+kept 2,429 after −0.50, while
+[4900847 in September](https://ratings.fide.com/calculations.phtml?id_number=4900847&period=2018-09-01&rating=0)
+fell from 2,571 to 2,570 after −0.50.
+
+The replay follows the behavior in the lists. Through August 2018 it
+rounds an exact tie to the higher rating. Starting in September 2018 it
+rounds the change away from zero. This is an empirical cutoff for the
+calculation, without assuming that a rule was formally amended that month.
+The comparison uses exact decimal arithmetic.
+
+To check a row, calculate 10 times the difference between the player's
+score and the sum of the expected scores against the listed opponents.
+The opening and closing ratings, numbers of games and K factors come
+from FIDE's [July](https://ratings.fide.com/download/standard_jul18frl.zip),
+[August](https://ratings.fide.com/download/standard_aug18frl.zip) and
+[September](https://ratings.fide.com/download/standard_sep18frl.zip) standard
+lists. Results come from [The Week in Chess](https://theweekinchess.com/twic)
+via [Chess Nerd's November 2026 collection](https://github.com/ianrastall/chessnerd/releases/download/pgn-downloads-2026-11-09/twic-public-261109.zip).
+We selected one event per player-month, 5–15 distinct opponents, starting
+ratings of at least 2,400 for the player, K=10, gaps up to 400 and a
+complete match to the FIDE game count and opening ratings. We excluded
+members of the current top 20, online games and events marked rapid,
+blitz or tiebreak. The sample contains exact half-point changes before
+looking at the direction of rounding. The tests recompute every row.
 
 ## Fitting one performance rating
 

@@ -15,6 +15,7 @@ from counterfactual import (
     performance,
     published_ratings,
     replay,
+    rounded_change,
     rows,
 )
 
@@ -111,14 +112,30 @@ class ReplayTests(unittest.TestCase):
     def test_baseline_versus_published(self):
         published = published_ratings()
         path = replay(load_sample(), 1)
-        self.assertEqual(path.keys(), published.keys())
-        diff = {d: path[d] - r for d, r in published.items() if path[d] != r}
-        # The July 2018 exact delta of -1.50 produces a one-point divergence.
-        self.assertEqual(
-            diff, {d: -1 for d in published if "2018-07-01" <= d <= "2019-05-01"}
-        )
-        self.assertEqual(len(diff), 6)
+        self.assertEqual(path, published)
+        self.assertEqual(path["2018-07-01"], 2842)
         self.assertEqual(path["2026-12-01"], 2804)
+
+    def test_2018_rounding_transition_outside_the_cohort(self):
+        cohort = {g["fide_id"] for g in rows("top20.csv")}
+        counts = Counter()
+        for row in rows("rounding_2018.csv"):
+            t = row["period"]
+            self.assertNotIn(row["fide_id"], cohort)
+            own = int(row["opening"])
+            opponents = list(map(int, row["opponent_ratings"].split()))
+            self.assertEqual(len(opponents), int(row["games"]))
+            expected = sum(expected_percent(own - r) for r in opponents)
+            change = (Decimal(row["points"]) * 100 - expected) / 10
+            self.assertEqual(abs(change) % 1, Decimal("0.5"))
+            self.assertEqual(own + rounded_change(t, change), int(row["published"]))
+            counts[t, change < 0] += 1
+        for t in ("2018-08-01", "2018-09-01"):
+            self.assertEqual(counts[t, True], 6)
+            self.assertEqual(counts[t, False], 9)
+        self.assertEqual(rounded_change("2018-08-01", Decimal("-0.5")), 0)
+        self.assertEqual(rounded_change("2018-09-01", Decimal("-0.5")), -1)
+        self.assertEqual(rounded_change("2018-08-01", Decimal("-0.51")), -1)
 
     def test_counterfactual(self):
         games = load_sample()
