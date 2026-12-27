@@ -22,11 +22,31 @@ ROOT = Path(__file__).resolve().parent
 MARKER = '<script type="application/json" id="data">'
 
 
+def prefixes(runs):
+    """Keep only the part of a new replay that differs from the prior start."""
+    compact = {"0": runs["0"]}
+    for i in range(1, len(runs)):
+        compact[str(i)] = {}
+        for weight, series in runs[str(i)].items():
+            short = []
+            prior = runs[str(i - 1)][weight]
+            for line, earlier in zip(series, prior, strict=True):
+                # Month j of this run is month j+1 of the earlier run.
+                stop = len(line)
+                while stop and line[stop - 1] == earlier[stop]:
+                    stop -= 1
+                short.append(line[:stop])
+            compact[str(i)][weight] = short
+    return compact
+
+
 def embed(html, dataset):
     """Keep the HTML, JS and styling editable. Only replace the data block."""
     before, rest = html.split(MARKER)
     _, after = rest.split("</script>", 1)
-    content = json.dumps(dataset, separators=(",", ":"), ensure_ascii=False)
+    packed = dict(dataset)
+    packed["prefixes"] = prefixes(packed.pop("runs"))
+    content = json.dumps(packed, separators=(",", ":"), ensure_ascii=False)
     safe = content.replace("<", r"\u003c")
     return f"{before}{MARKER}\n{safe}\n</script>{after}"
 

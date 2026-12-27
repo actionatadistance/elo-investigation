@@ -8,7 +8,7 @@ from decimal import Decimal
 from itertools import groupby
 from xml.etree import ElementTree
 
-from build_tracker import ROOT, build_data, embed, gap_chart, preview
+from build_tracker import ROOT, build_data, embed, gap_chart, prefixes, preview
 from counterfactual import (
     DATA,
     Game,
@@ -120,6 +120,30 @@ class CohortTests(unittest.TestCase):
                     self.assertEqual(row["published"], prior["published"])
                 prior = row
 
+    def test_each_tournament_against_its_own_report(self):
+        for pid, games in self.sample.items():
+            for _, group in groupby(games, key=lambda g: (g.period, g.event)):
+                event = list(group)
+                first = event[0]
+                if first.start >= FIRST:
+                    self.assertEqual(
+                        first.opening_rating, as_of(self.lists[pid], first.start)
+                    )
+                for game in event:
+                    self.assertEqual(game.opening_rating, first.opening_rating)
+                    self.assertEqual(game.start, first.start)
+                    if game.peer and game.start >= FIRST:
+                        self.assertEqual(
+                            game.opponent_rating,
+                            as_of(self.lists[game.peer], game.start),
+                        )
+                reported = sum((int(g.score * 100) - g.expected) * g.k for g in event)
+                self.assertEqual(
+                    event_change(event, first.opening_rating, 1),
+                    Decimal(reported) / 100,
+                    (pid, first.period, first.event),
+                )
+
     def test_carlsen_matches_independent_import(self):
         def key(g):
             return g.period, g.event, g.start, g.opponent_rating, g.score, g.k
@@ -150,6 +174,17 @@ class CohortTests(unittest.TestCase):
             [{k: str(v) for k, v in r.items()} for r in self.history],
         )
         data = build_data()
+        packed = prefixes(data["runs"])
+        for start, weights in packed.items():
+            if start == "0":
+                continue
+            for weight, series in weights.items():
+                for i, head in enumerate(series):
+                    previous = data["runs"][str(int(start) - 1)][weight][i]
+                    self.assertEqual(
+                        head + previous[len(head) + 1 :],
+                        data["runs"][start][weight][i],
+                    )
         page = (ROOT / "tracker.html").read_text(encoding="utf-8")
         self.assertEqual(embed(page, data), page)
         gap = gap_chart(data)

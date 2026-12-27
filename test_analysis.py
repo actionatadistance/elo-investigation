@@ -97,6 +97,15 @@ class SourceTests(unittest.TestCase):
         (game,) = parse_period("2019-02-01", page, 1)
         self.assertEqual(game["expected"], Decimal("0.58"))
         self.assertEqual(game["color"], "black")
+        with_note = page.replace(
+            "<table>", "<table><tr><td>NOTE: K factor changed</td></tr>"
+        ).replace("<td>10</td><td>-0.80</td>", "<td>20</td><td>-1.60</td>")
+        (adjusted,) = parse_period("2019-02-01", with_note, 1, include_k=True)
+        self.assertEqual(adjusted["k"], 20)
+        with self.assertRaisesRegex(ValueError, "K factor"):
+            parse_period(
+                "2019-02-01", with_note.replace("-1.60", "-0.80"), 1, include_k=True
+            )
         with self.assertRaisesRegex(ValueError, "missing"):
             parse_period("2019-03-01", page, 1)
         with self.assertRaisesRegex(ValueError, "chart"):
