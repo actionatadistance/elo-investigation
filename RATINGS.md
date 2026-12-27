@@ -2,12 +2,19 @@
 
 [Download tracker and data (ZIP)](https://github.com/actionatadistance/elo-investigation/archive/refs/heads/main.zip) · [Monthly ratings and results](data/top20_history.csv) · [Published histories since 2016](data/top20_lists.csv)
 
-Unzip the download and open `tracker.html` in a browser. Select a player, drag across the
-chart or use the month slider. The table shows everyone at that same date.
-Select **Gap** to sort by the difference between simulated and published
-ratings. **Compare gaps** overlays that difference with all 19 peers and
-their monthly median. **Half** gives draws half their usual effect on the
-rating. **Start replay** resets everyone to a chosen published list.
+Unzip the download and open `tracker.html` in a browser. Select a player
+and month or drag across the chart. The table follows the same date.
+
+- **Ratings** traces the player's published and simulated Elo.
+- **Compare gaps** shows the difference between those ratings alongside
+  the other 19 players and their median. Click **Gap** to sort the table.
+- **Two players** plots the first player's lead over the second on each
+  scale. A negative value means the second player leads. The shift shows
+  how much the lead changes under the selected draw rule.
+
+**Half** gives draws half their usual effect on the rating. **Start replay**
+resets everyone to a chosen published list. You can download the monthly
+values for one player or the selected pair as a CSV.
 
 The group is fixed to the [December 2026 FIDE Open top 20](https://ratings.fide.com/download/standard_dec26frl.zip).
 Each replay uses **all of that player's standard-rated opponents**.

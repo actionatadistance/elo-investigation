@@ -43,7 +43,11 @@ legend {padding:0; margin-bottom:5px}
 .row {display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
 #player {font-size:clamp(17px,1.6vw,22px); letter-spacing:-.5px; max-width:100%; padding:5px 8px; margin-left:-8px; border-color:transparent}
 #player:hover {border-color:var(--rule)}
-#month {border-radius:6px; color:var(--ink); font-weight:700; font-size:15px}
+#month {font-weight:700; font-size:15px; padding:5px 7px; min-height:36px; border-color:var(--rule)}
+#opposition {margin:7px 0 15px; padding:10px 0; border-block:1px solid var(--rule)}
+#opposition label {display:flex; align-items:center; gap:9px; max-width:100%; font-size:14px; color:var(--muted); white-space:nowrap}
+#other {min-width:0; color:var(--ink); max-width:100%; padding:4px 6px; min-height:34px}
+.row[hidden],.summary[hidden] {display:none}
 .metrics {display:grid; grid-template-columns:1fr 1fr .75fr; margin:15px 0 12px; gap:8px}
 .metrics div:nth-child(n+2) {border-left:1px solid var(--rule); padding-left:clamp(10px,1.7vw,29px)}
 .metrics span {font-size:13px; display:flex; align-items:center; gap:7px; font-weight:600}
@@ -86,6 +90,7 @@ th button:focus-visible,td button:focus-visible {outline-offset:-2px}
 td button:hover:not(:disabled),th button:hover:not(:disabled) {background:transparent; text-decoration:underline; text-underline-offset:3px}
 tbody tr {cursor:pointer}
 tbody tr:hover {background:#f6faf8}
+tbody tr.other {background:#ecf1fa; box-shadow:inset 3px 0 var(--blue)}
 tbody tr.selected {background:var(--wash); font-weight:700; box-shadow:inset 3px 0 var(--teal)}
 tr:last-child td {border-bottom:0}
 td:last-child {font-weight:600}
@@ -123,6 +128,11 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
   .summary {font-size:13px}
   .summary .row {gap:2px 6px}
 }
+@media (max-width:365px) {
+  .chart-nav .choices button {padding-inline:6px; font-size:12px}
+  #opposition label {font-size:13px}
+  #other {font-size:13px}
+}
 @media print {
   body {background:#fff}
   .workspace {display:block}
@@ -156,17 +166,22 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
     <section class="panel detail" aria-label="Selected player">
       <div class="row">
         <select id="player" aria-label="Player"></select>
-        <output id="month" for="slider"></output>
+        <select id="month" aria-label="Rating list month"></select>
+      </div>
+      <div class="row" id="opposition" hidden>
+        <label>Lead over <select id="other" aria-label="Second player"></select></label>
+        <button class="plain" id="swap">Swap players ⇅</button>
       </div>
       <div class="metrics">
         <div class="published"><span class="line published">Published</span><b id="pub"></b></div>
         <div class="simulated"><span class="line">Simulated</span><b id="sim"></b></div>
-        <div><span>Gap</span><b id="gap"></b></div>
+        <div><span id="gapTitle">Gap</span><b id="gap"></b></div>
       </div>
       <div class="row chart-nav">
         <div class="choices" role="group" aria-label="Chart view">
           <button id="ratingsView" aria-pressed="true">Ratings</button>
           <button id="gapsView" aria-pressed="false">Compare gaps</button>
+          <button id="leadView" aria-pressed="false">Two players</button>
         </div>
         <span id="chartHelp" class="hint">Drag across the chart to choose a month</span>
         <small id="legend" hidden>
@@ -181,12 +196,19 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
         <button id="next" aria-label="Next month">→</button>
         <button id="latest">Latest</button>
       </div>
-      <div class="summary">
+      <div class="summary" id="singleSummary">
         <div class="row"><span id="periodLabel">This list</span><strong id="record"></strong></div>
         <div class="row"><span>Monthly change</span><strong id="change"></strong></div>
         <div class="row"><span id="runningLabel">Since the start</span><strong id="running"></strong></div>
         <div class="row"><span>Simulated peak to date</span><strong id="peak"></strong></div>
         <div class="row"><span>Median gap of the other 19</span><strong id="peers"></strong></div>
+      </div>
+      <div class="summary" id="leadSummary" hidden>
+        <div class="row"><span id="firstName"></span><strong id="firstPair"></strong></div>
+        <div class="row"><span id="otherName"></span><strong id="otherPair"></strong></div>
+        <div class="row"><span>Monthly change in lead</span><strong id="leadChange"></strong></div>
+        <div class="row"><span id="leadStart"></span><strong id="initial"></strong></div>
+        <div class="row"><span>Highest simulated lead to date</span><strong id="leadPeak"></strong></div>
       </div>
       <p class="hint" id="explain"></p>
       <div class="row">
@@ -218,6 +240,7 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
       <p>The published line comes directly from FIDE's rating histories. The simulated line describes the same game results under a different scoring rule. It does not predict future ratings or how players would change their strategy. A large gap can reflect the starting date, opponents, draw frequency and decisive results.</p>
       <p id="archiveNote" hidden>In months marked TWIC, results come from The Week in Chess. Their event groups were matched against FIDE's game counts and historical rating changes. Opponent ratings and K factors come from monthly lists. Agreement with the published rating is part of this selection. The exact games and event months are provisional until checked against the individual reports.</p>
       <p>In Compare gaps, each gray line shows another player's simulated Elo minus their published Elo. The dashed line follows the middle value among those 19 gaps each month. Players without new games stay in the comparison.</p>
+      <p>In Two players, both lines show the first player's rating minus the second player's. Negative values put the second player ahead. The shift is the simulated lead minus the published lead. These lines use each player's entire schedule, including games against opponents outside this group.</p>
       <p>The roster is fixed to the <a href="https://ratings.fide.com/download/standard_dec26frl.zip">December 2026 standard list</a>. Earlier months follow those same people. The table shows no other players who were in the top 20 at the time.</p>
       <p><a href="https://github.com/actionatadistance/elo-investigation">Data, checks and source code on GitHub ↗</a></p>
     </details>
@@ -254,8 +277,10 @@ const signed = n => n > 0 ? '+' + n : n < 0 ? '−' + (-n) : '0';
 const direction = n => n > 0 ? 'up' : n < 0 ? 'down' : '';
 let start = starts.find(i => months[i] === params.get('start')) ?? 0;
 let who = Math.max(0, players.findIndex(p => String(p.id) === params.get('player')));
+let other = players.findIndex(p => String(p.id) === params.get('other'));
+if (other < 0 || other === who) other = who===0 ? 1 : 0;
 let weight = params.get('draw') === '50' ? 50 : 0;
-let compare = params.get('view') === 'gaps';
+let view = ['gaps','lead'].includes(params.get('view')) ? params.get('view') : 'ratings';
 let date = months.indexOf(params.get('month'));
 if (date < start) date = last;
 let sortKey = 'pub', order = -1;
@@ -263,40 +288,46 @@ const simulated = p => runs[start][weight][p];
 const save = () => {
   const query = new URLSearchParams({
     player:players[who].id, start:months[start], month:months[date], draw:weight,
-    view:compare ? 'gaps' : 'ratings'
+    view, other:players[other].id
   });
   try { history.replaceState(null, '', '#' + query); } catch { /* Local viewer without URL access. */ }
 };
 const graph = $('chart');
-let axes, cohort, median;
-function gaps() {
+let axes, cohort, median, leads;
+function series() {
   cohort = players.map((player,i) =>
     simulated(i).map((value,j) => value-player.published[start+j])
   );
   const others = cohort.filter((_,i) => i!==who);
   median = cohort[who].map((_,j) => others.map(line => line[j]).sort((a,b) => a-b)[9]);
+  leads = {
+    pub:players[who].published.slice(start).map((v,j) => v-players[other].published[start+j]),
+    sim:simulated(who).map((v,j) => v-simulated(other)[j])
+  };
 }
 function drawChart() {
   const W = graph.clientWidth, H = graph.clientHeight;
   if (!W || !H) return;
-  const pub = compare ? median : players[who].published.slice(start);
-  const sim = compare ? cohort[who] : simulated(who);
+  const compare = view==='gaps', pair = view==='lead';
+  const pub = compare ? median : pair ? leads.pub : players[who].published.slice(start);
+  const sim = compare ? cohort[who] : pair ? leads.sim : simulated(who);
   const extent = compare ? cohort.flat() : pub.concat(sim);
   const low = Math.min(...extent), high = Math.max(...extent);
   const tick = [2,5,10,20,25,50,75,100,125,150,200,250].find(n => n >= (high-low)/5) ?? 300;
   const min = Math.floor((low - .2*tick)/tick)*tick;
   const max = Math.ceil((high + .2*tick)/tick)*tick;
-  const L = 44, R = W-13, T = 22, B = H-31;
+  const L = Math.max(Math.abs(min),Math.abs(max))>=1000 ? 47 : 41, R = W-13, T = 22, B = H-31;
   const x = i => L + (i-start)*(R-L)/(last-start);
   const y = n => T + (max-n)*(B-T)/(max-min);
   axes = {L,R,T,B,x,y,pub,sim};
   graph.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  const metric = compare ? ' Elo gap vs the other 19 players, ' : ' published and simulated ratings, ';
+  const metric = compare ? ' Elo gap vs the other 19 players, ' : pair ?
+    ' published and simulated rating lead over ' + players[other].name + ', ' : ' published and simulated ratings, ';
   graph.setAttribute('aria-label', players[who].name + metric + labels[start] + ' through ' + labels[last]);
   const parts = [];
   for (let value = min; value <= max; value += tick) {
     parts.push('<path stroke="#dce5e5" d="M' + L + ' ' + y(value) + 'H' + R + '"/>');
-    parts.push('<text text-anchor="end" x="' + (L-8) + '" y="' + (y(value)+4) + '">' + (compare ? signed(value) : elo(value)) + '</text>');
+    parts.push('<text text-anchor="end" x="' + (L-8) + '" y="' + (y(value)+4) + '">' + (compare || pair ? signed(value) : elo(value)) + '</text>');
   }
   const slots = Math.min(last-start,Math.max(2,Math.floor((R-L)/76)));
   for (let i=0; i<=slots; i++) {
@@ -313,8 +344,10 @@ function drawChart() {
     return line;
   }
   parts.push('<g fill="none" stroke-linejoin="round" stroke-linecap="round">');
-  if (compare) {
+  if ((compare || pair) && min <= 0 && max >= 0) {
     parts.push('<path stroke="#88989f" d="M' + L + ' ' + y(0) + 'H' + R + '"/>');
+  }
+  if (compare) {
     cohort.forEach((line,i) => {
       if (i!==who) parts.push('<path d="' + steps(line) + '" stroke="#9aadb5" opacity=".43" stroke-width="1.4"/>');
     });
@@ -348,6 +381,7 @@ function table() {
   for (const item of values) {
     const tr = $('row' + item.i);
     tr.classList.toggle('selected',item.i===who);
+    tr.classList.toggle('other',view==='lead' && item.i===other);
     tr.cells[0].firstChild.setAttribute('aria-pressed',item.i===who);
     tr.cells[1].textContent = elo(item.pub);
     tr.cells[2].textContent = elo(item.sim);
@@ -363,17 +397,41 @@ function table() {
 }
 function showMonth(value) {
   date = Math.min(last,Math.max(start,value));
-  const player = players[who], line = simulated(who);
-  const pub = player.published[date], sim = line[date-start], gap = sim-pub;
+  const pair = view==='lead', j = date-start;
+  const pub = pair ? leads.pub[j] : players[who].published[date];
+  const sim = pair ? leads.sim[j] : simulated(who)[j], gap = sim-pub;
+  const format = pair ? signed : elo;
   $('slider').value = date;
   $('slider').setAttribute('aria-valuetext',labels[date]);
   $('prev').disabled = start===date;
   $('next').disabled = $('latest').disabled = last===date;
-  $('month').textContent = $('asof').textContent = labels[date];
-  $('pub').textContent = elo(pub);
-  $('sim').textContent = elo(sim);
+  $('month').value = date;
+  $('asof').textContent = labels[date];
+  $('pub').textContent = format(pub);
+  $('sim').textContent = format(sim);
   $('gap').textContent = signed(gap);
   $('gap').className = direction(gap);
+  if (pair) showLead(j);
+  else showPlayer(pub,sim);
+  mark();
+  table();
+}
+function showLead(j) {
+  for (const [key,index] of [['first',who],['other',other]]) {
+    const player = players[index];
+    const archive = j>0 && player.supplemented.includes(date);
+    $(key+'Name').textContent = player.name + (archive ? ' · TWIC' : '');
+    $(key+'Pair').textContent = 'FIDE ' + elo(player.published[date]) + '  ·  Sim ' + elo(simulated(index)[j]);
+  }
+  $('leadChange').textContent = j===0 ? '—' :
+    'FIDE ' + signed(leads.pub[j]-leads.pub[j-1]) + '  ·  Sim ' + signed(leads.sim[j]-leads.sim[j-1]);
+  $('leadStart').textContent = 'Lead in ' + labels[start];
+  $('initial').textContent = signed(leads.pub[0]);
+  const peak = Math.max(...leads.sim.slice(0,j+1));
+  $('leadPeak').textContent = signed(peak) + '  ·  ' + labels[start+leads.sim.indexOf(peak)];
+}
+function showPlayer(pub,sim) {
+  const player = players[who], line = simulated(who);
   $('peers').textContent = signed(median[date-start]);
   const [w,d,l] = player.record[date];
   const archive = date > start && player.supplemented.includes(date);
@@ -392,47 +450,58 @@ function showMonth(value) {
   $('running').textContent = elo(games) + (games===1?' game':' games') + '  ·  ' + elo(draws) + (draws===1?' draw':' draws');
   const peak = Math.max(...line.slice(0,date-start+1));
   $('peak').textContent = elo(peak) + '  ·  ' + labels[start+line.indexOf(peak)];
-  mark();
-  table();
 }
 function refresh() {
-  gaps();
+  series();
+  const compare = view==='gaps', pair = view==='lead';
   const count = inferred.filter(i => i>start).length;
   $('coverage').hidden = count===0;
   if (count) {
-    const player = players[who];
-    const n = player.supplemented.filter(i => i>start).length;
-    const note = n ? player.name + ' has ' + n + ' such months.' :
-      player.name + ' has complete FIDE reports.';
+    const note = (pair ? [who,other] : [who]).map(i => {
+      const player = players[i], n = player.supplemented.filter(m => m>start).length;
+      return n ? player.name + ' has ' + n + (n===1 ? ' such month.' : ' such months.') :
+        player.name + ' has complete FIDE reports.';
+    }).join(' ');
     $('coverage').textContent = 'Provisional comparison · ' + count + ' player-months use games from The Week in Chess. ' +
       note + ' Start in ' + labels[Math.max(...inferred)] + ' or later to use FIDE reports throughout.';
   }
   $('start').value = start;
   $('player').value = who;
+  $('other').value = other;
+  for (const option of $('other').options) option.disabled = +option.value===who;
+  for (const option of $('month').options) option.disabled = +option.value<start;
   $('slider').min = start;
   $('slider').max = last;
   $('zero').setAttribute('aria-pressed',weight===0);
   $('half').setAttribute('aria-pressed',weight===50);
-  $('gapsView').setAttribute('aria-pressed',compare);
-  $('ratingsView').setAttribute('aria-pressed',!compare);
+  for (const key of ['ratings','gaps','lead']) $(key+'View').setAttribute('aria-pressed',key===view);
+  $('opposition').hidden = $('leadSummary').hidden = !pair;
+  $('singleSummary').hidden = pair;
+  $('gapTitle').textContent = pair ? 'Shift' : 'Gap';
+  $('csv').textContent = pair ? 'Download comparison CSV ↓' : 'Download player CSV ↓';
   $('legend').hidden = !compare;
   $('chartHelp').hidden = compare;
   $('gapLabel').textContent = players[who].name;
   document.body.classList.toggle('comparing',compare);
   $('source').href = 'https://ratings.fide.com/profile/' + players[who].id + '/chart';
-  $('explain').textContent = (weight===0 ? 'Draws cause no rating change.' : 'Draws have half their usual effect on the rating.') +
-    ' Wins and losses count in full. Each opponent keeps their historical rating. The gap is simulated Elo minus published Elo.';
+  const rule = (weight===0 ? 'Draws cause no rating change.' : 'Draws have half their usual effect on the rating.') +
+    ' Wins and losses count in full. Each opponent keeps their historical rating.';
+  $('explain').textContent = pair ? 'Positive values put ' + players[who].name + ' ahead. The shift is the simulated lead minus the published lead. ' + rule :
+    rule + ' The gap is simulated Elo minus published Elo.';
   date = Math.max(date,start);
   drawChart();
   showMonth(date);
 }
 function choose(i) {
+  if (i===other) other=who;
   who=i; refresh(); save();
 }
 for (const i of starts) $('start').add(new Option(labels[i],i));
+labels.forEach((label,i) => $('month').add(new Option(label,i)));
 if (starts.length===1) $('start').disabled = true;
 players.forEach((p,i) => {
   $('player').add(new Option(p.name,i));
+  $('other').add(new Option(p.name,i));
   const tr=$('rows').insertRow();
   tr.id='row' + i;
   const button=document.createElement('button');
@@ -446,11 +515,15 @@ players.forEach((p,i) => {
   });
 });
 $('player').onchange = e => choose(+e.target.value);
+$('other').onchange = e => { other=+e.target.value; refresh(); save(); };
+$('swap').onclick = () => choose(other);
+$('month').onchange = e => { showMonth(+e.target.value); save(); };
 $('start').onchange = e => { start=+e.target.value; refresh(); save(); };
 $('zero').onclick = () => { weight=0; refresh(); save(); };
 $('half').onclick = () => { weight=50; refresh(); save(); };
-$('gapsView').onclick = () => { compare=true; refresh(); save(); };
-$('ratingsView').onclick = () => { compare=false; refresh(); save(); };
+for (const key of ['ratings','gaps','lead']) {
+  $(key+'View').onclick = () => { view=key; refresh(); save(); };
+}
 for (const button of document.querySelectorAll('th button')) {
   button.onclick = () => {
     const key = button.dataset.key;
@@ -472,18 +545,27 @@ graph.onpointerdown = e => { graph.setPointerCapture(e.pointerId); seek(e); };
 graph.onpointermove = e => { if (graph.hasPointerCapture(e.pointerId)) seek(e); };
 graph.onpointerup = e => { seek(e); save(); };
 $('csv').onclick = () => {
-  const p = players[who];
-  const data = ['fide_id,player,period,draw_weight,published,simulated,gap,wins,draws,losses,game_source'];
+  const p = players[who], second = players[other], pair = view==='lead';
+  const data = [pair ?
+    'fide_id,player,other_fide_id,other_player,period,draw_weight,published,simulated,other_published,other_simulated,published_lead,simulated_lead,shift,game_source,other_game_source' :
+    'fide_id,player,period,draw_weight,published,simulated,gap,wins,draws,losses,game_source'];
+  const source = (player,i) => i===start || !player.record[i].some(Boolean) ? '' :
+    player.supplemented.includes(i) ? 'TWIC' : 'FIDE';
   for (let i=start; i<=last; i++) {
-    const pub=p.published[i], sim=simulated(who)[i-start];
-    const record = i===start ? [0,0,0] : p.record[i];
-    const source = !record.some(Boolean) ? '' : p.supplemented.includes(i) ? 'TWIC' : 'FIDE';
-    data.push([p.id,p.name,months[i]+'-01',weight/100,pub,sim,sim-pub,...record,source].join(','));
+    const j=i-start, pub=p.published[i], sim=simulated(who)[j];
+    if (pair) {
+      data.push([p.id,p.name,second.id,second.name,months[i]+'-01',weight/100,pub,sim,
+        second.published[i],simulated(other)[j],leads.pub[j],leads.sim[j],leads.sim[j]-leads.pub[j],
+        source(p,i),source(second,i)].join(','));
+    } else {
+      const record = i===start ? [0,0,0] : p.record[i];
+      data.push([p.id,p.name,months[i]+'-01',weight/100,pub,sim,sim-pub,...record,source(p,i)].join(','));
+    }
   }
   const url = URL.createObjectURL(new Blob([data.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}));
   const link = document.createElement('a');
   link.href=url;
-  link.download='elo-'+p.id+'-'+months[start]+'-draws-'+weight+'.csv';
+  link.download='elo-'+p.id+(pair?'-vs-'+second.id:'')+'-'+months[start]+'-draws-'+weight+'.csv';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url),1000);
 };

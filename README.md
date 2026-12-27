@@ -13,7 +13,10 @@ fixed. It starts at 2,844 and peaks at **3,031 in September 2022**.
 [**See all 20 rating charts**](RATINGS.md) · [Download tracker and data (ZIP)](https://github.com/actionatadistance/elo-investigation/archive/refs/heads/main.zip) · [Monthly CSV](data/top20_history.csv)
 
 Unzip the download and open `tracker.html` in a browser. Choose a player
-and drag across the chart. The table follows the selected month.
+and drag across the chart. The table follows the selected month. Switch
+to **Two players** to follow the published and simulated lead between
+any pair, or **Compare gaps** to see how one player compares with the
+other 19. Each view works offline.
 
 From January 2016, Carlsen's **+159** gap is the largest of the 20.
 The median of the other 19 is **+71**. Starting everyone again in January
