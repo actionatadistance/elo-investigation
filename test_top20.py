@@ -85,7 +85,12 @@ class CohortTests(unittest.TestCase):
         for (t, a, b, x), n in pairs.items():
             self.assertEqual(pairs[t, b, a, 1 - x], n)
         with gzip.open(DATA / "top20_games.csv.gz", "rt", encoding="ascii") as f:
-            check_peers(list(csv.DictReader(f)))
+            records = list(csv.DictReader(f))
+        check_peers(records)
+        paired = next(r for r in records if r["peer_id"])
+        paired["color"] = "black" if paired["color"] == "white" else "white"
+        with self.assertRaisesRegex(ValueError, "Unpaired result"):
+            check_peers(records)
         with self.assertRaises(ValueError):
             period_games({1503014: []}, REPLAY_START, LAST)
 
@@ -246,6 +251,17 @@ class CohortTests(unittest.TestCase):
             self.assertEqual(p["published"], [r["published"] for r in records])
             self.assertEqual(
                 p["record"], [[r["wins"], r["draws"], r["losses"]] for r in records]
+            )
+            self.assertEqual(
+                p["expected"], [float(r["expected_points"]) for r in records]
+            )
+            self.assertAlmostEqual(
+                sum(p["expected"]),
+                sum(g.expected for g in self.sample[p["id"]]) / 100,
+            )
+            self.assertEqual(
+                sum(float(r["points"]) for r in records),
+                sum(g.score for g in self.sample[p["id"]]),
             )
             for j, weights in data["runs"].items():
                 for run in weights.values():

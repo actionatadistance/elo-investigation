@@ -142,6 +142,8 @@ def monthly(roster, sample, lists, start, end, weight=0):
                 "draws": d,
                 "losses": l,
                 "game_source": source,
+                "points": f"{w + d / 2:.1f}",
+                "expected_points": f"{sum(g.expected for g in by_month[date]) / 100:.2f}",
             }
 
 

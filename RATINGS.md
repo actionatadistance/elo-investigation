@@ -5,7 +5,9 @@
 Unzip the download and open `tracker.html` in a browser. Select a player
 and month or drag across the chart. The table follows the same date.
 
-- **Ratings** traces the player's published and simulated Elo.
+- **Ratings** traces the player's published and simulated Elo. For a
+  month with games, compare points scored with points expected at the
+  historical ratings and open the individual FIDE calculation.
 - **Compare gaps** shows the difference between those ratings alongside
   the other 19 players and their median. Click **Gap** to sort the table.
 - **Two players** plots the first player's lead over the second on each
@@ -231,7 +233,12 @@ ratings, including starting ratings and inactive months.
   expected score in hundredths. Check an event in the player's calculations,
   for example [Caruana in December](https://ratings.fide.com/calculations.phtml?id_number=2020009&period=2026-12-01&rating=0).
   The peer ID links games within the 20. The importer checks for a reverse
-  result in the opponent's history.
+  result with the opposite color in the opponent's history.
+- In the [monthly CSV](data/top20_history.csv), `points` gives wins plus
+  half the draws on that list. `expected_points` adds the expected scores
+  under the original FIDE rules and ratings before applying K or rounding.
+  Both columns stay fixed when you change the weight given to draws. They
+  are zero on the starting list and on lists with no new results.
 - For games affected by the rating cap, we restore the opponent's
   rating from the event's opening list before reapplying the rule.
   [Name and ID matches](data/top20_ids.csv) resolve ambiguous names

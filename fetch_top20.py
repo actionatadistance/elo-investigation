@@ -228,13 +228,23 @@ def check_peers(records):
         return r["event_id"]
 
     pairs = Counter(
-        (r["period"], event_key(r), r["fide_id"], r["peer_id"], float(r["score"]))
+        (
+            r["period"],
+            event_key(r),
+            r["fide_id"],
+            r["peer_id"],
+            r["color"],
+            float(r["score"]),
+        )
         for r in records
         if r["peer_id"]
     )
-    for (t, event, pid, other, score), count in pairs.items():
-        if pairs[t, event, other, pid, 1 - score] != count:
-            raise ValueError(f"Unpaired result in {event} for {pid} vs {other}")
+    for (t, event, pid, other, color, score), count in pairs.items():
+        reverse = "black" if color == "white" else "white"
+        if pairs[t, event, other, pid, reverse, 1 - score] != count:
+            raise ValueError(
+                f"Unpaired result in {t} event {event} for {pid} vs {other}"
+            )
 
 
 def write_games(records):

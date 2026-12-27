@@ -58,11 +58,13 @@ def build_data(start=REPLAY_START, end=LAST):
     dates = sorted(d for d in lists[roster[0].fide_id] if start <= d <= end)
     data = {"months": [d[:7] for d in dates], "players": [], "runs": {}}
     records = defaultdict(list)
+    expected = defaultdict(list)
     supplemented = defaultdict(list)
     for row in monthly(roster, sample, lists, start, end):
         if row["game_source"] == "TWIC":
             supplemented[row["fide_id"]].append(dates.index(row["period"]))
         records[row["fide_id"]].append([row["wins"], row["draws"], row["losses"]])
+        expected[row["fide_id"]].append(float(row["expected_points"]))
     for p in roster:
         data["players"].append(
             {
@@ -70,6 +72,7 @@ def build_data(start=REPLAY_START, end=LAST):
                 "id": p.fide_id,
                 "published": [lists[p.fide_id][d] for d in dates],
                 "record": records[p.fide_id],
+                "expected": expected[p.fide_id],
                 "supplemented": supplemented[p.fide_id],
             }
         )
