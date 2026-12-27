@@ -17,13 +17,17 @@ HOST = "https://ratings.fide.com"
 PLAYER = 1503014
 
 
-def fetch(filename, url, referer, *, post=False):
+def fetch(filename, url, referer, *, post=False, allow_network=True):
     """Cache the same requests as FIDE's chart and individual calculations pages."""
     path = DATA / "raw" / filename
     if path.exists():
         cached = path.read_text(encoding="utf-8-sig")
         if cached.lstrip("\ufeff").strip():
             return cached
+    if not allow_network:
+        raise FileNotFoundError(
+            f"Missing or empty {filename}. Use --download to populate the cache."
+        )
     request = Request(
         HOST + url,
         data=b"" if post else None,
@@ -41,6 +45,13 @@ def fetch(filename, url, referer, *, post=False):
             with urlopen(request, timeout=30) as response:
                 body = response.read().decode("utf-8-sig").lstrip("\ufeff")
         except HTTPError as exc:
+            if exc.code == 429:
+                retry = exc.headers.get("Retry-After")
+                hint = f" FIDE returned Retry-After {retry}." if retry else ""
+                raise RuntimeError(
+                    f"FIDE rate limit reached while fetching {filename}.{hint} "
+                    "Wait before resuming. Previously cached reports are intact."
+                ) from exc
             if exc.code < 500:
                 raise
             continue

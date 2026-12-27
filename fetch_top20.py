@@ -34,11 +34,7 @@ def path_for(pid, filename):
 
 def read_or_download(pid, name, url, referer, download, *, post=False):
     relative = path_for(pid, name)
-    if not download and not (RAW / relative).is_file():
-        raise FileNotFoundError(
-            f"Missing {relative}. Use --download to populate the cache."
-        )
-    return fetch(relative, url, referer, post=post)
+    return fetch(relative, url, referer, post=post, allow_network=download)
 
 
 def charts(roster, download=False):
@@ -222,8 +218,17 @@ def export_games(games, roster, restored):
 
 def check_peers(records):
     """Every recorded meeting between cohort members needs a matching result."""
+    # Cross-source meetings can use different event identifiers.
+    reconstructed = {(r["period"], r["fide_id"]) for r in records if r.get("twic_game")}
+
+    def event_key(r):
+        t = r["period"]
+        if (t, r["fide_id"]) in reconstructed or (t, r["peer_id"]) in reconstructed:
+            return None
+        return r["event_id"]
+
     pairs = Counter(
-        (r["period"], r["event_id"], r["fide_id"], r["peer_id"], r["score"])
+        (r["period"], event_key(r), r["fide_id"], r["peer_id"], float(r["score"]))
         for r in records
         if r["peer_id"]
     )
@@ -253,11 +258,23 @@ def main():
     parser.add_argument(
         "--download", action="store_true", help="Allow network access for missing files"
     )
+    parser.add_argument(
+        "--supplement",
+        action="store_true",
+        help="Use the archived TWIC selection for the designated early reports",
+    )
     args = parser.parse_args()
     roster = players()
     check_roster(roster, args.download)
     lists = charts(roster, args.download)
     jobs = [row for row in lists if row["period"] > REPLAY_START and row["games"]]
+    additional = []
+    if args.supplement:
+        from extract_twic import extract, validate
+
+        additional = list(extract(args.download))
+        supplemented = validate(additional)
+        jobs = [r for r in jobs if (r["fide_id"], r["period"]) not in supplemented]
     games = []
     for row in sorted(jobs, key=lambda g: g["period"], reverse=True):
         print(f"Checking {row['period']} for {row['fide_id']}", file=sys.stderr)
@@ -266,11 +283,17 @@ def main():
     games.sort(key=lambda g: (g["fide_id"], g["period"], g["event_id"]))
     restored = originals(games, args.download)
     records = list(export_games(games, roster, restored))
+    if additional:
+        for r in records:
+            r["twic_game"] = ""
+        records.extend(additional)
+        records.sort(key=lambda r: (r["fide_id"], r["period"], str(r["event_id"])))
     check_peers(records)
     write_games(records)
     write_csv("top20_lists.csv", lists)
     print(
-        f"Rebuilt {len(records):,} player results from {len(jobs):,} individual reports"
+        f"Rebuilt {len(records):,} player results from {len(jobs):,} individual reports "
+        f"and {len(additional):,} TWIC results"
     )
 
 

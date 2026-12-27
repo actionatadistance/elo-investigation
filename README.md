@@ -15,11 +15,15 @@ fixed. It starts at 2,844 and peaks at **3,031 in September 2022**.
 Unzip the download and open `tracker.html` in a browser. Choose a player
 and drag across the chart. The table follows the selected month.
 
-Starting all 20 on the **July 2021** list, Carlsen finishes **94 points**
-above his published rating. Caruana gains **95** and the median for
-Carlsen's 19 peers is **51**. Try a later starting month to see how
-much of the difference reflects earlier games. The 2,963 result above
-starts Carlsen in January 2016.
+From January 2016, Carlsen's **+159** gap is the largest of the 20.
+The median of the other 19 is **+71**. Starting everyone again in January
+2026 gives a different picture. Carlsen gains **21** points and Caruana
+gains **44**. The long replay carries forward Carlsen's earlier advantage.
+
+**Coverage.** The published ratings and all of Carlsen's games are from
+FIDE. The early peer comparison is provisional. It uses tournament
+archives for 487 of the 1,350 active player-months. Choose **July 2021**
+or a later start to use individual FIDE reports throughout.
 
 ![Carlsen’s gap over time alongside the other 19 players and their median](figures/top20-gap.svg)
 

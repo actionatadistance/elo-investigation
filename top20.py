@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from counterfactual import DATA, Game, replay, rows
 
 FIRST = "2016-01-01"
-REPLAY_START = "2021-07-01"
+REPLAY_START = FIRST
 LAST = "2026-12-01"
 
 
@@ -37,6 +37,7 @@ class Result(Game):
     color: str = ""
     peer: int | None = None
     expected: int = 0  # Published expected score in hundredths
+    twic_game: int | None = None
 
 
 def players():
@@ -56,7 +57,7 @@ def rating_lists():
 def parse_game(g):
     return Result(
         period=g["period"],
-        event=g["event_id"],
+        event=str(g["event_id"]),
         start=g["event_start"],
         opponent_rating=int(g["opponent_rating"]),
         score=float(g["score"]),
@@ -65,6 +66,7 @@ def parse_game(g):
         color=g["color"],
         peer=int(g["peer_id"]) if g["peer_id"] else None,
         expected=int(g["expected_pct"]),
+        twic_game=int(g.get("twic_game") or 0) or None,
     )
 
 
@@ -124,6 +126,9 @@ def monthly(roster, sample, lists, start, end, weight=0):
                 continue
             current = simulated[pid].get(date, current)
             w, d, l = record(by_month[date])
+            source = ""
+            if by_month[date]:
+                source = "TWIC" if by_month[date][0].twic_game else "FIDE"
             yield {
                 "fide_id": pid,
                 "player": p.display,
@@ -134,6 +139,7 @@ def monthly(roster, sample, lists, start, end, weight=0):
                 "wins": w,
                 "draws": d,
                 "losses": l,
+                "game_source": source,
             }
 
 
@@ -141,6 +147,11 @@ def ratings_table(roster, sample, lists, start, end, weight):
     games = period_games(sample, start, end)
     simulated = paths(games, lists, start, weight)
     print(f"Draw weight {weight:.1%}   |   {start[:7]} through {end[:7]}")
+    inferred = {(p, g.period) for p, gs in games.items() for g in gs if g.twic_game}
+    if inferred:
+        print(
+            f"Provisional replay including {len(inferred)} player-months from The Week in Chess."
+        )
     print(
         "Player                       Games  Start   FIDE    Sim     Gap   Peak   First peak"
     )

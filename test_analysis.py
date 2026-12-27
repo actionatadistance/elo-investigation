@@ -6,6 +6,7 @@ from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from analyze import Summary, load_games, summarize
 from fetch_fide import fetch, parse_period
@@ -66,6 +67,27 @@ class SampleTests(unittest.TestCase):
 
 
 class SourceTests(unittest.TestCase):
+    def test_offline_and_rate_limited_imports_stop_cleanly(self):
+        with (
+            TemporaryDirectory() as directory,
+            patch("fetch_fide.DATA", Path(directory)),
+            patch("fetch_fide.time.sleep"),
+            patch("fetch_fide.urlopen") as request,
+        ):
+            blank = Path(directory) / "raw" / "empty.html"
+            blank.parent.mkdir()
+            blank.write_text("\ufeff\n", encoding="utf-8")
+            with self.assertRaises(FileNotFoundError):
+                fetch("empty.html", "/report", "/profile", allow_network=False)
+            request.assert_not_called()
+            request.side_effect = HTTPError(
+                "/report", 429, "Too many requests", {"Retry-After": "7200"}, None
+            )
+            with self.assertRaisesRegex(RuntimeError, "Retry-After 7200"):
+                fetch("empty.html", "/report", "/profile")
+            request.assert_called_once()
+            self.assertEqual(blank.read_text(encoding="utf-8"), "\ufeff\n")
+
     def test_empty_response_retried_and_valid_response_cached(self):
         with (
             TemporaryDirectory() as directory,

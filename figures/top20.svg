@@ -1,203 +1,203 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1880" width="1040" height="1880" role="img" aria-labelledby="title desc">
 <title id="title">Published vs simulated Elo for the December 2026 FIDE Open top 20</title>
-<desc id="desc">One chart per player, Jul 2021 to Dec 2026. Dashed blue is published, solid green ignores draws. Each chart has its own vertical scale. Ratings and gaps are for the last month.</desc>
+<desc id="desc">One chart per player, Jan 2016 to Dec 2026. Dashed blue is published, solid green ignores draws. Each chart has its own vertical scale. Ratings and gaps are for the last month.</desc>
 <rect width="1040" height="1880" fill="#f4f6f6" rx="15"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="24" y="38" fill="#172c36" font-size="29" font-weight="700" text-anchor="start">Published vs simulated Elo</text>
-<text x="24" y="71" fill="#52646e" font-size="18" font-weight="400" text-anchor="start">Jul 2021 – Dec 2026  ·  Scales vary by player</text>
+<text x="24" y="71" fill="#52646e" font-size="18" font-weight="400" text-anchor="start">Jan 2016 – Dec 2026  ·  Scales vary by player</text>
 <path d="M550 31h30" stroke="#36599d" stroke-width="3" stroke-dasharray="6 4"/>
 <text x="589" y="37" fill="#36599d" font-size="18" font-weight="700" text-anchor="start">Published</text>
 <path d="M725 31h30" stroke="#00735b" stroke-width="3"/>
 <text x="764" y="37" fill="#00735b" font-size="18" font-weight="700" text-anchor="start">Simulated, draws ignored</text>
-<text x="550" y="71" fill="#52646e" font-size="18" font-weight="400" text-anchor="start">Ratings and gaps shown for Dec 2026</text>
+<text x="550" y="71" fill="#52646e" font-size="18" font-weight="400" text-anchor="start">Dec 2026 ratings and gaps · Early estimates provisional</text>
 <g transform="translate(16 95)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Magnus Carlsen</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,804</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,898</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+94</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,963</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+159</text>
 <text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,800</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,940</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">3,040</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 101.8H76.5V90.8H82.7V86.2H95.2V85.6H101.4V76.9H113.8V68.2H138.8V63.0H151.2V59.6H157.5V62.5H163.7V59.0H182.4V60.1H194.8V59.0H213.5V63.0H226.0V59.0H238.5V63.0H244.7V59.6H288.3V58.4H307.0V59.6H331.9V58.4H344.4V56.7H363.1V55.5H431.6V56.1H437.8V68.8H469.0V72.3H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="72.3" r="3.7" fill="#00735b"/>
-<path d="M64 101.8H76.5V97.2H95.2V96.6H101.4V91.4H113.8V92.0H151.2V93.7H157.5V96.6H163.7V94.9H182.4V98.9H194.8V98.3H213.5V108.8H226.0V106.4H238.5V112.2H244.7V111.6H288.3V110.5H307.0V111.1H331.9V109.9H344.4V107.6H363.1V106.4H394.2V105.9H431.6V105.3H437.8V115.7H469.0V126.7H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="126.7" r="3.7" fill="#36599d"/>
+<path d="M64 114.2H70.2V108.8H79.5V106.0H85.6V103.3H91.8V100.7H98.0V101.7H104.2V100.0H113.5V99.3H119.6V102.3H125.8V100.7H128.9V101.3H132.0V96.9H138.2V97.3H141.3V92.9H150.6V88.5H162.9V86.5H169.1V86.1H178.4V81.8H187.7V77.0H190.8V73.0H193.8V71.3H196.9V66.9H200.0V65.2H206.2V63.5H209.3V62.9H212.4V62.2H215.5V60.5H221.7V60.1H243.3V62.9H255.7V63.9H274.2V60.5H277.3V60.1H283.5V59.8H286.6V56.8H292.8V53.7H305.1V52.0H311.3V51.0H314.4V53.4H317.5V52.0H326.8V55.1H333.0V54.4H342.2V57.1H354.6V61.2H357.7V59.8H379.3V60.5H388.6V61.8H401.0V61.5H407.2V60.8H416.4V61.2H450.5V62.5H453.5V71.6H469.0V74.0H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="74.0" r="3.7" fill="#00735b"/>
+<path d="M64 114.2H70.2V111.8H79.5V110.4H85.6V109.8H91.8V111.1H98.0V115.5H104.2V116.2H113.5V118.2H119.6V121.6H125.8V119.9H128.9V120.2H132.0V116.5H138.2V117.5H141.3V114.5H156.7V114.8H162.9V115.8H169.1V117.2H178.4V113.8H187.7V108.4H190.8V103.7H193.8V104.7H196.9V101.3H200.0V103.3H206.2V105.4H209.3V104.7H215.5V108.1H221.7V107.7H243.3V108.1H255.7V113.1H274.2V110.4H283.5V110.1H286.6V107.1H292.8V107.4H311.3V108.4H314.4V110.1H317.5V109.1H326.8V111.5H333.0V111.1H342.2V117.2H348.4V115.8H354.6V119.2H357.7V118.9H379.3V118.2H388.6V118.5H401.0V117.9H407.2V116.5H416.4V115.8H431.9V115.5H450.5V115.2H453.5V121.2H469.0V127.7H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="127.7" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 95)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Fabiano Caruana</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,792</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,887</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+95</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,901</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+109</text>
 <text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,750</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,900</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,940</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 98.8H88.9V100.9H95.2V93.9H113.8V97.1H126.3V92.3H132.5V93.4H145.0V96.6H151.2V103.1H157.5V101.5H163.7V96.1H182.4V94.4H207.3V89.6H213.5V86.9H226.0V82.0H238.5V76.1H244.7V73.4H250.9V67.4H269.6V65.8H275.8V62.6H288.3V67.4H294.5V68.0H300.8V65.8H307.0V65.3H313.2V59.3H325.7V60.4H338.2V69.1H344.4V72.3H356.8V70.1H363.1V71.2H375.5V66.9H388.0V60.4H419.2V57.2H425.4V61.0H431.6V57.2H450.3V59.3H456.5V60.4H462.8V59.9H469.0V55.0H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="55.0" r="3.7" fill="#00735b"/>
-<path d="M64 98.8H76.5V102.0H88.9V106.9H95.2V106.3H113.8V112.3H126.3V109.6H132.5V111.2H145.0V115.0H151.2V124.7H157.5V122.0H163.7V120.4H194.8V121.4H207.3V116.6H213.5V111.7H226.0V109.6H238.5V104.7H244.7V105.2H250.9V99.8H269.6V100.4H275.8V99.3H288.3V104.2H294.5V105.8H300.8V103.1H307.0V104.2H313.2V99.3H325.7V100.4H338.2V111.2H344.4V115.0H356.8V114.4H363.1V110.6H375.5V107.9H388.0V104.7H419.2V105.8H425.4V108.5H431.6V106.3H450.3V107.9H456.5V110.6H462.8V111.2H469.0V106.3H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="106.3" r="3.7" fill="#36599d"/>
+<path d="M64 113.2H70.2V109.4H73.3V107.7H76.4V100.0H82.5V96.6H88.7V94.9H91.8V90.6H94.9V84.7H101.1V80.0H107.3V80.4H113.5V84.7H116.6V82.5H119.6V83.4H125.8V86.8H128.9V85.9H132.0V82.5H138.2V77.8H141.3V87.2H147.5V80.8H150.6V73.2H153.7V75.7H156.7V73.6H162.9V70.6H169.1V65.9H184.6V69.3H187.7V66.3H190.8V64.2H200.0V65.5H206.2V61.2H215.5V53.5H221.7V55.7H240.2V58.2H243.3V60.4H255.7V57.0H261.9V57.4H268.0V62.5H274.2V65.5H280.4V69.7H283.5V65.9H292.8V71.0H299.0V68.0H302.1V69.7H308.2V75.3H311.3V82.5H317.5V79.1H326.8V78.7H339.2V75.7H342.2V75.3H348.4V72.7H354.6V68.9H357.7V68.0H360.8V63.8H370.1V62.9H373.2V61.2H379.3V65.5H382.4V66.3H385.5V65.5H388.6V65.9H391.7V61.6H397.9V63.3H404.1V71.0H407.2V73.6H413.4V72.3H416.4V74.0H422.6V71.0H428.8V66.3H444.3V64.2H447.4V67.6H450.5V65.1H459.7V67.2H462.8V68.0H469.0V64.6H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="64.6" r="3.7" fill="#00735b"/>
+<path d="M64 113.2H70.2V110.2H73.3V109.8H76.4V106.0H82.5V103.4H85.6V104.7H88.7V104.3H91.8V102.1H94.9V97.9H101.1V96.2H107.3V100.4H113.5V106.8H116.6V104.3H119.6V104.7H125.8V108.1H128.9V110.2H132.0V108.1H138.2V103.0H141.3V114.5H147.5V106.0H150.6V98.3H153.7V100.9H156.7V98.3H162.9V96.2H169.1V94.0H175.3V95.7H184.6V99.6H187.7V100.9H190.8V99.6H196.9V100.0H200.0V102.6H206.2V98.3H215.5V89.8H221.7V92.8H240.2V95.7H243.3V97.9H255.7V99.2H268.0V105.1H274.2V107.7H280.4V111.5H283.5V111.1H292.8V115.8H299.0V113.7H302.1V114.9H308.2V117.9H311.3V125.6H314.4V123.5H317.5V122.2H333.0V123.0H339.2V119.2H342.2V115.4H348.4V113.7H354.6V109.8H357.7V110.2H360.8V106.0H370.1V106.4H373.2V105.6H379.3V109.4H382.4V110.7H385.5V108.5H388.6V109.4H391.7V105.6H397.9V106.4H404.1V114.9H407.2V117.9H413.4V117.5H416.4V114.5H422.6V112.4H428.8V109.8H444.3V110.7H447.4V112.8H450.5V111.1H459.7V112.4H462.8V114.5H465.9V114.9H469.0V111.1H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="111.1" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(16 272)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Hikaru Nakamura</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,792</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,849</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+57</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,887</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+95</text>
 <text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,730</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,870</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,910</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 125.5H113.8V116.3H126.3V110.5H145.0V107.0H194.8V101.8H213.5V94.9H226.0V93.1H238.5V89.1H244.7V78.7H263.4V76.9H275.8V72.9H288.3V68.2H344.4V63.6H363.1V61.9H381.8V56.7H388.0V56.1H394.2V55.5H425.4V60.1H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="60.1" r="3.7" fill="#00735b"/>
-<path d="M64 125.5H113.8V117.4H126.3V111.6H145.0V107.0H194.8V103.0H213.5V96.0H226.0V100.1H238.5V101.2H244.7V95.4H263.4V94.9H275.8V92.0H288.3V87.3H344.4V86.2H363.1V84.5H381.8V79.2H388.0V81.0H394.2V82.7H425.4V93.1H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="93.1" r="3.7" fill="#36599d"/>
+<path d="M64 103.3H70.2V97.5H73.3V98.4H76.4V94.8H85.6V92.1H88.7V93.0H91.8V91.2H94.9V92.1H101.1V90.3H107.3V83.5H116.6V81.8H119.6V80.4H125.8V85.8H128.9V87.6H132.0V83.1H135.1V81.3H144.4V76.8H150.6V79.5H156.7V77.7H162.9V84.9H169.1V86.7H181.5V85.8H187.7V80.4H190.8V83.1H196.9V90.3H200.0V93.0H206.2V91.2H209.3V93.9H292.8V88.0H299.0V85.3H333.0V82.2H342.2V77.7H348.4V76.8H354.6V74.5H357.7V67.8H367.0V66.9H373.2V65.5H379.3V62.4H407.2V59.2H416.4V58.8H425.7V54.8H428.8V54.3H431.9V53.9H447.4V58.4H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="58.4" r="3.7" fill="#00735b"/>
+<path d="M64 103.3H70.2V102.0H73.3V103.3H85.6V101.5H88.7V102.5H91.8V103.3H94.9V107.0H101.1V104.2H107.3V100.7H113.5V103.8H116.6V104.2H119.6V101.1H125.8V106.0H128.9V109.2H132.0V106.5H135.1V106.0H144.4V103.3H150.6V111.5H156.7V107.8H162.9V114.2H169.1V121.8H175.3V120.5H181.5V121.8H187.7V115.0H190.8V118.2H196.9V123.2H200.0V122.2H206.2V124.0H209.3V126.3H292.8V120.0H299.0V115.5H308.2V111.9H333.0V108.8H342.2V103.3H348.4V106.5H354.6V107.4H357.7V102.9H367.0V102.5H373.2V100.2H379.3V96.6H407.2V95.7H416.4V94.3H425.7V90.3H428.8V91.7H431.9V93.0H447.4V101.1H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="101.1" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 272)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Javokhir Sindarov</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,782</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,820</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+38</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,550</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,826</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+44</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,130</text>
 <text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,830</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 126.7H76.5V124.7H82.7V121.5H95.2V117.7H132.5V114.8H138.8V111.6H151.2V104.1H157.5V102.1H182.4V99.2H207.3V102.1H213.5V98.0H226.0V95.7H238.5V90.2H244.7V85.6H269.6V88.8H282.1V89.4H288.3V89.1H300.8V86.5H307.0V88.5H313.2V85.0H325.7V82.1H331.9V79.8H338.2V76.9H344.4V76.3H350.6V75.8H356.8V74.0H363.1V71.1H381.8V69.4H394.2V66.5H412.9V61.9H425.4V53.8H431.6V53.2H450.3V52.6H456.5V50.9H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="50.9" r="3.7" fill="#00735b"/>
-<path d="M64 126.7H76.5V122.9H82.7V118.3H95.2V111.9H132.5V109.9H138.8V106.1H151.2V99.8H157.5V98.9H182.4V96.9H207.3V101.2H213.5V97.5H226.0V97.8H238.5V91.1H244.7V85.3H269.6V90.2H282.1V94.9H288.3V93.1H300.8V92.3H307.0V94.9H313.2V90.8H325.7V87.9H331.9V85.6H338.2V83.6H344.4V83.9H356.8V82.7H363.1V79.2H381.8V79.5H394.2V78.1H412.9V72.6H425.4V63.6H431.6V63.3H450.3V63.0H456.5V61.9H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="61.9" r="3.7" fill="#36599d"/>
+<path d="M64 127.5H67.1V119.2H70.2V104.0H73.3V103.7H82.5V105.5H88.7V101.3H94.9V103.3H101.1V104.4H110.4V103.3H113.5V103.4H116.6V101.8H119.6V101.9H122.7V99.4H125.8V98.0H128.9V98.5H135.1V96.8H138.2V95.8H141.3V95.9H144.4V94.2H147.5V93.4H150.6V94.3H153.7V92.1H156.7V89.8H159.8V87.0H162.9V87.7H166.0V86.2H169.1V84.2H175.3V84.5H184.6V85.4H187.7V84.1H190.8V86.2H196.9V82.9H200.0V82.8H206.2V81.7H209.3V80.5H212.4V79.1H218.6V77.2H240.2V77.9H265.0V76.1H274.2V75.5H277.3V74.5H283.5V73.2H302.1V72.2H305.1V71.0H311.3V68.4H314.4V67.7H326.8V66.6H339.2V67.9H342.2V66.4H348.4V65.6H354.6V63.5H357.7V61.8H370.1V63.0H376.3V63.4H379.3V63.3H385.5V62.2H388.6V63.0H391.7V61.8H397.9V60.7H401.0V59.8H404.1V58.6H407.2V58.4H410.3V58.2H413.4V57.5H416.4V56.3H425.7V55.6H431.9V54.6H441.2V52.7H447.4V49.6H450.5V49.4H459.7V49.2H462.8V48.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="48.5" r="3.7" fill="#00735b"/>
+<path d="M64 127.5H67.1V118.1H70.2V99.6H82.5V100.8H88.7V96.0H91.8V96.5H94.9V99.6H101.1V100.8H110.4V100.0H113.5V100.9H116.6V99.5H119.6V99.7H122.7V97.8H125.8V96.1H128.9V97.1H135.1V95.2H138.2V94.4H141.3V95.3H144.4V94.2H150.6V94.3H153.7V92.1H156.7V89.2H159.8V87.6H162.9V88.0H166.0V86.2H169.1V84.7H175.3V85.6H184.6V86.8H187.7V86.0H190.8V88.6H196.9V85.4H200.0V84.7H206.2V83.8H209.3V83.2H212.4V81.9H218.6V79.6H240.2V81.1H265.0V79.5H274.2V78.0H277.3V76.1H283.5V73.6H302.1V72.8H305.1V71.3H311.3V68.7H314.4V68.4H326.8V67.6H339.2V69.3H342.2V67.8H348.4V67.9H354.6V65.2H357.7V62.9H370.1V64.9H376.3V66.7H379.3V66.1H385.5V65.7H388.6V66.7H391.7V65.1H397.9V64.0H401.0V63.0H404.1V62.2H407.2V62.3H413.4V61.9H416.4V60.5H425.7V60.6H431.9V60.0H441.2V57.8H447.4V54.2H450.5V54.1H459.7V54.0H462.8V53.6H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="53.6" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(16 449)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Wei Yi</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,758</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,803</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+45</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,710</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,810</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,837</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+79</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,690</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,850</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 116.8H88.9V107.9H157.5V106.3H213.5V101.5H226.0V99.0H238.5V97.4H250.9V89.3H257.2V78.8H294.5V73.1H307.0V69.9H313.2V76.3H331.9V73.9H338.2V68.2H344.4V69.1H363.1V81.2H369.3V77.2H381.8V76.3H388.0V70.7H394.2V64.2H425.4V66.6H456.5V58.5H462.8V54.5H469.0V53.7H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="53.7" r="3.7" fill="#00735b"/>
-<path d="M64 116.8H88.9V113.6H126.3V115.2H157.5V119.3H213.5V116.0H238.5V113.6H250.9V104.7H257.2V92.5H294.5V86.9H307.0V86.1H313.2V94.2H325.7V95.8H331.9V92.5H338.2V88.5H344.4V90.1H363.1V98.2H369.3V94.2H381.8V93.4H388.0V95.0H394.2V93.4H425.4V94.2H444.1V95.0H456.5V90.1H462.8V87.7H469.0V90.1H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="90.1" r="3.7" fill="#36599d"/>
+<path d="M64 120.9H70.2V120.4H73.3V122.9H76.4V113.8H82.5V111.8H85.6V110.3H88.7V105.7H91.8V102.7H98.0V101.7H101.1V103.2H104.2V97.6H110.4V95.6H113.5V91.5H116.6V85.0H119.6V78.4H122.7V69.3H128.9V72.8H132.0V73.8H135.1V72.3H138.2V71.8H141.3V78.9H156.7V77.9H159.8V74.8H162.9V73.3H169.1V79.9H175.3V75.8H184.6V74.3H187.7V70.8H190.8V68.8H193.8V67.2H196.9V71.3H200.0V73.3H206.2V72.3H209.3V73.3H212.4V72.3H265.0V71.3H280.4V67.2H299.0V68.8H314.4V67.7H342.2V66.7H348.4V65.7H354.6V66.2H360.8V62.2H363.9V58.6H382.4V55.6H391.7V60.7H401.0V59.6H404.1V56.6H407.2V58.6H416.4V67.2H419.5V65.2H425.7V64.7H428.8V61.7H431.9V58.1H447.4V60.7H462.8V56.1H465.9V54.6H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="54.6" r="3.7" fill="#00735b"/>
+<path d="M64 120.9H70.2V116.8H73.3V123.9H76.4V127.0H82.5V126.0H85.6V119.4H88.7V115.3H91.8V120.9H98.0V120.4H101.1V120.9H104.2V111.3H110.4V110.3H113.5V107.7H116.6V109.8H119.6V104.7H122.7V97.1H125.8V99.6H128.9V103.7H132.0V104.2H135.1V102.2H141.3V106.7H156.7V109.3H159.8V106.2H162.9V102.7H169.1V109.8H175.3V107.2H184.6V109.8H187.7V105.7H190.8V103.2H193.8V105.2H196.9V110.3H200.0V113.3H206.2V111.8H209.3V111.3H212.4V107.7H265.0V111.3H280.4V109.3H299.0V110.3H314.4V112.8H342.2V110.8H354.6V109.3H360.8V103.7H363.9V96.1H382.4V92.5H388.6V92.0H391.7V97.1H397.9V98.1H401.0V96.1H404.1V93.6H407.2V94.6H416.4V99.6H419.5V97.1H425.7V96.6H428.8V97.6H431.9V96.6H447.4V97.1H456.6V97.6H462.8V94.6H465.9V93.1H469.0V94.6H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="94.6" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 449)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Wesley So</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,757</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,837</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+80</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,871</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+114</text>
 <text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,740</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,860</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,890</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 107.4H76.5V102.0H88.9V98.6H113.8V93.2H126.3V97.3H132.5V90.5H138.8V91.2H151.2V85.8H157.5V84.5H163.7V89.8H182.4V84.5H188.6V86.5H207.3V83.1H213.5V80.4H226.0V85.1H238.5V81.1H250.9V79.0H269.6V77.0H294.5V81.1H300.8V81.8H307.0V78.4H313.2V77.0H338.2V74.3H350.6V71.6H356.8V77.7H375.5V71.6H388.0V64.9H394.2V71.0H419.2V68.9H437.8V62.9H450.3V57.5H462.8V55.4H469.0V63.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="63.5" r="3.7" fill="#00735b"/>
-<path d="M64 107.4H76.5V103.3H88.9V107.4H113.8V103.3H126.3V111.5H132.5V105.4H138.8V106.7H151.2V108.1H157.5V106.0H163.7V115.5H182.4V111.5H188.6V114.8H194.8V115.5H207.3V112.1H213.5V109.4H226.0V120.2H238.5V120.9H250.9V117.5H294.5V121.6H300.8V120.9H307.0V121.6H313.2V124.3H338.2V123.6H350.6V121.6H356.8V125.6H375.5V118.2H388.0V112.8H394.2V120.2H419.2V119.5H431.6V120.2H437.8V112.1H450.3V106.0H456.5V108.8H462.8V108.1H469.0V117.5H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="117.5" r="3.7" fill="#36599d"/>
+<path d="M64 111.2H70.2V108.5H76.4V103.1H79.5V105.8H85.6V105.2H88.7V99.8H91.8V90.7H94.9V86.9H101.1V79.9H104.2V69.6H113.5V65.8H116.6V64.2H125.8V75.0H128.9V70.7H138.2V68.5H141.3V65.3H147.5V72.8H150.6V70.1H162.9V73.4H169.1V71.2H181.5V70.7H187.7V72.8H190.8V74.5H193.8V72.3H196.9V69.1H200.0V75.0H206.2V72.3H212.4V70.1H215.5V66.4H268.0V63.7H274.2V61.0H280.4V58.8H292.8V55.6H299.0V61.0H302.1V57.2H305.1V58.8H311.3V55.6H317.5V61.5H326.8V58.3H329.9V60.4H339.2V58.3H342.2V56.6H348.4V61.0H354.6V58.3H370.1V56.6H382.4V60.4H385.5V62.0H388.6V61.0H391.7V59.9H404.1V58.3H410.3V56.6H413.4V62.6H422.6V58.3H428.8V53.9H431.9V58.8H444.3V58.3H453.5V53.9H459.7V50.2H462.8V50.7H465.9V50.2H469.0V58.3H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="58.3" r="3.7" fill="#00735b"/>
+<path d="M64 111.2H76.4V110.1H79.5V112.8H85.6V112.3H88.7V106.3H91.8V99.8H101.1V92.3H104.2V84.7H113.5V88.5H116.6V90.1H119.6V91.2H125.8V100.9H128.9V103.1H138.2V100.9H141.3V97.1H147.5V104.2H150.6V108.5H156.7V107.4H162.9V109.6H169.1V115.5H181.5V117.1H187.7V121.4H193.8V116.6H196.9V109.6H200.0V114.4H206.2V118.2H212.4V115.5H215.5V112.8H268.0V111.7H274.2V108.5H280.4V111.7H292.8V108.5H299.0V115.0H302.1V110.1H305.1V111.2H311.3V112.3H314.4V110.6H317.5V118.2H326.8V115.0H329.9V117.7H333.0V118.2H339.2V115.5H342.2V113.3H348.4V122.0H354.6V122.5H360.8V119.8H382.4V123.1H385.5V122.5H388.6V123.1H391.7V125.2H404.1V124.7H410.3V123.1H413.4V126.3H422.6V120.4H428.8V116.0H431.9V122.0H444.3V121.4H450.5V122.0H453.5V115.5H459.7V110.6H462.8V112.8H465.9V112.3H469.0V119.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="119.8" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(16 626)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Alireza Firouzja</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,756</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,793</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+37</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,730</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,820</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,796</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+40</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,450</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,830</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 102.9H82.7V90.3H95.2V55.2H132.5V61.5H145.0V73.2H157.5V65.1H207.3V63.3H213.5V73.2H250.9V76.8H257.2V75.9H275.8V97.5H288.3V96.6H294.5V91.2H300.8V77.7H313.2V75.9H356.8V69.6H375.5V80.4H381.8V70.5H400.5V65.1H431.6V80.4H437.8V77.7H444.1V71.4H469.0V72.3H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="72.3" r="3.7" fill="#00735b"/>
-<path d="M64 102.9H76.5V107.4H82.7V93.0H95.2V62.4H132.5V72.3H145.0V85.8H157.5V79.5H207.3V78.6H213.5V86.7H244.7V99.3H250.9V102.9H257.2V102.0H275.8V122.7H288.3V116.4H294.5V110.1H300.8V95.7H313.2V99.3H331.9V102.0H338.2V104.7H356.8V96.6H375.5V107.4H381.8V100.2H400.5V102.9H431.6V116.4H437.8V111.9H444.1V104.7H469.0V105.6H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="105.6" r="3.7" fill="#36599d"/>
+<path d="M64 127.9H67.1V123.2H70.2V123.5H73.3V125.8H76.4V123.5H85.6V126.7H88.7V125.4H91.8V124.5H94.9V123.5H98.0V126.0H104.2V125.2H107.3V124.1H110.4V120.9H113.5V122.4H116.6V119.2H122.7V116.6H125.8V113.4H128.9V112.2H132.0V111.5H135.1V112.4H138.2V103.6H144.4V101.9H147.5V101.3H150.6V101.5H153.7V102.6H162.9V98.9H166.0V94.9H169.1V93.4H172.2V93.8H175.3V91.5H181.5V82.5H184.6V79.1H187.7V75.3H193.8V74.4H196.9V70.4H206.2V67.2H209.3V66.5H215.5V66.1H218.6V65.3H243.3V62.3H255.7V59.5H277.3V57.0H283.5V49.3H302.1V51.0H308.2V54.0H314.4V52.3H339.2V52.0H342.2V54.4H360.8V55.2H373.2V60.6H379.3V60.4H382.4V59.3H385.5V56.3H391.7V56.1H413.4V54.6H422.6V57.2H425.7V54.8H435.0V53.5H450.5V57.2H453.5V56.5H456.6V55.0H469.0V55.2H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="55.2" r="3.7" fill="#00735b"/>
+<path d="M64 127.9H67.1V123.7H73.3V125.2H76.4V121.5H82.5V122.4H85.6V126.0H88.7V126.2H91.8V125.0H94.9V123.9H98.0V127.7H104.2V125.8H107.3V124.7H110.4V120.0H113.5V121.1H116.6V118.6H122.7V114.7H125.8V112.6H128.9V113.0H132.0V113.9H135.1V116.4H138.2V107.9H144.4V106.0H147.5V103.0H150.6V103.4H153.7V105.3H162.9V100.9H166.0V97.0H169.1V95.5H175.3V93.2H181.5V84.9H184.6V82.3H187.7V79.5H193.8V78.9H196.9V75.3H206.2V71.4H209.3V70.8H215.5V70.2H218.6V69.7H243.3V65.3H255.7V63.1H274.2V64.2H277.3V60.8H283.5V53.5H302.1V55.9H308.2V59.1H314.4V57.6H339.2V57.4H342.2V59.3H357.7V62.3H360.8V63.1H363.9V62.9H373.2V67.8H379.3V66.3H382.4V64.8H385.5V61.4H391.7V62.3H401.0V62.9H404.1V63.6H413.4V61.6H422.6V64.2H425.7V62.5H435.0V63.1H450.5V66.3H453.5V65.3H456.6V63.6H469.0V63.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="63.8" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 626)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Anish Giri</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,756</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,820</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+64</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,838</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+82</text>
 <text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,720</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,860</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,890</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 96.6H76.5V94.3H95.2V90.2H113.8V88.5H120.1V84.5H126.3V88.5H138.8V89.7H151.2V83.3H182.4V72.3H188.6V75.8H207.3V72.9H213.5V71.1H219.8V70.0H238.5V71.7H244.7V65.4H250.9V68.8H257.2V64.8H269.6V74.6H294.5V75.2H300.8V90.2H307.0V87.3H313.2V85.0H338.2V81.6H344.4V79.8H350.6V78.7H356.8V72.3H375.5V70.6H381.8V61.9H388.0V54.9H394.2V58.4H412.9V64.2H425.4V59.0H431.6V61.3H450.3V66.5H456.5V70.6H462.8V74.6H469.0V71.1H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="71.1" r="3.7" fill="#00735b"/>
-<path d="M64 96.6H76.5V96.0H82.7V97.8H95.2V98.9H113.8V99.5H120.1V98.3H126.3V105.3H138.8V105.9H151.2V103.5H182.4V94.3H188.6V101.2H207.3V98.9H213.5V97.2H219.8V100.7H226.0V105.9H238.5V110.5H244.7V109.3H250.9V112.2H257.2V104.7H269.6V114.5H294.5V114.0H300.8V126.7H307.0V124.4H313.2V121.5H325.7V122.6H331.9V124.4H338.2V119.2H344.4V118.6H356.8V112.8H375.5V114.0H381.8V106.4H388.0V100.7H394.2V105.9H412.9V109.9H425.4V101.8H431.6V103.5H450.3V107.6H456.5V110.5H462.8V113.4H469.0V108.2H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="108.2" r="3.7" fill="#36599d"/>
+<path d="M64 91.8H70.2V90.9H79.5V93.7H82.5V90.4H85.6V98.0H88.7V105.2H91.8V101.8H94.9V97.6H98.0V93.3H104.2V93.7H110.4V92.3H113.5V83.7H119.6V84.2H125.8V81.8H128.9V84.2H132.0V82.3H135.1V85.2H141.3V76.1H150.6V76.6H153.7V74.2H169.1V68.0H172.2V66.1H178.4V60.9H187.7V64.7H190.8V68.0H196.9V69.0H200.0V69.9H206.2V69.0H209.3V66.6H215.5V68.5H221.7V69.9H255.7V64.2H261.9V64.7H268.0V66.6H274.2V65.2H283.5V62.8H292.8V63.7H295.9V61.3H299.0V65.2H305.1V67.5H311.3V63.7H326.8V56.1H329.9V59.4H339.2V57.5H342.2V56.6H345.3V55.6H354.6V57.5H357.7V53.2H360.8V56.6H363.9V54.7H370.1V63.7H382.4V64.7H385.5V78.5H388.6V77.5H391.7V76.1H404.1V74.2H407.2V73.7H410.3V72.8H413.4V68.0H422.6V66.6H425.7V60.4H428.8V55.1H431.9V58.5H441.2V64.2H447.4V60.9H450.5V62.8H459.7V67.5H462.8V71.3H465.9V75.2H469.0V72.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="72.8" r="3.7" fill="#00735b"/>
+<path d="M64 91.8H70.2V94.2H73.3V95.6H79.5V99.5H82.5V98.0H85.6V105.7H88.7V112.3H91.8V111.8H94.9V106.6H98.0V104.7H101.1V103.7H104.2V105.7H110.4V104.7H113.5V98.0H116.6V104.7H119.6V102.8H122.7V104.2H125.8V101.8H128.9V109.0H135.1V113.8H141.3V101.8H150.6V102.3H153.7V99.5H159.8V100.4H172.2V99.0H178.4V92.3H187.7V97.1H190.8V100.9H200.0V100.4H206.2V102.3H209.3V105.7H212.4V106.1H215.5V108.5H221.7V108.0H255.7V102.3H261.9V100.4H268.0V102.3H274.2V101.8H277.3V103.3H283.5V104.2H292.8V104.7H295.9V103.7H299.0V109.5H305.1V109.9H311.3V108.0H326.8V100.4H329.9V106.1H339.2V104.2H342.2V102.8H345.3V105.7H348.4V109.9H354.6V113.8H357.7V112.8H360.8V115.2H363.9V109.0H370.1V117.1H382.4V116.6H385.5V127.1H388.6V125.2H391.7V122.8H397.9V123.8H401.0V125.2H404.1V120.9H407.2V120.4H413.4V115.7H422.6V116.6H425.7V110.4H428.8V105.7H431.9V109.9H441.2V113.3H447.4V106.6H450.5V108.0H459.7V111.4H462.8V113.8H465.9V116.1H469.0V111.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="111.8" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(16 803)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Nodirbek Abdusattorov</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,751</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,819</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+68</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,620</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,823</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+72</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,370</text>
 <text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,860</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 124.3H76.5V120.2H82.7V119.2H101.4V114.5H107.6V109.8H120.1V107.1H138.8V96.6H145.0V101.0H151.2V90.9H182.4V85.5H188.6V86.5H207.3V86.1H213.5V89.5H226.0V91.9H238.5V86.8H244.7V83.1H257.2V78.7H263.4V76.7H269.6V72.0H282.1V71.0H288.3V69.3H294.5V71.3H300.8V69.9H307.0V64.5H313.2V66.6H325.7V64.9H338.2V62.5H356.8V60.8H375.5V69.6H381.8V66.6H394.2V71.3H400.5V65.5H412.9V59.5H419.2V56.1H431.6V55.4H437.8V56.8H444.1V57.8H456.5V52.0H462.8V55.1H469.0V61.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="61.8" r="3.7" fill="#00735b"/>
-<path d="M64 124.3H76.5V119.5H82.7V120.2H95.2V124.6H101.4V121.9H107.6V118.5H120.1V115.2H138.8V106.0H145.0V109.8H151.2V97.6H182.4V90.5H188.6V91.5H207.3V91.2H213.5V93.6H226.0V96.6H238.5V94.6H244.7V92.9H257.2V87.2H263.4V85.1H269.6V80.1H282.1V79.7H288.3V78.7H294.5V81.1H300.8V79.7H307.0V74.0H313.2V76.0H325.7V79.0H331.9V79.7H338.2V77.4H350.6V78.0H356.8V79.4H363.1V78.0H375.5V85.8H381.8V85.1H394.2V91.2H400.5V84.8H412.9V78.0H419.2V75.0H431.6V76.0H437.8V79.7H444.1V81.1H456.5V75.0H462.8V77.7H469.0V84.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="84.8" r="3.7" fill="#36599d"/>
+<path d="M64 119.1H70.2V123.7H76.4V124.5H82.5V126.4H91.8V123.5H94.9V119.2H101.1V117.9H110.4V117.6H113.5V115.1H116.6V113.6H119.6V112.5H122.7V112.1H125.8V109.7H128.9V107.3H135.1V105.0H144.4V104.7H147.5V103.0H150.6V101.7H153.7V102.2H159.8V101.2H162.9V96.6H169.1V96.1H172.2V97.6H175.3V94.8H184.6V93.3H187.7V90.0H190.8V88.7H196.9V88.8H200.0V87.0H206.2V83.7H209.3V81.4H215.5V80.1H218.6V82.2H265.0V79.1H274.2V77.8H283.5V78.1H286.6V76.1H289.7V74.0H295.9V73.1H305.1V68.5H308.2V71.0H311.3V66.7H326.8V64.2H329.9V64.9H339.2V64.7H342.2V66.5H348.4V67.7H354.6V65.4H357.7V63.7H363.9V61.7H367.0V60.7H370.1V58.6H376.3V58.1H379.3V57.3H382.4V58.2H385.5V57.6H388.6V54.9H391.7V55.9H397.9V55.1H404.1V54.0H413.4V53.1H422.6V57.4H425.7V55.9H431.9V58.2H435.0V55.4H441.2V52.5H444.3V50.8H450.5V50.5H453.5V51.1H456.6V51.8H462.8V49.2H465.9V50.8H469.0V54.1H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="54.1" r="3.7" fill="#00735b"/>
+<path d="M64 119.1H70.2V125.5H76.4V127.0H82.5V128.2H91.8V124.9H94.9V119.4H101.1V119.2H110.4V117.9H113.5V115.3H116.6V113.8H119.6V113.0H122.7V112.5H125.8V109.8H128.9V107.8H135.1V104.9H144.4V104.5H147.5V100.9H150.6V99.2H153.7V101.9H159.8V101.1H162.9V97.9H169.1V97.6H172.2V99.9H175.3V97.6H184.6V94.6H187.7V91.5H190.8V91.3H196.9V92.0H200.0V89.7H206.2V85.5H209.3V85.2H215.5V83.7H218.6V86.5H265.0V85.4H274.2V83.0H277.3V83.4H283.5V85.5H286.6V84.2H289.7V82.5H295.9V80.9H305.1V76.4H308.2V78.3H311.3V72.3H326.8V68.8H329.9V69.3H339.2V69.2H342.2V70.3H348.4V71.8H354.6V70.8H357.7V70.0H363.9V67.2H367.0V66.2H370.1V63.7H376.3V63.5H379.3V63.0H382.4V64.2H385.5V63.5H388.6V60.7H391.7V61.7H397.9V63.2H401.0V63.5H404.1V62.4H410.3V62.7H413.4V63.4H416.4V62.7H422.6V66.5H425.7V66.2H431.9V69.2H435.0V66.0H441.2V62.7H444.3V61.2H450.5V61.7H453.5V63.5H456.6V64.2H462.8V61.2H465.9V62.5H469.0V66.0H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="66.0" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 803)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
@@ -205,167 +205,167 @@
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,751</text>
 <text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,811</text>
 <text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+60</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,600</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,170</text>
 <text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,840</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 126.3H76.5V119.9H82.7V118.5H95.2V119.5H120.1V116.5H126.3V109.1H138.8V105.0H145.0V100.7H151.2V96.6H157.5V93.2H163.7V93.6H169.9V89.5H182.4V90.9H188.6V92.5H194.8V91.5H207.3V90.2H219.8V84.8H226.0V81.1H232.2V76.7H238.5V73.7H244.7V70.3H250.9V69.3H257.2V66.9H269.6V66.6H275.8V68.2H288.3V66.2H294.5V68.9H307.0V68.6H313.2V71.3H325.7V70.3H338.2V65.2H344.4V64.5H356.8V61.5H363.1V56.4H375.5V53.4H381.8V55.4H394.2V54.4H400.5V52.4H412.9V57.1H425.4V61.5H431.6V61.8H437.8V59.5H450.3V57.5H456.5V54.4H469.0V57.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="57.8" r="3.7" fill="#00735b"/>
-<path d="M64 126.3H76.5V123.3H82.7V122.9H88.9V125.6H95.2V125.0H113.8V122.6H120.1V120.9H126.3V114.8H138.8V112.8H145.0V108.4H151.2V103.3H157.5V99.6H163.7V102.7H169.9V100.7H182.4V98.6H188.6V98.3H194.8V99.3H207.3V98.6H219.8V92.9H226.0V86.1H232.2V82.4H238.5V81.4H244.7V81.8H250.9V80.7H257.2V79.4H288.3V76.0H294.5V78.7H300.8V78.4H307.0V79.7H313.2V82.8H325.7V81.4H338.2V75.7H356.8V72.6H363.1V68.6H375.5V66.6H381.8V71.3H388.0V72.3H394.2V74.7H400.5V75.7H412.9V81.4H425.4V84.1H431.6V83.4H437.8V78.4H450.3V74.7H456.5V74.0H469.0V78.0H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="78.0" r="3.7" fill="#36599d"/>
+<path d="M64 128.2H67.1V122.0H70.2V119.2H73.3V113.6H76.4V111.2H82.5V106.0H88.7V102.9H94.9V100.6H101.1V101.7H104.2V98.2H110.4V99.7H113.5V96.8H116.6V96.6H119.6V95.6H122.7V94.4H125.8V93.1H128.9V92.5H132.0V91.3H135.1V89.7H138.2V88.6H141.3V89.0H144.4V88.6H147.5V88.3H150.6V86.4H156.7V86.3H159.8V85.0H162.9V86.2H169.1V85.4H175.3V84.5H178.4V86.0H184.6V85.8H187.7V85.7H190.8V86.3H193.8V86.2H196.9V83.1H200.0V82.6H206.2V78.9H212.4V76.4H218.6V75.3H274.2V73.1H277.3V72.7H280.4V72.8H283.5V73.1H292.8V73.3H295.9V72.2H299.0V69.5H305.1V68.1H308.2V66.5H311.3V65.0H314.4V64.0H317.5V64.1H320.6V62.6H326.8V63.1H329.9V63.7H333.0V63.4H339.2V62.9H345.3V61.1H348.4V59.7H351.5V58.2H354.6V57.1H357.7V55.9H360.8V55.5H363.9V54.6H370.1V54.5H373.2V55.1H379.3V54.4H382.4V55.4H388.6V55.3H391.7V56.2H397.9V55.9H404.1V54.0H407.2V53.8H413.4V52.7H416.4V50.9H422.6V49.8H425.7V50.5H431.9V50.2H435.0V49.5H441.2V51.1H447.4V52.8H450.5V53.0H453.5V52.1H459.7V51.4H462.8V50.3H469.0V51.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="51.5" r="3.7" fill="#00735b"/>
+<path d="M64 128.2H67.1V113.2H70.2V108.6H73.3V104.1H76.4V105.1H82.5V97.7H88.7V96.1H94.9V94.9H101.1V96.7H104.2V94.5H110.4V95.5H113.5V92.6H116.6V93.1H119.6V91.6H122.7V90.7H125.8V89.1H128.9V88.7H132.0V88.0H135.1V87.0H138.2V87.3H141.3V88.3H147.5V86.7H150.6V85.6H159.8V85.2H162.9V86.8H169.1V85.5H175.3V84.4H178.4V85.2H184.6V84.6H187.7V84.8H190.8V84.6H193.8V84.3H196.9V80.8H200.0V81.0H206.2V78.7H212.4V76.8H218.6V76.0H274.2V75.0H277.3V74.8H280.4V75.8H283.5V75.6H292.8V74.7H295.9V74.1H299.0V71.9H305.1V71.2H308.2V69.6H311.3V67.8H314.4V66.5H317.5V67.6H320.6V66.9H326.8V66.1H329.9V66.0H333.0V66.4H339.2V66.1H345.3V64.1H348.4V61.7H351.5V60.3H354.6V60.0H357.7V60.1H360.8V59.7H363.9V59.2H379.3V58.0H382.4V59.0H385.5V58.9H388.6V59.4H391.7V60.5H397.9V60.0H404.1V57.9H413.4V56.8H416.4V55.4H422.6V54.6H425.7V56.3H428.8V56.7H431.9V57.6H435.0V57.9H441.2V60.0H447.4V60.9H450.5V60.7H453.5V58.9H459.7V57.6H462.8V57.3H469.0V58.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="58.8" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(16 980)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Vincent Keymer</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,750</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,786</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+36</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,580</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,784</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+34</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,290</text>
 <text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,820</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 125.3H70.2V122.2H76.5V121.2H82.7V113.8H88.9V111.1H95.2V103.3H113.8V107.1H126.3V104.0H132.5V100.7H138.8V95.2H145.0V100.3H151.2V90.9H157.5V88.2H182.4V92.2H188.6V90.2H194.8V89.5H207.3V91.9H219.8V87.8H226.0V81.8H238.5V79.4H244.7V71.6H250.9V69.9H269.6V72.3H282.1V74.0H300.8V70.6H307.0V73.0H313.2V69.6H338.2V74.0H344.4V73.3H350.6V72.0H356.8V68.6H375.5V62.2H381.8V58.8H388.0V52.4H394.2V50.0H412.9V51.0H419.2V55.4H431.6V53.4H437.8V54.1H450.3V55.1H456.5V56.1H469.0V59.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="59.5" r="3.7" fill="#00735b"/>
-<path d="M64 125.3H70.2V121.6H76.5V119.9H82.7V112.1H88.9V109.1H95.2V100.7H113.8V103.7H120.1V104.0H126.3V99.6H132.5V96.9H138.8V93.2H145.0V98.0H151.2V90.9H157.5V88.5H163.7V89.2H169.9V89.8H182.4V91.9H188.6V88.8H194.8V88.5H207.3V91.9H219.8V88.2H226.0V82.8H238.5V81.4H244.7V75.7H250.9V74.0H257.2V75.7H269.6V79.7H282.1V81.4H294.5V82.1H300.8V78.4H307.0V81.4H313.2V77.4H331.9V78.0H338.2V82.1H344.4V82.4H350.6V81.8H356.8V78.4H375.5V71.3H381.8V69.9H388.0V63.9H394.2V62.9H419.2V67.6H425.4V68.6H431.6V65.9H450.3V66.9H456.5V67.9H469.0V71.6H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="71.6" r="3.7" fill="#36599d"/>
+<path d="M64 119.4H67.1V117.4H70.2V120.1H73.3V119.2H76.4V128.2H79.5V123.3H85.6V122.0H88.7V113.6H94.9V110.2H98.0V110.8H101.1V108.5H104.2V109.6H107.3V111.7H113.5V110.8H116.6V110.5H122.7V107.8H125.8V108.8H128.9V109.9H132.0V111.1H135.1V110.5H138.2V110.2H141.3V109.1H144.4V111.1H150.6V105.8H153.7V103.2H159.8V99.2H166.0V98.6H169.1V97.5H172.2V96.6H175.3V97.2H178.4V97.7H181.5V97.1H184.6V96.9H187.7V96.3H190.8V96.9H193.8V98.4H200.0V98.9H206.2V99.0H209.3V98.4H212.4V97.2H215.5V92.8H218.6V92.5H234.0V90.8H240.2V87.6H246.4V87.0H271.1V85.4H274.2V84.8H277.3V81.0H280.4V79.6H283.5V75.7H292.8V77.2H299.0V75.7H302.1V74.0H305.1V71.4H308.2V73.5H311.3V69.1H314.4V67.7H326.8V69.4H329.9V68.3H333.0V68.0H339.2V69.1H345.3V67.1H348.4V64.4H354.6V63.3H357.7V59.6H360.8V58.9H370.1V59.9H376.3V60.7H385.5V59.2H388.6V60.2H391.7V58.5H404.1V60.4H407.2V59.9H410.3V59.3H413.4V57.8H422.6V54.9H425.7V53.3H428.8V50.4H431.9V49.4H441.2V49.7H444.3V51.7H450.5V50.8H453.5V51.1H459.7V51.5H462.8V52.0H469.0V53.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="53.5" r="3.7" fill="#00735b"/>
+<path d="M64 119.4H67.1V117.1H70.2V119.8H73.3V119.5H76.4V128.4H79.5V121.2H85.6V120.1H88.7V111.9H94.9V109.3H98.0V109.9H101.1V107.9H104.2V109.1H107.3V112.0H110.4V112.2H113.5V110.8H116.6V110.5H122.7V107.3H125.8V109.3H128.9V110.2H132.0V111.4H138.2V111.0H141.3V109.4H144.4V111.7H150.6V105.6H153.7V102.1H159.8V98.0H166.0V98.3H169.1V96.6H172.2V95.7H175.3V96.9H178.4V96.1H181.5V95.5H184.6V94.5H187.7V93.7H190.8V93.5H193.8V94.9H200.0V96.0H206.2V94.2H209.3V93.8H212.4V92.8H215.5V88.2H218.6V88.0H234.0V86.5H240.2V83.5H246.4V83.0H271.1V81.3H274.2V80.6H277.3V77.0H280.4V75.7H283.5V71.8H292.8V73.2H295.9V73.4H299.0V71.4H302.1V70.2H305.1V68.5H308.2V70.6H311.3V67.4H314.4V66.3H317.5V66.6H320.6V67.0H326.8V67.9H329.9V66.5H333.0V66.3H339.2V67.9H345.3V66.2H348.4V63.7H354.6V63.1H357.7V60.5H360.8V59.8H363.9V60.5H370.1V62.4H376.3V63.1H382.4V63.4H385.5V61.8H388.6V63.1H391.7V61.3H401.0V61.6H404.1V63.4H407.2V63.6H410.3V63.3H413.4V61.8H422.6V58.5H425.7V57.9H428.8V55.2H431.9V54.7H444.3V56.9H447.4V57.3H450.5V56.1H459.7V56.6H462.8V57.0H469.0V58.7H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="58.7" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 980)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Jan-Krzysztof Duda</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,740</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,766</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+26</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,720</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,780</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,786</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+46</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,640</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,810</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 104.7H76.5V77.7H95.2V66.9H113.8V73.7H145.0V92.5H151.2V100.7H188.6V107.4H207.3V103.3H226.0V106.0H238.5V99.3H244.7V93.9H263.4V89.8H275.8V84.5H300.8V81.8H307.0V69.6H356.8V91.2H375.5V89.8H400.5V87.2H406.7V77.7H419.2V73.7H437.8V68.2H456.5V66.9H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="66.9" r="3.7" fill="#00735b"/>
-<path d="M64 104.7H76.5V80.4H95.2V75.0H113.8V88.5H145.0V102.0H151.2V114.2H169.9V116.8H188.6V123.6H207.3V112.8H226.0V120.9H238.5V114.2H244.7V112.8H263.4V114.2H275.8V111.5H300.8V112.8H307.0V102.0H331.9V103.3H356.8V122.2H375.5V116.8H400.5V114.2H406.7V103.3H437.8V98.0H456.5V100.7H469.0V102.0H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="102.0" r="3.7" fill="#36599d"/>
+<path d="M64 119.5H70.2V116.6H73.3V111.8H76.4V110.4H79.5V108.5H82.5V100.4H85.6V98.5H91.8V98.0H94.9V95.2H113.5V90.9H116.6V89.5H119.6V83.3H125.8V86.1H128.9V83.3H132.0V80.9H135.1V76.6H138.2V73.7H144.4V70.4H153.7V64.2H156.7V59.0H159.8V57.5H162.9V59.4H169.1V63.2H178.4V69.4H184.6V70.9H203.1V68.0H206.2V61.8H209.3V54.2H215.5V54.7H218.6V53.7H240.2V52.3H243.3V60.9H255.7V66.6H268.0V62.3H274.2V54.2H283.5V50.9H292.8V53.7H308.2V61.8H311.3V64.7H329.9V67.1H339.2V66.1H348.4V67.5H354.6V65.2H357.7V64.2H367.0V62.8H373.2V61.3H385.5V60.9H388.6V57.5H413.4V65.6H435.0V64.7H438.1V61.3H444.3V59.9H453.5V58.5H469.0V59.4H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="59.4" r="3.7" fill="#00735b"/>
+<path d="M64 119.5H70.2V123.3H73.3V118.0H76.4V116.6H79.5V119.5H82.5V114.2H85.6V112.3H91.8V110.9H94.9V108.0H113.5V103.7H116.6V101.8H119.6V97.1H125.8V101.4H128.9V97.6H132.0V95.6H135.1V92.3H138.2V89.0H153.7V85.6H156.7V82.8H159.8V81.4H162.9V81.8H169.1V82.3H178.4V85.6H184.6V87.1H190.8V86.6H196.9V86.1H203.1V84.2H206.2V77.5H209.3V72.8H215.5V74.2H218.6V75.2H240.2V73.3H243.3V79.9H255.7V86.6H268.0V82.3H274.2V73.7H283.5V71.8H292.8V76.6H308.2V81.4H311.3V85.6H320.6V86.6H329.9V89.0H339.2V85.2H348.4V88.0H354.6V85.6H357.7V85.2H367.0V85.6H373.2V84.7H385.5V85.2H388.6V81.4H401.0V81.8H413.4V88.5H422.6V86.6H435.0V85.6H438.1V81.8H453.5V79.9H462.8V80.9H469.0V81.4H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="81.4" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(16 1157)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Viswanathan Anand</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,739</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,766</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+27</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,795</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+56</text>
 <text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,730</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,790</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,820</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 98.0H88.9V92.5H138.8V85.8H163.7V80.4H263.4V76.3H313.2V73.7H338.2V80.4H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="80.4" r="3.7" fill="#00735b"/>
-<path d="M64 98.0H88.9V100.7H138.8V93.9H163.7V96.6H238.5V104.7H263.4V100.7H313.2V102.0H338.2V111.5H425.4V116.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="116.8" r="3.7" fill="#36599d"/>
+<path d="M64 80.4H70.2V90.3H73.3V85.8H88.7V80.4H94.9V76.8H101.1V70.5H116.6V67.8H119.6V72.3H125.8V63.3H128.9V68.7H132.0V57.9H138.2V72.3H141.3V62.4H150.6V72.3H156.7V67.8H169.1V59.7H178.4V52.5H184.6V56.1H187.7V57.0H190.8V65.1H193.8V69.6H196.9V79.5H200.0V75.0H206.2V76.8H212.4V75.9H215.5V77.7H280.4V74.1H305.1V71.4H317.5V69.6H367.0V66.9H391.7V65.1H404.1V70.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="70.5" r="3.7" fill="#00735b"/>
+<path d="M64 80.4H70.2V100.2H73.3V93.0H88.7V87.6H94.9V84.9H101.1V78.6H119.6V81.3H125.8V71.4H128.9V81.3H132.0V82.2H138.2V95.7H141.3V84.9H144.4V87.6H150.6V102.0H153.7V102.9H156.7V94.8H162.9V92.1H169.1V90.3H178.4V84.9H184.6V89.4H190.8V95.7H193.8V98.4H196.9V105.6H200.0V97.5H206.2V104.7H212.4V103.8H215.5V106.5H218.6V108.3H280.4V110.1H305.1V105.6H317.5V107.4H354.6V112.8H367.0V110.1H391.7V111.0H404.1V117.3H447.4V120.9H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="120.9" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 1157)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Leinier Dominguez Perez</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,732</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,773</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+41</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,720</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,800</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,791</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+59</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,700</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,820</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 90.5H76.5V81.4H88.9V77.4H113.8V74.3H126.3V76.3H132.5V77.4H151.2V80.4H163.7V75.3H194.8V80.4H226.0V73.3H238.5V67.2H250.9V56.1H263.4V53.1H269.6V56.1H307.0V62.2H313.2V64.2H344.4V69.3H419.2V75.3H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="75.3" r="3.7" fill="#00735b"/>
-<path d="M64 90.5H76.5V88.5H88.9V96.6H113.8V92.5H126.3V95.6H132.5V94.6H151.2V103.7H157.5V101.7H163.7V105.7H194.8V109.8H226.0V103.7H250.9V96.6H263.4V99.6H269.6V100.7H307.0V107.7H344.4V110.8H419.2V116.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="116.8" r="3.7" fill="#36599d"/>
+<path d="M64 107.4H79.5V112.1H82.5V115.5H85.6V112.1H91.8V100.0H94.9V88.5H98.0V94.6H187.7V85.1H190.8V76.3H196.9V68.2H206.2V66.9H209.3V66.2H274.2V60.8H280.4V58.1H299.0V60.8H302.1V62.9H311.3V66.2H317.5V63.5H333.0V66.9H348.4V62.9H354.6V59.5H360.8V52.7H367.0V50.7H370.1V52.7H388.6V57.5H391.7V59.5H407.2V62.9H444.3V67.6H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="67.6" r="3.7" fill="#00735b"/>
+<path d="M64 107.4H79.5V113.5H82.5V120.2H85.6V115.5H91.8V104.7H94.9V93.9H98.0V102.7H187.7V95.2H190.8V88.5H196.9V86.5H206.2V87.2H209.3V89.8H274.2V88.5H280.4V93.9H292.8V91.2H299.0V93.2H302.1V92.5H311.3V98.6H314.4V97.3H317.5V100.0H333.0V102.7H348.4V98.6H360.8V93.9H367.0V95.9H370.1V96.6H388.6V101.3H407.2V103.3H444.3V107.4H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="107.4" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(16 1334)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Le Quang Liem</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,731</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,755</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+24</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,700</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,770</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,814</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+83</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,690</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,840</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 118.6H138.8V102.4H145.0V95.4H219.8V80.4H238.5V78.1H294.5V61.9H307.0V64.2H344.4V71.1H394.2V60.7H444.1V59.6H469.0V65.4H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="65.4" r="3.7" fill="#00735b"/>
-<path d="M64 118.6H138.8V103.5H145.0V96.6H219.8V82.7H226.0V90.8H238.5V93.1H294.5V81.6H307.0V83.9H344.4V95.4H394.2V93.1H444.1V92.0H469.0V93.1H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="93.1" r="3.7" fill="#36599d"/>
+<path d="M64 113.9H67.1V116.6H76.4V112.3H82.5V107.4H91.8V104.7H94.9V102.0H104.2V100.9H110.4V92.3H122.7V80.4H128.9V78.8H144.4V73.4H162.9V82.0H169.1V80.4H175.3V80.9H181.5V78.8H184.6V80.9H187.7V82.0H190.8V86.9H193.8V77.2H196.9V71.2H200.0V74.5H206.2V68.0H218.6V68.5H305.1V62.6H308.2V63.1H345.3V58.8H354.6V59.3H382.4V53.4H388.6V56.6H407.2V60.4H431.9V56.6H456.6V57.2H469.0V62.0H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="62.0" r="3.7" fill="#00735b"/>
+<path d="M64 113.9H67.1V118.7H76.4V113.9H82.5V111.2H94.9V113.9H104.2V117.1H110.4V109.6H122.7V102.5H128.9V103.6H144.4V104.2H147.5V108.5H159.8V109.0H162.9V115.5H169.1V116.0H178.4V118.2H181.5V115.5H184.6V117.7H187.7V121.4H190.8V126.8H193.8V116.6H196.9V109.6H200.0V119.3H206.2V116.6H218.6V118.7H305.1V111.7H308.2V108.5H345.3V102.0H348.4V105.8H354.6V106.9H382.4V101.5H388.6V102.5H407.2V107.9H431.9V106.9H456.6V106.3H469.0V106.9H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="106.9" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 1334)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Ian Nepomniachtchi</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,725</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,776</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+51</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,710</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,810</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,791</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+66</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,690</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,840</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 62.6H82.7V69.1H101.4V82.0H132.5V86.1H145.0V65.0H157.5V61.0H188.6V54.5H201.1V55.3H207.3V65.8H226.0V64.2H257.2V68.2H275.8V57.7H300.8V67.4H344.4V57.7H363.1V68.2H394.2V74.7H419.2V68.2H431.6V62.6H437.8V65.0H444.1V74.7H469.0V75.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="75.5" r="3.7" fill="#00735b"/>
-<path d="M64 62.6H82.7V70.7H101.4V78.0H132.5V83.6H145.0V62.6H157.5V61.8H188.6V60.1H201.1V61.0H207.3V73.1H226.0V79.6H250.9V81.2H257.2V90.1H275.8V80.4H294.5V82.8H300.8V92.5H325.7V93.4H338.2V94.2H344.4V90.9H363.1V103.1H381.8V111.2H394.2V118.5H419.2V113.6H431.6V110.4H437.8V108.8H444.1V121.7H469.0V116.8H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="116.8" r="3.7" fill="#36599d"/>
+<path d="M64 121.4H73.3V117.7H79.5V109.6H82.5V105.8H85.6V98.2H91.8V91.7H94.9V83.1H104.2V91.2H107.3V89.0H116.6V98.2H119.6V90.1H122.7V85.8H125.8V92.8H132.0V90.1H138.2V81.5H156.7V77.2H159.8V71.2H166.0V73.4H169.1V66.9H178.4V65.3H184.6V61.0H190.8V58.8H196.9V62.0H200.0V64.2H206.2V64.7H209.3V68.0H212.4V63.1H221.7V58.8H249.5V54.5H261.9V53.4H277.3V58.3H286.6V68.0H302.1V71.2H308.2V58.3H314.4V56.1H329.9V52.3H336.1V54.5H339.2V62.0H348.4V61.0H363.9V64.7H373.2V58.3H385.5V65.3H407.2V59.3H416.4V66.9H425.7V67.4H431.9V71.8H444.3V67.4H450.5V63.7H453.5V66.4H456.6V73.4H469.0V74.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="74.5" r="3.7" fill="#00735b"/>
+<path d="M64 121.4H73.3V122.0H79.5V113.3H82.5V110.1H85.6V102.0H91.8V97.1H94.9V87.4H104.2V97.1H107.3V96.1H116.6V106.3H119.6V100.9H122.7V96.1H125.8V101.5H128.9V105.8H132.0V106.3H135.1V107.9H138.2V96.1H156.7V92.8H159.8V86.9H166.0V91.7H169.1V89.6H178.4V85.3H184.6V84.2H190.8V83.1H196.9V83.6H200.0V82.6H206.2V84.2H209.3V87.4H212.4V83.6H221.7V78.2H249.5V75.5H261.9V73.9H277.3V79.3H286.6V84.2H302.1V88.0H308.2V73.9H314.4V73.4H329.9V72.3H336.1V72.8H339.2V80.9H348.4V85.3H360.8V86.3H363.9V92.3H373.2V85.8H382.4V87.4H385.5V93.9H397.9V94.4H404.1V95.0H407.2V92.8H416.4V100.9H425.7V106.3H431.9V111.2H444.3V107.9H450.5V105.8H453.5V104.7H456.6V113.3H469.0V110.1H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="110.1" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(16 1511)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Arjun Erigaisi</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,724</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,812</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+88</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,560</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,813</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+89</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,230</text>
 <text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,890</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 127.3H70.2V118.2H76.5V110.6H82.7V107.6H88.9V105.4H95.2V105.7H101.4V103.5H107.6V101.8H113.8V95.1H120.1V89.2H126.3V87.8H132.5V87.0H138.8V84.1H151.2V75.5H157.5V75.0H163.7V77.0H169.9V76.2H182.4V82.9H207.3V83.1H213.5V78.4H219.8V80.4H226.0V78.2H238.5V76.0H244.7V72.8H250.9V70.8H263.4V68.1H269.6V66.7H275.8V62.7H282.1V61.5H288.3V56.3H307.0V52.4H313.2V51.2H319.5V50.9H325.7V49.2H338.2V54.9H344.4V54.1H350.6V53.6H363.1V56.6H375.5V57.1H381.8V56.6H388.0V56.8H394.2V54.9H412.9V62.5H419.2V61.3H431.6V59.3H437.8V59.5H456.5V60.5H462.8V59.8H469.0V67.1H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="67.1" r="3.7" fill="#00735b"/>
-<path d="M64 127.3H70.2V119.9H76.5V112.8H82.7V110.8H88.9V112.6H95.2V112.1H101.4V111.3H107.6V111.1H113.8V104.5H120.1V100.8H132.5V99.3H138.8V97.3H151.2V88.5H157.5V87.8H163.7V90.2H169.9V89.2H182.4V94.4H207.3V94.1H213.5V92.2H219.8V93.7H226.0V91.7H238.5V91.4H244.7V88.0H250.9V85.3H263.4V82.9H269.6V80.9H275.8V79.7H288.3V75.5H307.0V70.8H313.2V70.3H319.5V69.8H338.2V75.7H344.4V74.5H363.1V76.0H375.5V77.2H381.8V76.7H388.0V77.7H394.2V76.2H412.9V83.6H419.2V82.1H431.6V79.7H437.8V80.6H444.1V80.2H456.5V83.3H469.0V88.7H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="88.7" r="3.7" fill="#36599d"/>
+<path d="M64 128.0H67.1V122.2H73.3V123.7H76.4V122.1H82.5V121.3H88.7V123.8H94.9V122.0H98.0V118.8H101.1V120.0H104.2V115.0H113.5V111.3H119.6V112.2H122.7V109.2H125.8V110.5H128.9V107.6H132.0V105.6H135.1V105.2H138.2V103.7H141.3V98.6H147.5V98.1H150.6V97.2H153.7V95.5H156.7V96.1H159.8V92.9H162.9V92.3H175.3V89.7H178.4V91.3H193.8V90.8H196.9V89.2H200.0V88.1H212.4V85.2H215.5V86.4H258.8V85.3H271.1V81.3H274.2V77.8H277.3V76.5H280.4V75.7H283.5V76.0H286.6V74.9H289.7V74.0H292.8V70.8H295.9V68.0H299.0V67.3H302.1V66.9H305.1V65.5H311.3V61.3H314.4V61.0H317.5V62.0H320.6V61.6H326.8V64.9H339.2V65.2H342.2V63.0H345.3V64.0H348.4V62.9H354.6V61.7H357.7V60.1H360.8V59.2H367.0V57.8H370.1V57.1H373.2V55.1H376.3V54.6H379.3V52.0H388.6V50.1H391.7V49.5H394.8V49.4H397.9V48.5H404.1V51.3H407.2V50.9H410.3V50.7H416.4V52.2H422.6V52.4H425.7V52.2H428.8V52.3H431.9V51.3H441.2V55.1H444.3V54.5H450.5V53.5H453.5V53.6H462.8V54.1H465.9V53.8H469.0V57.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="57.5" r="3.7" fill="#00735b"/>
+<path d="M64 128.0H67.1V110.7H73.3V114.3H76.4V114.2H82.5V115.9H88.7V119.5H94.9V120.4H98.0V119.3H101.1V124.1H104.2V120.4H113.5V115.7H119.6V117.5H122.7V115.3H125.8V117.0H128.9V113.8H132.0V112.4H135.1V113.2H138.2V109.9H141.3V101.0H147.5V98.2H150.6V97.3H153.7V95.2H156.7V96.0H159.8V93.8H162.9V92.1H175.3V90.0H178.4V92.7H193.8V92.1H196.9V91.6H200.0V90.5H212.4V86.7H215.5V88.1H218.6V88.6H258.8V87.6H271.1V84.0H274.2V80.4H277.3V79.4H280.4V80.3H283.5V80.0H286.6V79.7H289.7V79.5H292.8V76.2H295.9V74.4H302.1V73.7H305.1V72.7H311.3V68.2H314.4V67.9H317.5V69.1H320.6V68.6H326.8V71.2H339.2V71.1H342.2V70.1H345.3V70.8H348.4V69.8H354.6V69.7H357.7V68.0H360.8V66.7H367.0V65.4H370.1V64.4H373.2V63.8H379.3V61.7H388.6V59.4H391.7V59.2H394.8V58.9H404.1V61.9H407.2V61.3H416.4V62.0H422.6V62.6H425.7V62.4H428.8V62.9H431.9V62.1H441.2V65.8H444.3V65.1H450.5V63.8H453.5V64.3H456.6V64.1H462.8V65.7H469.0V68.4H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="68.4" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 1511)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
@@ -373,61 +373,61 @@
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,722</text>
 <text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,764</text>
 <text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+42</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,660</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,530</text>
 <text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,800</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 112.8H70.2V105.3H76.5V107.6H88.9V101.8H95.2V97.2H113.8V93.7H120.1V92.5H126.3V92.0H132.5V94.9H138.8V108.2H145.0V106.4H151.2V96.0H157.5V95.4H176.2V96.0H182.4V98.9H188.6V100.7H194.8V101.8H201.1V94.9H207.3V92.0H219.8V90.8H226.0V89.7H232.2V84.5H238.5V82.7H244.7V93.1H250.9V91.4H257.2V104.7H263.4V101.2H282.1V100.7H288.3V97.2H294.5V81.6H307.0V79.2H313.2V81.0H319.5V83.9H325.7V82.7H331.9V79.2H338.2V89.7H344.4V87.9H350.6V85.0H363.1V78.1H369.3V68.8H375.5V74.6H381.8V69.4H388.0V64.8H394.2V65.4H400.5V60.7H406.7V59.0H412.9V51.5H419.2V50.9H425.4V52.6H431.6V57.3H437.8V54.9H450.3V70.0H456.5V65.9H462.8V68.2H469.0V68.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="68.8" r="3.7" fill="#00735b"/>
-<path d="M64 112.8H70.2V107.0H76.5V111.1H88.9V105.3H95.2V104.7H113.8V97.8H126.3V97.2H132.5V104.7H138.8V118.6H145.0V117.4H151.2V111.1H157.5V109.3H163.7V111.6H176.2V116.8H182.4V113.4H188.6V115.1H194.8V117.4H201.1V112.2H207.3V108.8H213.5V109.9H219.8V107.6H226.0V106.4H232.2V101.8H238.5V105.9H244.7V118.0H250.9V116.3H257.2V124.4H263.4V122.1H269.6V124.4H275.8V126.7H282.1V126.1H288.3V122.6H294.5V108.2H307.0V107.6H313.2V113.4H319.5V119.2H325.7V117.4H331.9V112.8H338.2V119.7H344.4V116.8H350.6V113.4H363.1V107.0H369.3V107.6H375.5V110.5H381.8V107.6H388.0V109.9H394.2V110.5H400.5V104.1H406.7V103.0H412.9V89.1H419.2V85.0H425.4V85.6H431.6V89.7H450.3V102.4H456.5V96.6H462.8V97.2H469.0V93.1H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="93.1" r="3.7" fill="#36599d"/>
+<path d="M64 125.7H67.1V119.4H70.2V120.0H73.3V119.7H76.4V117.9H79.5V112.8H82.5V111.3H85.6V105.0H88.7V101.4H94.9V101.1H98.0V103.5H101.1V101.4H104.2V109.2H110.4V108.3H113.5V102.9H116.6V99.0H122.7V101.1H125.8V98.7H128.9V98.1H132.0V96.9H135.1V93.3H141.3V91.8H144.4V93.0H150.6V90.0H153.7V89.4H156.7V85.5H159.8V85.2H162.9V88.5H166.0V87.6H169.1V90.9H172.2V90.3H178.4V92.4H181.5V91.8H184.6V95.4H187.7V93.6H190.8V91.8H193.8V90.6H196.9V86.7H200.0V85.8H203.1V86.7H209.3V83.1H215.5V80.7H218.6V75.9H221.7V75.0H240.2V77.7H243.3V78.3H249.5V76.8H255.7V71.4H268.0V74.4H271.1V71.1H274.2V72.3H280.4V69.6H283.5V68.1H292.8V67.2H295.9V66.9H299.0V66.6H302.1V68.1H305.1V75.6H308.2V75.0H311.3V69.9H314.4V69.6H323.7V69.9H326.8V71.7H329.9V72.6H333.0V73.2H336.1V69.6H339.2V68.1H342.2V68.4H345.3V68.1H348.4V67.5H351.5V64.8H354.6V64.2H357.7V69.9H360.8V69.3H363.9V76.2H367.0V74.4H373.2V74.7H379.3V73.2H382.4V65.1H388.6V63.9H391.7V64.8H394.8V66.3H397.9V65.7H401.0V63.9H404.1V69.3H407.2V68.4H410.3V66.9H416.4V63.3H419.5V58.5H422.6V61.5H425.7V58.8H428.8V56.4H431.9V56.7H435.0V54.3H438.1V53.4H441.2V49.5H444.3V49.2H447.4V50.1H450.5V52.5H453.5V51.3H459.7V59.1H462.8V57.0H465.9V58.2H469.0V58.8H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="58.8" r="3.7" fill="#00735b"/>
+<path d="M64 125.7H67.1V120.6H70.2V120.9H73.3V122.7H76.4V120.9H79.5V114.6H82.5V112.8H85.6V107.7H88.7V103.5H94.9V103.8H98.0V106.5H101.1V104.4H104.2V112.8H107.3V113.4H110.4V112.8H113.5V109.5H116.6V106.2H122.7V108.0H125.8V105.9H128.9V105.3H132.0V103.2H135.1V99.3H141.3V97.2H144.4V98.7H150.6V96.6H153.7V95.7H156.7V96.0H159.8V97.2H162.9V100.8H166.0V102.9H169.1V104.1H172.2V103.8H175.3V104.4H178.4V102.6H181.5V101.7H184.6V108.6H187.7V107.7H190.8V105.0H193.8V104.4H196.9V100.2H200.0V101.4H203.1V101.7H206.2V98.4H209.3V94.2H212.4V94.8H215.5V87.9H218.6V84.6H221.7V83.4H240.2V86.1H243.3V86.7H255.7V77.7H268.0V81.6H271.1V78.6H274.2V80.7H280.4V77.7H283.5V77.4H292.8V73.8H299.0V73.5H302.1V77.4H305.1V84.6H308.2V84.0H311.3V80.7H314.4V79.8H317.5V81.0H323.7V83.7H326.8V81.9H329.9V82.8H333.0V84.0H336.1V81.3H339.2V79.5H342.2V80.1H345.3V78.9H348.4V78.3H351.5V75.9H354.6V78.0H357.7V84.3H360.8V83.4H363.9V87.6H367.0V86.4H370.1V87.6H373.2V88.8H376.3V88.5H379.3V86.7H382.4V79.2H388.6V78.9H391.7V81.9H394.8V84.9H397.9V84.0H401.0V81.6H404.1V85.2H407.2V83.7H410.3V81.9H416.4V78.6H419.5V78.9H422.6V80.4H425.7V78.9H428.8V80.1H431.9V80.4H435.0V77.1H438.1V76.5H441.2V69.3H444.3V67.2H447.4V67.5H450.5V69.6H459.7V76.2H462.8V73.2H465.9V73.5H469.0V71.4H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="71.4" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(16 1688)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">Levon Aronian</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,720</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,776</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+56</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,799</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+79</text>
 <text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,710</text>
-<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,810</text>
+<text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,870</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 70.7H95.2V69.1H113.8V56.1H126.3V70.7H132.5V63.4H151.2V67.4H157.5V71.5H163.7V81.2H182.4V82.8H188.6V75.5H238.5V83.6H244.7V81.2H269.6V78.0H307.0V69.9H313.2V69.1H319.5V62.6H338.2V60.1H356.8V66.6H369.3V71.5H375.5V67.4H381.8V77.2H388.0V72.3H394.2V69.9H419.2V73.9H456.5V68.2H462.8V73.9H469.0V75.5H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="75.5" r="3.7" fill="#00735b"/>
-<path d="M64 70.7H95.2V78.8H113.8V68.2H126.3V84.5H132.5V76.3H151.2V89.3H157.5V92.5H163.7V108.8H182.4V107.9H188.6V100.7H207.3V103.1H238.5V115.2H244.7V118.5H250.9V116.8H263.4V119.3H269.6V113.6H307.0V106.3H313.2V105.5H319.5V99.0H331.9V100.7H338.2V98.2H344.4V99.0H356.8V103.1H369.3V107.1H375.5V101.5H381.8V119.3H388.0V114.4H394.2V113.6H419.2V117.7H444.1V120.1H450.3V116.8H462.8V121.7H469.0V120.9H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="120.9" r="3.7" fill="#36599d"/>
+<path d="M64 87.5H70.2V90.5H73.3V91.0H79.5V85.5H88.7V82.9H94.9V80.9H98.0V83.4H101.1V86.5H104.2V83.4H107.3V86.5H113.5V78.9H116.6V76.9H119.6V69.3H122.7V72.8H125.8V71.3H128.9V68.2H135.1V61.2H138.2V63.7H144.4V59.6H147.5V75.3H150.6V73.8H153.7V72.3H162.9V67.7H169.1V69.3H184.6V68.2H190.8V71.8H193.8V72.3H196.9V70.3H200.0V75.8H206.2V65.7H209.3V62.7H212.4V65.2H243.3V59.1H283.5V59.6H292.8V53.6H299.0V65.7H302.1V61.7H311.3V64.7H314.4V68.8H317.5V75.8H326.8V77.4H329.9V73.8H354.6V79.9H357.7V79.4H360.8V79.9H370.1V77.9H388.6V73.3H391.7V73.8H394.8V70.3H404.1V69.3H413.4V73.8H419.5V76.9H422.6V74.8H425.7V81.9H428.8V79.4H431.9V78.4H444.3V81.4H459.7V81.9H462.8V78.9H465.9V82.9H469.0V83.9H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="83.9" r="3.7" fill="#00735b"/>
+<path d="M64 87.5H70.2V90.5H73.3V91.5H79.5V87.5H88.7V86.0H98.0V91.0H101.1V93.6H104.2V91.0H107.3V96.6H113.5V89.0H116.6V87.0H119.6V78.9H122.7V83.9H125.8V82.4H128.9V82.9H135.1V80.9H138.2V85.0H144.4V86.5H147.5V100.1H150.6V101.7H156.7V100.1H162.9V93.6H169.1V101.2H175.3V100.1H181.5V103.2H184.6V102.2H187.7V102.7H190.8V107.7H193.8V105.7H196.9V101.2H200.0V104.7H206.2V97.6H209.3V96.1H212.4V97.1H240.2V100.1H243.3V93.1H268.0V92.5H283.5V97.6H292.8V91.0H299.0V101.2H302.1V96.1H311.3V104.2H314.4V106.2H317.5V116.3H326.8V115.8H329.9V111.3H339.2V112.8H354.6V120.4H357.7V122.4H360.8V121.4H367.0V122.9H370.1V119.4H388.6V114.8H391.7V114.3H394.8V110.3H401.0V111.3H404.1V109.8H407.2V110.3H413.4V112.8H419.5V115.3H422.6V111.8H425.7V122.9H428.8V119.9H431.9V119.4H444.3V121.9H456.6V123.4H459.7V121.4H465.9V124.4H469.0V123.9H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="123.9" r="3.7" fill="#36599d"/>
 </g>
 <g transform="translate(526 1688)">
 <rect width="498" height="164" fill="#fff" rx="10"/>
 <text x="16" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="start">M. Amin Tabatabaei</text>
 <text x="319" y="29" fill="#36599d" font-size="18" font-weight="700" text-anchor="end">2,720</text>
-<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,790</text>
-<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+70</text>
-<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,600</text>
+<text x="401" y="29" fill="#00735b" font-size="18" font-weight="700" text-anchor="end">2,791</text>
+<text x="480" y="29" fill="#172c36" font-size="18" font-weight="700" text-anchor="end">+71</text>
+<text x="55" y="132.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,450</text>
 <text x="55" y="54.0" fill="#52646e" font-size="14" font-weight="400" text-anchor="end">2,810</text>
 <path d="M64 129.0h405" stroke="#e0e5e8"/>
 <path d="M64 88.5h405" stroke="#e0e5e8"/>
 <path d="M64 48.0h405" stroke="#e0e5e8"/>
-<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
-<text x="164" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2022</text>
-<text x="263" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
-<text x="369" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2025</text>
+<text x="64" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2016</text>
+<text x="166" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2018</text>
+<text x="268" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2021</text>
+<text x="367" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2024</text>
 <text x="469" y="151" fill="#52646e" font-size="14" font-weight="400" text-anchor="middle">2026</text>
-<path d="M64 124.0H76.5V122.1H82.7V115.9H95.2V115.5H107.6V114.7H120.1V113.6H126.3V108.6H138.8V100.1H151.2V102.0H157.5V94.7H163.7V97.0H169.9V95.8H176.2V85.0H182.4V85.4H188.6V86.2H194.8V85.0H207.3V80.8H213.5V77.3H219.8V75.4H226.0V78.9H238.5V75.8H250.9V75.4H269.6V71.9H282.1V67.3H288.3V62.3H294.5V63.4H300.8V61.9H307.0V63.4H313.2V72.3H319.5V70.4H325.7V75.4H331.9V76.9H338.2V75.8H344.4V79.2H350.6V76.2H356.8V80.0H363.1V79.2H369.3V74.6H381.8V74.2H394.2V66.9H425.4V61.5H437.8V56.9H444.1V54.2H450.3V50.7H456.5V54.9H462.8V55.7H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
-<circle cx="469" cy="55.7" r="3.7" fill="#00735b"/>
-<path d="M64 124.0H76.5V119.7H82.7V114.0H95.2V112.4H107.6V120.1H120.1V116.7H126.3V109.7H138.8V104.3H151.2V109.3H157.5V107.0H163.7V107.8H169.9V105.9H176.2V95.8H182.4V99.3H188.6V100.1H194.8V99.3H207.3V97.0H213.5V94.7H219.8V92.0H226.0V96.2H238.5V92.7H244.7V93.5H250.9V92.0H269.6V87.7H282.1V85.4H288.3V83.5H294.5V85.8H300.8V85.0H307.0V89.7H313.2V95.8H319.5V92.4H325.7V102.8H331.9V103.5H338.2V102.4H344.4V105.5H350.6V102.0H356.8V107.8H363.1V106.2H369.3V100.8H381.8V97.8H394.2V90.4H425.4V85.0H437.8V81.9H444.1V80.4H450.3V76.2H456.5V79.6H462.8V82.7H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
-<circle cx="469" cy="82.7" r="3.7" fill="#36599d"/>
+<path d="M64 124.5H67.1V126.8H76.4V123.6H85.6V122.5H88.7V120.5H91.8V121.3H94.9V121.6H98.0V118.4H104.2V115.7H107.3V113.7H110.4V113.0H116.6V114.8H122.7V108.3H125.8V104.2H128.9V99.8H132.0V100.4H135.1V99.8H138.2V95.9H144.4V92.8H147.5V88.7H150.6V90.8H156.7V89.6H162.9V92.1H166.0V91.0H169.1V92.1H172.2V91.2H175.3V87.4H178.4V89.0H181.5V87.8H184.6V86.7H187.7V85.6H190.8V87.6H200.0V79.5H206.2V78.8H209.3V77.9H212.4V76.3H218.6V78.8H261.9V82.2H274.2V82.0H277.3V79.0H283.5V79.5H289.7V79.7H295.9V79.3H299.0V76.8H305.1V73.0H311.3V74.5H314.4V70.7H317.5V72.5H320.6V71.8H323.7V66.0H326.8V66.5H329.9V67.1H333.0V66.5H339.2V64.2H342.2V62.4H345.3V61.5H348.4V63.8H354.6V62.2H357.7V62.4H360.8V62.2H370.1V60.1H376.3V57.5H379.3V54.8H382.4V55.6H385.5V55.0H388.6V55.9H391.7V61.3H394.8V60.1H397.9V63.1H401.0V64.0H404.1V63.3H407.2V65.5H410.3V63.8H413.4V66.2H416.4V65.8H419.5V63.1H431.9V58.8H447.4V55.6H453.5V53.0H456.6V51.4H459.7V49.4H462.8V51.8H465.9V52.3H469" fill="none" stroke="#00735b" stroke-width="2.3"/>
+<circle cx="469" cy="52.3" r="3.7" fill="#00735b"/>
+<path d="M64 124.5H67.1V126.5H73.3V125.4H76.4V122.0H85.6V120.2H88.7V119.3H91.8V120.9H94.9V121.1H98.0V119.3H104.2V116.2H107.3V114.4H110.4V113.0H116.6V115.7H122.7V107.6H125.8V107.0H128.9V102.9H132.0V103.6H135.1V102.7H138.2V100.4H144.4V97.0H147.5V94.1H150.6V98.2H156.7V97.5H162.9V100.7H166.0V98.4H169.1V99.1H172.2V98.2H175.3V94.8H178.4V97.5H181.5V95.2H184.6V92.5H187.7V93.0H190.8V95.0H200.0V85.8H206.2V88.5H209.3V87.4H212.4V86.7H218.6V88.7H261.9V92.3H274.2V89.8H277.3V86.5H283.5V85.6H289.7V90.1H295.9V88.0H299.0V84.0H305.1V80.8H311.3V83.8H314.4V82.4H317.5V82.9H320.6V81.8H323.7V75.9H326.8V77.9H329.9V78.4H333.0V77.9H339.2V76.6H342.2V75.2H345.3V73.7H348.4V76.1H354.6V74.1H357.7V74.5H360.8V73.7H370.1V71.2H376.3V69.8H379.3V68.7H382.4V70.0H385.5V69.6H388.6V72.3H391.7V75.9H394.8V73.9H397.9V80.0H401.0V80.4H404.1V79.7H407.2V81.5H410.3V79.5H413.4V82.9H416.4V82.0H419.5V78.8H425.7V77.0H431.9V72.8H447.4V69.6H453.5V67.8H456.6V66.9H459.7V64.4H462.8V66.5H465.9V68.2H469" fill="none" stroke="#36599d" stroke-width="2.3" stroke-dasharray="5 3"/>
+<circle cx="469" cy="68.2" r="3.7" fill="#36599d"/>
 </g>
 </g></svg>

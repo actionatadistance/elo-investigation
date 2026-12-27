@@ -19,6 +19,8 @@ from counterfactual import (
     replay,
     rows,
 )
+from extract_twic import selected
+from fetch_top20 import check_peers
 from top20 import (
     FIRST,
     LAST,
@@ -73,16 +75,38 @@ class CohortTests(unittest.TestCase):
         actual = Counter((pid, g.period) for pid, gs in self.sample.items() for g in gs)
         self.assertEqual(actual, expected)
         pairs = Counter(
-            (g.period, g.event, pid, g.peer, g.score)
+            (g.period, pid, g.peer, g.score)
             for pid, games in self.sample.items()
             for g in games
-            if g.peer is not None
+            if g.peer
         )
-        self.assertTrue(pairs)
-        for (t, e, a, b, x), n in pairs.items():
-            self.assertEqual(pairs[t, e, b, a, 1 - x], n)
+        self.assertEqual(sum(pairs.values()), 2908)
+        for (t, a, b, x), n in pairs.items():
+            self.assertEqual(pairs[t, b, a, 1 - x], n)
+        with gzip.open(DATA / "top20_games.csv.gz", "rt", encoding="ascii") as f:
+            check_peers(list(csv.DictReader(f)))
         with self.assertRaises(ValueError):
             period_games({1503014: []}, REPLAY_START, LAST)
+
+    def test_tournament_archive_selection(self):
+        manifest = Counter(
+            (int(r["fide_id"]), r["period"], number)
+            for number, entries in selected().items()
+            for r in entries
+        )
+        self.assertEqual(len(manifest), 4934)
+        self.assertEqual(max(manifest.values()), 1)
+        found = Counter(
+            (pid, g.period, g.twic_game)
+            for pid, gs in self.sample.items()
+            for g in gs
+            if g.twic_game
+        )
+        self.assertEqual(found, manifest)
+        self.assertFalse(any(g.twic_game for g in self.sample[1503014]))
+        for gs in self.sample.values():
+            for _, month in groupby(gs, key=lambda g: g.period):
+                self.assertEqual(len({bool(g.twic_game) for g in month}), 1)
 
     def test_expectations_and_restored_opponents(self):
         with gzip.open(DATA / "top20_games.csv.gz", "rt", encoding="ascii") as f:

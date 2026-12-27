@@ -58,7 +58,10 @@ def build_data(start=REPLAY_START, end=LAST):
     dates = sorted(d for d in lists[roster[0].fide_id] if start <= d <= end)
     data = {"months": [d[:7] for d in dates], "players": [], "runs": {}}
     records = defaultdict(list)
+    supplemented = defaultdict(list)
     for row in monthly(roster, sample, lists, start, end):
+        if row["game_source"] == "TWIC":
+            supplemented[row["fide_id"]].append(dates.index(row["period"]))
         records[row["fide_id"]].append([row["wins"], row["draws"], row["losses"]])
     for p in roster:
         data["players"].append(
@@ -67,6 +70,7 @@ def build_data(start=REPLAY_START, end=LAST):
                 "id": p.fide_id,
                 "published": [lists[p.fide_id][d] for d in dates],
                 "record": records[p.fide_id],
+                "supplemented": supplemented[p.fide_id],
             }
         )
     for i, first in enumerate(dates[:-1]):
@@ -119,7 +123,12 @@ def preview(data):
     text(589, 37, "Published", 18, blue, True)
     out.append(f'<path d="M725 31h30" stroke="{teal}" stroke-width="3"/>')
     text(764, 37, "Simulated, draws ignored", 18, teal, True)
-    text(550, 71, f"Ratings and gaps shown for {last}", 18, muted)
+    note = (
+        " · Early estimates provisional"
+        if any(p["supplemented"] for p in data["players"])
+        else ""
+    )
+    text(550, 71, f"{last} ratings and gaps{note}", 18, muted)
 
     for i, player in enumerate(data["players"]):
         real = player["published"]
@@ -210,6 +219,11 @@ def gap_chart(data):
         return "".join(commands) + f"H{right}"
 
     title = "How far does simulated Elo move from published Elo?"
+    note = (
+        "  ·  Early estimates provisional"
+        if any(p["supplemented"] for p in data["players"])
+        else ""
+    )
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 452" width="1000" height="452" role="img" aria-labelledby="title desc">',
         f'<title id="title">{title}</title>',
@@ -220,7 +234,7 @@ def gap_chart(data):
         label(
             30,
             72,
-            f"Draws ignored  ·  {dates[0]:%b %Y} to {dates[-1]:%b %Y}  ·  Each gray line shows one of the other 19 players",
+            f"Draws ignored  ·  {dates[0]:%b %Y} to {dates[-1]:%b %Y}  ·  Gray lines show the other 19 players{note}",
             17,
             MUTED,
         ),
