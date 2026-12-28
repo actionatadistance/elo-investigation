@@ -79,7 +79,8 @@ Each fitted model gets separate coefficients in the five bands above.
 Use a logistic curve with an intercept and the signed White rating
 advantage divided by 100. The intercept accommodates White's advantage.
 For the draw probability use the absolute rating gap. The four forecasts
-are all expressed from White's side.
+are all expressed from White's side. A [separate evaluation](DRAWS.md)
+tests the draw probability itself against a binary outcome.
 
 * **FIDE table** uses the published expected points for the signed gap.
 * **Direct points** fits 1 for a win, ½ for a draw and 0 for a loss.

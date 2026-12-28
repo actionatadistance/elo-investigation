@@ -68,11 +68,16 @@ class Models(NamedTuple):
         }
 
 
+def draw_curve(observations):
+    """Fit P(draw) from (rating difference in hundreds, White's points) pairs."""
+    return fit((abs(x), y == 0.5) for x, y in observations)
+
+
 def train(games):
     observations = [((g.white - g.black) / 100, g.score) for g in games]
     return Models(
         fit(observations),
-        fit((abs(x), y == 0.5) for x, y in observations),
+        draw_curve(observations),
         fit((x, y) for x, y in observations if y != 0.5),
     )
 

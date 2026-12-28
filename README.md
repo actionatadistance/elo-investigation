@@ -55,6 +55,19 @@ The 592 draws account for 82% of the observed error reduction.
 with the other members of that list, including a 7–31–1 record against
 Fabiano Caruana.
 
+## Can Elo predict the draw itself?
+
+[FIDE's table](https://handbook.fide.com/chapter/B022024) gives a
+100-point favorite **0.64 expected points**. Many combinations of wins,
+draws and losses give that score. A separate [draw forecast](DRAWS.md)
+puts the chance of a draw at **37%** for 2100 vs 2000 and **55%** for
+2700 vs 2600.
+
+Across 72,007 later tournament games, using both rating level and gap
+reduced draw-probability error by **4.3%** compared with the historical
+draw rate. Among 226 later games between the top 20, neither published
+nor simulated gaps beat that group's historical draw rate.
+
 ## Does the same pattern show up for other players?
 
 We checked [197,442 long games](data/broadcasts.csv.gz) from
@@ -192,6 +205,7 @@ python3 compare.py                       # Matched tournament comparison
 python3 compare.py --resamples 2000      # Reweight whole broadcasts
 python3 compare.py --source online       # Separate online Glicko-2 sample
 python3 forecast.py                      # Predict points in 2026
+python3 draws.py                         # Predict the chance of a draw in 2026
 python3 top20.py                         # Published vs simulated for each player
 python3 top20.py --history --player Caruana
 python3 top20.py --history --draw-weight 0.5
