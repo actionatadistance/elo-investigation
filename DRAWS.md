@@ -121,6 +121,8 @@ and more games.
 The [breakdown by game, player and year](DRAW_BREAKDOWN.md) locates the
 small 2026 advantage in 46 games where the simulation narrowed an already
 small gap. Both models estimated too many draws in that group.
+The [final rating test](FINAL_ELO.md#what-about-predicting-a-draw-itself)
+keeps the curves fixed and substitutes each player's December Elo on every game.
 
 ## Reproduce and interpret the tests
 

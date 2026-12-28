@@ -109,6 +109,14 @@ def paths(sample, lists, start, weight):
     }
 
 
+def events_for(games):
+    """Keep game order within each report so ties for the single cap are stable."""
+    events = defaultdict(list)
+    for g in games:
+        events[g.period, g.event].append(g)
+    return events.values()
+
+
 def record(games):
     scores = Counter(g.score for g in games)
     return scores[1], scores[0.5], scores[0]

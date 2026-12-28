@@ -18,6 +18,12 @@ to **Two players** to follow the published and simulated lead between
 any pair, or **Compare gaps** to see how one player compares with the
 other 19. Each view works offline.
 
+**[Final Elo test](FINAL_ELO.md)** applies the selected month's ratings
+to every game since the replay began. For example, Keymer scored 41
+points in 79 games in the 2026 replay. Freezing his final published
+2,750 gives 41.77 expected points. His simulated 2,763 gives 43.17.
+These ratings already include results from those games.
+
 From January 2016, Carlsen's **+159** gap is the largest of the 20.
 The median of the other 19 is **+71**. Starting everyone again in January
 2026 gives a different picture. Carlsen gains **21** points and Caruana
@@ -215,6 +221,8 @@ python3 top20.py --history --player Caruana
 python3 top20.py --history --draw-weight 0.5
 python3 top20.py --effects               # Break down each player's rating gap
 python3 evaluate_top20.py                # Test the ratings on later games
+python3 final_ratings.py                 # Apply the last ratings to the whole replay
+python3 final_ratings.py --peers         # Freeze both players in top-20 pairings
 python3 paired_forecasts.py              # Compare published and simulated pairs
 python3 paired_forecasts.py --flips 1000000  # Swap model labels by event
 python3 build_tracker.py                 # Refresh tracker.html and the chart grid

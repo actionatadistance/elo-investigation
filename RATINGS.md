@@ -13,6 +13,10 @@ and month or drag across the chart. The table follows the same date.
 - **Two players** plots the first player's lead over the second on each
   scale. A negative value means the second player leads. The shift shows
   how much the lead changes under the selected draw rule.
+- **[Final Elo test](FINAL_ELO.md)** holds the selected month's ratings
+  fixed for every game after the start. See expected points, draw
+  probabilities and errors for all results, draws or decisions. The download
+  includes the ratings and expected score for each selected game.
 
 **Half** gives draws half their usual effect on the rating. **Start replay**
 resets everyone to a chosen published list. You can download the monthly

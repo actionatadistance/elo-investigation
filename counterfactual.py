@@ -124,12 +124,10 @@ def as_of(history, date):
     return history[max(d for d in history if d <= date)]
 
 
-def event_change(event, rating, draw_weight):
-    """Unrounded change using the tournament-start rating and recorded K."""
-    if draw_weight == 0:
-        event = [g for g in event if g.score != 0.5]
+def event_expectations(event, rating):
+    """Expected scores in hundredths, in game order, with the event's cap rule."""
     if not event:
-        return Decimal(0)
+        return []
     start = event[0].start
     # From Jan 2022 to Feb 2024 only the largest gap qualified for a cap.
     # From Oct 2025 there is no cap for players rated at least 2650.
@@ -137,12 +135,22 @@ def event_change(event, rating, draw_weight):
     largest = max(
         range(len(event)), key=lambda i: abs(rating - event[i].opponent_rating)
     )
-    change = Decimal(0)
+    expected = []
     for i, game in enumerate(event):
         gap = rating - game.opponent_rating
         if (start < "2025-10-01" or rating < 2650) and (not one_cap or i == largest):
             gap = min(400, max(-400, gap))
-        error = int(game.score * 100) - expected_percent(gap)
+        expected.append(expected_percent(gap))
+    return expected
+
+
+def event_change(event, rating, draw_weight):
+    """Unrounded change using the tournament-start rating and recorded K."""
+    if draw_weight == 0:
+        event = [g for g in event if g.score != 0.5]
+    change = Decimal(0)
+    for game, expected in zip(event, event_expectations(event, rating), strict=True):
+        error = int(game.score * 100) - expected
         weight = draw_weight if game.score == 0.5 else 1
         change += Decimal(error) * game.k * weight / 100
     return change

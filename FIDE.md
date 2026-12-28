@@ -16,6 +16,8 @@ appear below. The simulations are separate experiments.
 We also [tested both players' simulated ratings against the actual game
 scores](SIGNIFICANCE.md). The comparison uses all 898 games between
 members of this group and counts each game once.
+The [final Elo test](FINAL_ELO.md) takes the last rating from each
+replay and applies it back to every game in the same period.
 
 ![Carlsen’s rating difference and the median difference for his 19 peers since July 2021](figures/fide-gap.svg)
 

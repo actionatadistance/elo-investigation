@@ -7,10 +7,13 @@ from pathlib import Path
 from statistics import median
 
 from charts import BLUE, INK, MUTED, TEAL, label
+from counterfactual import GAPS
+from final_ratings import draw_models
 from top20 import (
     FIDE_START,
     LAST,
     REPLAY_START,
+    events_for,
     monthly,
     paths,
     period_games,
@@ -58,6 +61,16 @@ def build_data(start=REPLAY_START, end=LAST, *, allow_restarts=True):
     lists = rating_lists()
     dates = sorted(d for d in lists[roster[0].fide_id] if start <= d <= end)
     data = {"months": [d[:7] for d in dates], "players": [], "runs": {}}
+    data["gapBounds"] = GAPS
+    data["drawModels"] = {
+        scope: {
+            str(int(100 * weight)): draw_models(sample, lists, weight, scope == "peers")
+            for weight in (0, 0.5)
+        }
+        for scope in ("all", "peers")
+    }
+    index = {d: i for i, d in enumerate(dates)}
+    peer = {p.fide_id: i for i, p in enumerate(roster)}
     records = defaultdict(list)
     expected = defaultdict(list)
     supplemented = defaultdict(list)
@@ -67,10 +80,33 @@ def build_data(start=REPLAY_START, end=LAST, *, allow_restarts=True):
         records[row["fide_id"]].append([row["wins"], row["draws"], row["losses"]])
         expected[row["fide_id"]].append(float(row["expected_points"]))
     for p in roster:
+        # Compact event records for changing the endpoint offline. Keep the
+        # report month and opening month distinct for events spanning lists.
+        events = []
+        for event in events_for(sample[p.fide_id]):
+            first = event[0]
+            if start < first.period <= end:
+                events.append(
+                    [
+                        index[first.period],
+                        first.start[:7],
+                        first.event,
+                        first.opening_rating,
+                        [
+                            [
+                                g.opponent_rating,
+                                int(g.score * 100),
+                                peer.get(g.peer, -1),
+                            ]
+                            for g in event
+                        ],
+                    ]
+                )
         data["players"].append(
             {
                 "name": p.display,
                 "id": p.fide_id,
+                "events": events,
                 "published": [lists[p.fide_id][d] for d in dates],
                 "record": records[p.fide_id],
                 "expected": expected[p.fide_id],
