@@ -18,6 +18,7 @@ header {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-
 .kicker,.label {font-weight:700; text-transform:uppercase; font-size:11px; letter-spacing:1.3px; color:var(--muted)}
 .kicker {display:flex; align-items:center; gap:9px; color:var(--teal)}
 #coverage {padding:11px 15px; background:#fff6df; border-left:3px solid #ba7e0c; color:#644814; margin:-6px 0 18px; font-size:14px; border-radius:3px}
+#direct {font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; color:inherit; background:transparent; min-height:30px; border:0; padding:0}
 .mark {width:19px; height:19px; border-radius:3px; background:conic-gradient(var(--teal) 25%,#a6d7c6 25% 50%,var(--teal) 50% 75%,#a6d7c6 75%)}
 h1,h2,p {margin:0}
 h1 {font:normal clamp(32px,4vw,51px)/1.12 Georgia,serif; letter-spacing:-1.6px; margin:7px 0 10px}
@@ -161,7 +162,7 @@ summary {font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; widt
       </fieldset>
     </div>
   </header>
-  <p id="coverage" hidden></p>
+  <p id="coverage" hidden><span id="warning"></span> <button id="direct" type="button"></button></p>
   <div class="workspace">
     <section class="panel detail" aria-label="Selected player">
       <div class="row">
@@ -274,6 +275,7 @@ const monthName = i => new Date(months[i] + '-01T00:00:00Z').toLocaleDateString(
 });
 const labels = months.map((_,i) => monthName(i));
 const inferred = players.flatMap(p => p.supplemented);
+const directStart = Math.max(0,...inferred);
 $('archiveNote').hidden = inferred.length === 0;
 const elo = value => value.toLocaleString('en-US');
 const signed = n => n > 0 ? '+' + n : n < 0 ? '−' + (-n) : '0';
@@ -475,8 +477,8 @@ function refresh() {
       return n ? player.name + ' has ' + n + (n===1 ? ' such month.' : ' such months.') :
         player.name + ' has complete FIDE reports.';
     }).join(' ');
-    $('coverage').textContent = 'Provisional comparison · ' + count + ' player-months use games from The Week in Chess. ' +
-      note + ' Start in ' + labels[Math.max(...inferred)] + ' or later to use FIDE reports throughout.';
+    $('warning').textContent = 'Provisional comparison · ' + count + ' player-months use games from The Week in Chess. ' + note;
+    $('direct').textContent = 'Use only FIDE reports from ' + labels[directStart] + ' →';
   }
   $('start').value = start;
   $('player').value = who;
@@ -533,6 +535,12 @@ $('other').onchange = e => { other=+e.target.value; refresh(); save(); };
 $('swap').onclick = () => choose(other);
 $('month').onchange = e => { showMonth(+e.target.value); save(); };
 $('start').onchange = e => { start=+e.target.value; refresh(); save(); };
+$('direct').onclick = () => {
+  start=directStart;
+  if (date<start) date=last;
+  refresh(); save();
+  $('start').focus({preventScroll:true});
+};
 $('zero').onclick = () => { weight=0; refresh(); save(); };
 $('half').onclick = () => { weight=50; refresh(); save(); };
 for (const key of ['ratings','gaps','lead']) {

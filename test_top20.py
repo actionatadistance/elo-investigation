@@ -22,6 +22,7 @@ from counterfactual import (
 from extract_twic import selected
 from fetch_top20 import check_peers
 from top20 import (
+    FIDE_START,
     FIRST,
     LAST,
     REPLAY_START,
@@ -213,6 +214,42 @@ class CohortTests(unittest.TestCase):
                 self.assertEqual(sum(terms), row["gap"])
                 if weight == 1:
                     self.assertEqual(terms, [0, 0, 0])
+
+    def test_replay_from_individual_reports_only(self):
+        self.assertEqual(
+            FIDE_START,
+            max(g.period for gs in self.sample.values() for g in gs if g.twic_game),
+        )
+        direct = {
+            pid: [g for g in games if not g.twic_game and g.period > FIDE_START]
+            for pid, games in self.sample.items()
+        }
+        self.assertEqual(sum(map(len, direct.values())), 6265)
+        self.assertEqual(sum(bool(g.peer) for gs in direct.values() for g in gs), 1796)
+        inputs = (self.roster, direct, self.lists, FIDE_START, LAST)
+        normal = list(monthly(*inputs, 1))
+        self.assertEqual([r["gap"] for r in normal], [0] * 1320)
+        self.assertEqual(sum(r["game_source"] == "FIDE" for r in normal), 654)
+        checked = [{k: str(v) for k, v in r.items()} for r in monthly(*inputs)]
+        self.assertEqual(checked, list(rows("top20_fide_history.csv")))
+        data = build_data(FIDE_START, LAST, allow_restarts=False)
+        self.assertFalse(any(p["supplemented"] for p in data["players"]))
+        for filename, svg in (("fide", preview(data)), ("fide-gap", gap_chart(data))):
+            ElementTree.fromstring(svg)
+            self.assertEqual(
+                (ROOT / "figures" / (filename + ".svg")).read_text(encoding="utf-8"),
+                svg,
+            )
+        doc = (ROOT / "FIDE.md").read_text(encoding="utf-8")
+        for i, p in enumerate(self.roster):
+            half = data["runs"]["0"]["50"][i][-1]
+            simulated = data["runs"]["0"]["0"][i][-1]
+            self.assertIn(
+                f"| [{p.display}](https://ratings.fide.com/profile/{p.fide_id}/chart) | "
+                f"{len(direct[p.fide_id])} | {self.lists[p.fide_id][FIDE_START]:,} | "
+                f"{p.published:,} | {half:,} | {simulated:,} | {simulated - p.published:+d} |",
+                doc,
+            )
 
     def test_monthly_csv_and_tracker_agree(self):
         self.assertEqual(

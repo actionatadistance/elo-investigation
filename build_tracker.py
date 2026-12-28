@@ -8,6 +8,7 @@ from statistics import median
 
 from charts import BLUE, INK, MUTED, TEAL, label
 from top20 import (
+    FIDE_START,
     LAST,
     REPLAY_START,
     monthly,
@@ -51,7 +52,7 @@ def embed(html, dataset):
     return f"{before}{MARKER}\n{safe}\n</script>{after}"
 
 
-def build_data(start=REPLAY_START, end=LAST):
+def build_data(start=REPLAY_START, end=LAST, *, allow_restarts=True):
     roster = players()
     sample = results()
     lists = rating_lists()
@@ -76,7 +77,7 @@ def build_data(start=REPLAY_START, end=LAST):
                 "supplemented": supplemented[p.fide_id],
             }
         )
-    for i, first in enumerate(dates[:-1]):
+    for i, first in enumerate(dates[:-1] if allow_restarts else dates[:1]):
         games = period_games(sample, first, end)
         runs = {}
         for weight in (0, 0.5):
@@ -163,9 +164,7 @@ def preview(data):
         for k in range(5):
             j = round(k * (len(months) - 1) / 4)
             date = datetime.strptime(months[j], "%Y-%m")
-            label = date.strftime(
-                "%Y" if len(months) > 48 else "%b %y" if len(months) > 12 else "%b"
-            )
+            label = date.strftime("%b ’%y" if len(months) > 12 else "%b")
             text(round(x(j)), 151, label, 14, muted, False, "middle")
         for line, color, dash in (
             (sim, teal, ""),
@@ -282,6 +281,11 @@ def build(start=REPLAY_START, end=LAST):
     (ROOT / "figures" / "top20-gap.svg").write_text(gap_chart(data), encoding="utf-8")
     page = ROOT / "tracker.html"
     page.write_text(embed(page.read_text(encoding="utf-8"), data), encoding="utf-8")
+    direct = build_data(FIDE_START, LAST, allow_restarts=False)
+    if any(p["supplemented"] for p in direct["players"]):
+        raise ValueError("The short replay requires individual FIDE reports throughout")
+    (ROOT / "figures" / "fide.svg").write_text(preview(direct), encoding="utf-8")
+    (ROOT / "figures" / "fide-gap.svg").write_text(gap_chart(direct), encoding="utf-8")
 
 
 if __name__ == "__main__":

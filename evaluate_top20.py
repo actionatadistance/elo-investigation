@@ -10,6 +10,7 @@ from statistics import mean
 from counterfactual import as_of, expected_percent
 from forecast import fit
 from top20 import (
+    FIDE_START,
     FIRST,
     LAST,
     Result,
@@ -20,7 +21,7 @@ from top20 import (
     results,
 )
 
-SPLIT = "2021-07-01"
+SPLIT = FIDE_START
 WEIGHTS = {"published": 1, "half": 0.5, "ignore": 0}
 
 

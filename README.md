@@ -10,7 +10,7 @@ fixed. It starts at 2,844 and peaks at **3,031 in September 2022**.
 
 ## Follow the top 20 month by month
 
-[**See all 20 rating charts**](RATINGS.md) · [Download tracker and data (ZIP)](https://github.com/actionatadistance/elo-investigation/archive/refs/heads/main.zip) · [Monthly CSV](data/top20_history.csv)
+[**All 20 charts from 2016**](RATINGS.md) · [**FIDE reports only from July 2021**](FIDE.md) · [Download tracker and data (ZIP)](https://github.com/actionatadistance/elo-investigation/archive/refs/heads/main.zip) · [Monthly CSV](data/top20_history.csv)
 
 Unzip the download and open `tracker.html` in a browser. Choose a player
 and drag across the chart. The table follows the selected month. Switch
@@ -25,8 +25,10 @@ gains **44**. The long replay carries forward Carlsen's earlier advantage.
 
 **Coverage.** The published ratings and all of Carlsen's games are from
 FIDE. The early peer comparison is provisional. It uses tournament
-archives for 487 of the 1,350 active player-months. Choose **July 2021**
-or a later start to use individual FIDE reports throughout.
+archives for 487 of the 1,350 active player-months. In the
+[July 2021 replay](FIDE.md), all 6,265 player results come from
+individual FIDE reports. Carlsen gains **94** points and Caruana gains
+**95**. Carlsen's 12-point lead becomes 11.
 
 ![Carlsen’s gap over time alongside the other 19 players and their median](figures/top20-gap.svg)
 

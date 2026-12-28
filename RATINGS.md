@@ -27,6 +27,7 @@ Every player starts at their actual January 2016 rating. The lines cover
 from FIDE. For 487 early player-months we reconstructed games from
 tournament archives. Carlsen has complete FIDE reports. Starting the
 tracker in July 2021 or later gives an entirely FIDE-sourced comparison.
+[See all 20 charts and ratings using only FIDE reports](FIDE.md).
 
 ## Does Carlsen stand out?
 

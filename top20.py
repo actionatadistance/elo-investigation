@@ -13,6 +13,7 @@ from counterfactual import DATA, Game, as_of, event_change, event_rating, replay
 
 FIRST = "2016-01-01"
 REPLAY_START = FIRST
+FIDE_START = "2021-07-01"
 LAST = "2026-12-01"
 
 
