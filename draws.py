@@ -6,7 +6,9 @@ from typing import NamedTuple
 
 from compare import band_name, sample
 from forecast import band, draw_curve, split
-from paired_forecasts import meetings, paired_test
+from paired_forecasts import Meeting, meetings, paired_test
+
+GAP_RANGES = ((0, 49), (50, 99), (100, 199), (200, 299), (300, 400))
 
 
 def brier(probability, points):
@@ -58,40 +60,55 @@ class EliteLoss(NamedTuple):
     simulated: float
 
 
-def elite_split(games):
-    """Only train on results available in the January 2026 list."""
-    cutoff = "2026-01-01"
+class EliteForecast(NamedTuple):
+    game: Meeting
+    constant: float
+    published: float
+    simulated: float
+
+    def losses(self):
+        g = self.game
+        return EliteLoss(
+            g.event_id,
+            brier(self.constant, g.score_white),
+            brier(self.published, g.score_white),
+            brier(self.simulated, g.score_white),
+        )
+
+    @property
+    def advantage(self):
+        """Positive values mean the published gap predicted this outcome better."""
+        loss = self.losses()
+        return loss.simulated - loss.published
+
+
+def elite_split(games, year=2026):
+    """Use only reports available on January 1 to forecast events that year."""
+    cutoff = f"{year}-01-01"
     return (
         [g for g in games if g.period <= cutoff],
-        [g for g in games if g.event_start >= cutoff],
+        [g for g in games if g.event_start.startswith(f"{year}-")],
     )
 
 
-def elite_losses(training, test):
-    def published(g):
-        return abs(g.published_white - g.published_black) / 100
-
-    def simulated(g):
-        return abs(g.simulated_white - g.simulated_black) / 100
-
+def elite_forecasts(training, test):
     base = mean(g.score_white == 0.5 for g in training)
-    pub = draw_curve((published(g), g.score_white) for g in training)
-    sim = draw_curve((simulated(g), g.score_white) for g in training)
+    pub = draw_curve((g.published_gap / 100, g.score_white) for g in training)
+    sim = draw_curve((g.simulated_gap / 100, g.score_white) for g in training)
     return [
-        EliteLoss(
-            g.event_id,
-            brier(base, g.score_white),
-            brier(pub(published(g)), g.score_white),
-            brier(sim(simulated(g)), g.score_white),
-        )
+        EliteForecast(g, base, pub(g.published_gap / 100), sim(g.simulated_gap / 100))
         for g in test
     ]
+
+
+def elite_losses(training, test):
+    return [f.losses() for f in elite_forecasts(training, test)]
 
 
 def show_rates(gap_scores):
     pairs = list(gap_scores)
     print(f"{sum(y == 0.5 for _, y in pairs):,} draws in {len(pairs):,} games")
-    for lo, hi in [(0, 49), (50, 99), (100, 199), (200, 299), (300, 400)]:
+    for lo, hi in GAP_RANGES:
         outcomes = [y for gap, y in pairs if lo <= gap <= hi]
         if outcomes:
             draws = outcomes.count(0.5)
@@ -144,17 +161,13 @@ def main():
 
     games = list(meetings())
     print("\nTop 20, observed in all years by published gap")
-    show_rates(
-        (abs(g.published_white - g.published_black), g.score_white) for g in games
-    )
+    show_rates((g.published_gap, g.score_white) for g in games)
     training, test = elite_split(games)
     print(
         f"\nTop 20, {len(training)} training games, {mean(g.score_white == 0.5 for g in training):.2%} drawn"
     )
     print("Observed in 2026")
-    show_rates(
-        (abs(g.published_white - g.published_black), g.score_white) for g in test
-    )
+    show_rates((g.published_gap, g.score_white) for g in test)
     report(
         elite_losses(training, test),
         [

@@ -67,6 +67,9 @@ Across 72,007 later tournament games, using both rating level and gap
 reduced draw-probability error by **4.3%** compared with the historical
 draw rate. Among 226 later games between the top 20, neither published
 nor simulated gaps beat that group's historical draw rate.
+The [game-by-game breakdown](DRAW_BREAKDOWN.md) shows where published
+gaps beat simulated gaps in 2026 and how that comparison changed over
+five years.
 
 ## Does the same pattern show up for other players?
 
@@ -206,6 +209,7 @@ python3 compare.py --resamples 2000      # Reweight whole broadcasts
 python3 compare.py --source online       # Separate online Glicko-2 sample
 python3 forecast.py                      # Predict points in 2026
 python3 draws.py                         # Predict the chance of a draw in 2026
+python3 draw_breakdown.py                # Compare draw forecasts by player, gap and year
 python3 top20.py                         # Published vs simulated for each player
 python3 top20.py --history --player Caruana
 python3 top20.py --history --draw-weight 0.5

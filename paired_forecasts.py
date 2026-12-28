@@ -34,6 +34,14 @@ class Meeting:
     def pair(self):
         return tuple(sorted((self.white_id, self.black_id)))
 
+    @property
+    def published_gap(self):
+        return abs(self.published_white - self.published_black)
+
+    @property
+    def simulated_gap(self):
+        return abs(self.simulated_white - self.simulated_black)
+
 
 def meetings():
     """Take the two independently replayed ratings at the opening of each event."""

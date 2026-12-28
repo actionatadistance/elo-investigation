@@ -118,6 +118,10 @@ The [earlier p = 0.00058](SIGNIFICANCE.md) measured which set of ratings
 predicted **points** better in all 898 games. It used a different target
 and more games.
 
+The [breakdown by game, player and year](DRAW_BREAKDOWN.md) locates the
+small 2026 advantage in 46 games where the simulation narrowed an already
+small gap. Both models estimated too many draws in that group.
+
 ## Reproduce and interpret the tests
 
 Run `python3 draws.py` with Python 3.10 or newer. It uses the bundled

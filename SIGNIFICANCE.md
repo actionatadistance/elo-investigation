@@ -51,6 +51,8 @@ On a drawn game, whichever forecast is closer to ½ will score better.
 On decisive games the 95% interval for the difference spans −0.00252 to
 +0.00502. These last two rows separate games by the outcome *after*
 play. Neither model knew in advance whether a game would be decisive.
+Carlsen or Caruana played in 168 of those 592 draws. Their games
+accounted for [66.2% of the saving on draws](DRAW_BREAKDOWN.md#two-other-comparisons).
 For a separate test of how well the ratings predict **which games end
 in draws**, see [the draw forecasts](DRAWS.md#what-about-the-top-20).
 
