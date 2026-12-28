@@ -13,6 +13,10 @@ effect on the rating. The wins and losses stay the same. Each player
 faces the opponent's historical rating, including when both players
 appear below. The simulations are separate experiments.
 
+We also [tested both players' simulated ratings against the actual game
+scores](SIGNIFICANCE.md). The comparison uses all 898 games between
+members of this group and counts each game once.
+
 ![Carlsen’s rating difference and the median difference for his 19 peers since July 2021](figures/fide-gap.svg)
 
 ## Follow Carlsen and Caruana

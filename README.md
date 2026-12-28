@@ -42,8 +42,14 @@ tell us what his drawn games would have become under different rules.
 
 In a [test on 6,030 later player results](RATINGS.md#which-rating-predicted-later-results-better),
 the published rating predicted game scores more accurately than the
-no-draw replay for **19 of the 20 players**. Predicting who wins when
-there is a winner calls for a different calculation.
+no-draw replay for **19 of the 20 players**. That test kept each
+opponent's published rating fixed.
+
+For [898 games between the 20 players](SIGNIFICANCE.md), we could use
+simulated ratings on **both** sides. Published ratings gave **2.67% lower
+mean squared error**. The two-sided p-value is **0.00058** when grouping
+games by FIDE event. The result is less certain when varying the roster.
+The 592 draws account for 82% of the observed error reduction.
 
 [Carlsen against the December 2026 top 20](TOP20.md) covers 207 meetings
 with the other members of that list, including a 7–31–1 record against
@@ -191,6 +197,8 @@ python3 top20.py --history --player Caruana
 python3 top20.py --history --draw-weight 0.5
 python3 top20.py --effects               # Break down each player's rating gap
 python3 evaluate_top20.py                # Test the ratings on later games
+python3 paired_forecasts.py              # Compare published and simulated pairs
+python3 paired_forecasts.py --flips 1000000  # Swap model labels by event
 python3 build_tracker.py                 # Refresh tracker.html and the chart grid
 python3 charts.py                        # Refresh the Carlsen and comparison figures
 python3 -m unittest -v

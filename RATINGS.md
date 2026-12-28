@@ -126,6 +126,10 @@ comes from carrying the earlier results forward.
 
 ## Which rating predicted later results better?
 
+Here the opponent always keeps their published rating. The
+[paired comparison and p-values](SIGNIFICANCE.md) cover the 898 games
+where both players have simulated ratings.
+
 For **19 of the 20 players**, using the published rating in the FIDE
 table gave smaller errors on game scores than using the no-draw rating.
 On decisive games alone, the no-draw rating beat that same benchmark
