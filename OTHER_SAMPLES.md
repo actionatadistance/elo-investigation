@@ -137,9 +137,33 @@ also helps, with a difference of 0.00402 (0.00372 to 0.00432). Among
 the 1,116 high-rated pairings, the published advantage is only 0.00028
 (−0.00079 to +0.00136). The evidence there is inconclusive.
 
+### All scores or decisive games?
+
+The **5.62%** reduction in mean squared error covers **all 57,189
+games**, with a draw worth half a point. Keep the ratings and expected
+points fixed and split the results after play. Draws account for 66%
+of the total reduction in squared error. Published Elo also does better
+on decisive games alone, with **2.24% lower error**. This reverses the
+decisive-game result from fitting the same games used in the replay.
+
+| Later results, both frozen | Games | Published MSE | Count draws MSE | Ignore draws MSE | p, published vs ignoring |
+|:--|--:|--:|--:|--:|--:|
+| Drawn | 23,095 | **0.035733** | 0.039931 | 0.047768 | <0.001 |
+| Decisive | 34,094 | **0.182952** | 0.185701 | 0.187138 | <0.001 |
+| Both 2600+ with 20+ prior games, drawn | 711 | 0.006668 | **0.006069** | 0.006446 | 0.47 |
+| Both 2600+ with 20+ prior games, decisive | 405 | **0.237465** | 0.239148 | 0.238639 | 0.44 |
+
+For a simple winner pick, choose the side with higher expected points
+and award half credit when expectations are equal. On the 34,094 decisive
+games, published ratings picked the winner **73.70%** of the time versus
+**72.23%** ignoring draws. This check uses the original forecasts without
+fitting a separate model for who wins given a decisive result.
+
+### Predicting a draw itself
+
 **Draw probability** scores a draw as 1 and either win as 0. Fit separate
 [logistic curves](DRAWS.md) on 2024–25 opening gaps for each method, then
-substitute its frozen ratings. The table uses absolute gap and the lower
+substitute its frozen ratings. The Brier scores above use absolute gap and the lower
 player's rating band on each scale, extending the bottom band below 2000.
 Gap alone favors published in the elite subset, but all three gap-only
 Brier scores there exceed the 0.25 from predicting 50% every time.

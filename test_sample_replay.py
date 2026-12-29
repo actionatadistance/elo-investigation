@@ -8,7 +8,7 @@ from unittest.mock import patch
 from compare import Game
 from counterfactual import DATA, event_expectations, expected_percent, rows
 from extract_replays import checked, online
-from sample_checks import check, comparisons, features, segments
+from sample_checks import check, comparisons, features, result_losses, segments
 from sample_replay import (
     Match,
     Player,
@@ -122,6 +122,19 @@ class Replays(unittest.TestCase):
         self.assertEqual(row[:9], ["broadcasts", "all", 2, 1, 0, 2, 1, 1, 1])
         self.assertEqual(row[9:11], ["194.000", "200.000"])
         self.assertAlmostEqual(float(row[11]), (expected_percent(194) / 100 - 0.5) ** 2)
+
+    def test_later_outcomes_reuse_point_errors_and_split_tied_picks(self):
+        key = (11, (1, 2))
+        forecasts = (64, 50, 42)
+        drawn = dict(result_losses(key, forecasts, 0.5))
+        self.assertEqual(set(drawn), {"points_mse", "drawn_points_mse"})
+        self.assertIs(drawn["points_mse"], drawn["drawn_points_mse"])
+        self.assertAlmostEqual(drawn["points_mse"].published, 0.14**2)
+        for score, expected in ((1, (0, 0.5, 1)), (0, (1, 0.5, 0))):
+            decision = dict(result_losses(key, forecasts, score))
+            self.assertNotIn("drawn_points_mse", decision)
+            self.assertIs(decision["points_mse"], decision["decisive_points_mse"])
+            self.assertEqual(decision["decisive_winner_error"][2:], expected)
 
     def test_draw_models_score_a_draw_as_one_and_leave_inference_blank(self):
         games = [game(2200, 0.5)]

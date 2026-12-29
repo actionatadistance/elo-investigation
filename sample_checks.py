@@ -97,6 +97,20 @@ def summarize(losses, later):
     return result
 
 
+def result_losses(key, estimates, score):
+    """Split identical forecasts after scoring. Equal expected points split the pick."""
+    points = Loss(*key, *((p / 100 - score) ** 2 for p in estimates))
+    yield "points_mse", points
+    if score == 0.5:
+        yield "drawn_points_mse", points
+    else:
+        yield "decisive_points_mse", points
+        errors = [
+            0.5 if p == 50 else float((p > 50) != (score == 1)) for p in estimates
+        ]
+        yield "decisive_winner_error", Loss(*key, *errors)
+
+
 def check(matches, paths, both, models, *, later):
     values = defaultdict(list)
     for players, m, xs, estimates, score in comparisons(matches, paths, both):
@@ -115,9 +129,9 @@ def check(matches, paths, both, models, *, later):
             for name in groups:
                 values[name, metric].append(draw)
         if later:
-            points = Loss(*key, *((p / 100 - score) ** 2 for p in estimates))
-            for name in groups:
-                values[name, "points_mse"].append(points)
+            for metric, loss in result_losses(key, estimates, score):
+                for name in groups:
+                    values[name, metric].append(loss)
     for (group, target), data in sorted(values.items()):
         yield [
             "2026" if later else "session",

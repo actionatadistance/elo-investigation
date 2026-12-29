@@ -199,7 +199,10 @@ original sample. The original five columns and game order are unchanged.
   published ratings. Gaps and errors use games with both players in the group.
 * [sample_checks.csv](sample_checks.csv) reports draw probabilities and the
   separate test using only earlier ratings. `draw_brier` uses the absolute
-  gap and `level_draw_brier` adds the lower rating's band. Positive loss
+  gap and `level_draw_brier` adds the lower rating's band. `points_mse`
+  includes all scores. `drawn_points_mse` and `decisive_points_mse` split
+  the same forecasts by outcome. `decisive_winner_error` gives a wrong
+  pick 1, a correct pick 0 and equal expected scores 0.5. Positive loss
   differences favor the model compared with ignoring draws. The intervals
   and `p` columns group by broadcast. `player_p` omits one player at a time.
 * [broadcasts_top20.csv](broadcasts_top20.csv) compares each original
