@@ -87,6 +87,12 @@ the average gap grew by just 1.2 points. Across the entire field,
 counting draws reduced error by 2.44% when we used both players' final
 ratings to score every game.
 
+In a [test with two separate rating pools](POOL_REPLAY.md), each player
+faced the opponent's rating from the same simulation. Counting draws
+reduced error on the probability of winning a decisive game by **1.26%**
+across 34,094 later decisions. The evidence was inconclusive for the
+405 decisions between established 2600+ players.
+
 We checked [197,442 long games](data/broadcasts.csv.gz) from
 [Lichess tournament broadcasts](https://database.lichess.org/#broadcasts).
 Both players had to match a [FIDE standard rating list](https://ratings.fide.com/download.phtml).
@@ -234,6 +240,7 @@ python3 final_ratings.py --peers         # Freeze both players in top-20 pairing
 python3 sample_replay.py                 # Rescore both Lichess samples
 python3 sample_shifts.py                 # Compare the two replays on identical games
 python3 sample_checks.py                 # Check draw probabilities and later games
+python3 pool_replay.py                   # Update both players inside each rating pool
 python3 paired_forecasts.py              # Compare published and simulated pairs
 python3 paired_forecasts.py --flips 1000000  # Swap model labels by event
 python3 build_tracker.py                 # Refresh tracker.html and the chart grid

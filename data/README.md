@@ -219,3 +219,25 @@ only already cached files.
 uv run --with zstandard==0.23.0 python extract_replays.py broadcasts --download
 uv run --with zstandard==0.23.0 python extract_replays.py online --download
 ```
+
+### Rating pool comparison
+
+[pool_replay.csv](pool_replay.csv) compares [joint updates](../POOL_REPLAY.md)
+under four rules. Both sides always use the same simulation.
+
+* `listed` uses each player's first observed rating and monthly K. `entry`
+  keeps the first K throughout. `constant` uses K = 20 for everyone.
+  `equal` also sets every starting rating to 2300. All retain the monthly
+  K limit. Elite status always uses the original first rating.
+* `training` rescores the 2024–25 sample. `later` is the original 2026
+  paired test. `later_2600` restricts both players to 2600+ with at least
+  20 earlier games each. `later_wide` removes the published gap cutoff
+  and January rating requirement.
+* The raw point and winner metrics match [sample_checks.csv](sample_checks.csv).
+  `calibrated_points_mse` scores expected points on all games.
+  `decisive_win_brier` scores the probability of a White win on decisive
+  games. Both calibrated metrics learn separate curves for each pool
+  using 2025 outcomes and ratings frozen after 2024.
+* Positive `ignoring_minus_counting` values favor counting draws. The
+  95% intervals and `broadcast_p` use broadcast groups. `player_p` is
+  a delete-one-player jackknife. The training rows omit inference.

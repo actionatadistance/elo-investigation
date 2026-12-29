@@ -137,6 +137,12 @@ also helps, with a difference of 0.00402 (0.00372 to 0.00432). Among
 the 1,116 high-rated pairings, the published advantage is only 0.00028
 (−0.00079 to +0.00136). The evidence there is inconclusive.
 
+The 5.62% comparison mixes schedule coverage and draw treatment. The
+[two-pool test](POOL_REPLAY.md) gives both simulations the same games
+and updates both sides against opponents within their own pool. Counting
+draws gives 3.26% lower point error with the standard table and 1.08%
+lower error when we calibrate each rating scale separately.
+
 ### All scores or decisive games?
 
 The **5.62%** reduction in mean squared error covers **all 57,189
