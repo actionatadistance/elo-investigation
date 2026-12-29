@@ -4,6 +4,10 @@ Across **40,406 tournament games** with a 75–124 point gap, favorites won
 15,704, drew 17,737 and lost 6,965. That is 69.3% of the decisive games
 and 60.8% of all points. The mix changes substantially by playing level.
 
+The [final Elo test](OTHER_SAMPLES.md) links repeat players across the
+full 197,442 games, replays their ratings with and without draws, then
+scores every game at the resulting final ratings.
+
 ## Holding the gap and color constant
 
 The table gives **raw game counts** and **adjusted percentages**. Within

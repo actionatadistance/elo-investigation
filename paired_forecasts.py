@@ -89,15 +89,20 @@ def two_sided_t(t, df):
     # With x = sqrt(df) * cot(theta), the tail is proportional to the
     # integral of sin(theta) ** (df - 1) from zero to atan2(sqrt(df), |t|).
     # Integrate the small tail directly to avoid subtraction from one.
-    n = 2048
-    step = math.atan2(math.sqrt(df), abs(t)) / n
+    # With thousands of clusters the integrand can peak sharply at the
+    # upper limit. Use theta = upper * (1 - u**2) for finer steps there.
+    n = 4096
+    upper = math.atan2(math.sqrt(df), abs(t))
     area = (
         math.fsum(
-            (1 if i in (0, n) else 4 if i % 2 else 2) * math.sin(i * step) ** (df - 1)
+            (1 if i in (0, n) else 4 if i % 2 else 2)
+            * i
+            * math.sin(upper * (1 - (i / n) ** 2)) ** (df - 1)
             for i in range(n + 1)
         )
-        * step
-        / 3
+        * 2
+        * upper
+        / (3 * n**2)
     )
     total = (
         math.sqrt(math.pi)
@@ -132,9 +137,16 @@ class Estimate:
 
 def leave_out_players(games, values):
     """Drop every game of each player in turn, keeping pre-event forecasts fixed."""
-    observations = list(zip(games, values, strict=True))
-    ids = {p for g, _ in observations for p in g.pair}
-    return [mean(v for g, v in observations if p not in g.pair) for p in sorted(ids)]
+    # A separate pass per player becomes expensive on the broadcast sample.
+    omitted = defaultdict(list)
+    for g, value in zip(games, values, strict=True):
+        for p in g.pair:
+            omitted[p].append(value)
+    total = math.fsum(values)
+    return [
+        (total - math.fsum(v)) / (len(values) - len(v))
+        for _, v in sorted(omitted.items())
+    ]
 
 
 def cluster_se(games, values, group):

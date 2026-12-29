@@ -89,6 +89,12 @@ class PairedForecastTests(unittest.TestCase):
             )
         self.assertAlmostEqual(critical_95(19), 2.0930240544, places=8)
 
+    def test_many_clusters_and_small_tail(self):
+        # Cross-check against 2 * scipy.stats.t.sf(21, 15000).
+        self.assertAlmostEqual(
+            two_sided_t(21, 15000) / 1.59881093460105e-96, 1, places=7
+        )
+
     def test_clustered_results(self):
         # Reference values from intercept-only OLS in statsmodels with cluster
         # correction, t reference, and a separate fit for each set of groups.

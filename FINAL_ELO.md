@@ -7,6 +7,10 @@ hindsight. **No ratings change during this second pass.**
 
 [Download the offline tracker (ZIP)](https://github.com/actionatadistance/elo-investigation/archive/refs/heads/main.zip) · [Results by player](data/final_ratings.csv) · [Calculation](final_ratings.py)
 
+The [same test on 197,442 tournament games](OTHER_SAMPLES.md) compares
+two replays on identical schedules. It also shows why the incomplete
+broadcast sample changes the verdict for Carlsen.
+
 Open `tracker.html` and select **Final Elo test**. Choose the player,
 starting list and end month. Switch between all games, draws and decisive
 games without changing either final rating. **Download test games** gives

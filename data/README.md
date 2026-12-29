@@ -166,3 +166,53 @@ reproduction of [broadcasts.csv.gz](broadcasts.csv.gz) and
 [online.csv.gz](online.csv.gz). The broadcast sample uses
 [Lichess broadcasts](https://database.lichess.org/#broadcasts) by Lichess
 and contributors, adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+### Linking repeat players
+
+The [frozen rating study](../OTHER_SAMPLES.md) adds two gzip CSVs to each
+original sample. The original five columns and game order are unchanged.
+
+* `broadcasts_links.csv.gz` and `online_links.csv.gz` have one row per game
+  in the same order as the corresponding original CSV. `white` and `black`
+  are local player numbers, assigned on first appearance from FIDE ID or
+  case-insensitive Lichess username. The two number systems are separate.
+  `period` gives the matching list month in broadcasts and chronological
+  rank by UTC date and time online. The last two columns give each player's
+  listed K in the matched month, or the fixed K of 10 for the online proxy.
+* `broadcasts_players.csv.gz` and `online_players.csv.gz` use those local
+  numbers in `player`. The broadcast file gives the December 2026 and
+  January 2026 FIDE standard ratings, summed FIDE game counts for the
+  February 2024 through December 2026 lists and, for the 20 roster members,
+  their rank in [top20.csv](top20.csv). The online file gives the last
+  sampled game's displayed rating plus its signed rating change. If that
+  change is missing, the endpoint stays blank. No usernames are stored.
+* [sample_ratings.csv](sample_ratings.csv) compares points with all models
+  available. `one` freezes the player and uses each historical opponent,
+  while `both` freezes both players and counts the game once. Both players
+  must meet any filter in paired comparisons. `event` is the baseline using
+  the original ratings for that game. `published`, `counting` and
+  `ignoring` use final ratings. Player win counts compare published with
+  ignoring draws and apply only to the one-player test.
+* [sample_shifts.csv](sample_shifts.csv) compares the two replays even if
+  a closing FIDE or platform rating is missing. `median_elo_change` measures
+  ignoring minus counting draws. Draw counts are by player at the event's
+  published ratings. Gaps and errors use games with both players in the group.
+* [sample_checks.csv](sample_checks.csv) reports draw probabilities and the
+  separate test using only earlier ratings. `draw_brier` uses the absolute
+  gap and `level_draw_brier` adds the lower rating's band. Positive loss
+  differences favor the model compared with ignoring draws. The intervals
+  and `p` columns group by broadcast. `player_p` omits one player at a time.
+* [broadcasts_top20.csv](broadcasts_top20.csv) compares each original
+  roster member's observed and expected points in the tournament sample.
+
+The raw rebuild uses the [original manifest](archives.csv) plus the
+[December 2026 standard list](https://ratings.fide.com/download/standard_dec26frl.zip),
+whose size and SHA-256 are in [extract_replays.py](../extract_replays.py).
+The extractor verifies the raw files and checks every game and group number
+against the original CSV before writing links. Omit `--download` to use
+only already cached files.
+
+```sh
+uv run --with zstandard==0.23.0 python extract_replays.py broadcasts --download
+uv run --with zstandard==0.23.0 python extract_replays.py online --download
+```

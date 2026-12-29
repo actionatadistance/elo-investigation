@@ -79,6 +79,14 @@ five years.
 
 ## Does the same pattern show up for other players?
 
+In a [replay of the wider tournament field](OTHER_SAMPLES.md), **all 166
+players who started at 2600+ and played at least 20 games** finished higher
+when draws were ignored. The median gain was 43 Elo compared with counting
+draws on the same schedule. In their 4,208 meetings with one another,
+the average gap grew by just 1.2 points. Across the entire field,
+counting draws reduced error by 2.44% when we used both players' final
+ratings to score every game.
+
 We checked [197,442 long games](data/broadcasts.csv.gz) from
 [Lichess tournament broadcasts](https://database.lichess.org/#broadcasts).
 Both players had to match a [FIDE standard rating list](https://ratings.fide.com/download.phtml).
@@ -223,6 +231,9 @@ python3 top20.py --effects               # Break down each player's rating gap
 python3 evaluate_top20.py                # Test the ratings on later games
 python3 final_ratings.py                 # Apply the last ratings to the whole replay
 python3 final_ratings.py --peers         # Freeze both players in top-20 pairings
+python3 sample_replay.py                 # Rescore both Lichess samples
+python3 sample_shifts.py                 # Compare the two replays on identical games
+python3 sample_checks.py                 # Check draw probabilities and later games
 python3 paired_forecasts.py              # Compare published and simulated pairs
 python3 paired_forecasts.py --flips 1000000  # Swap model labels by event
 python3 build_tracker.py                 # Refresh tracker.html and the chart grid

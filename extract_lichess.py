@@ -26,12 +26,17 @@ TAGS = {
         "Event",
         "Date",
         "UTCDate",
+        "UTCTime",
         "Result",
         "Variant",
         "SetUp",
         "FEN",
         "WhiteElo",
         "BlackElo",
+        "White",
+        "Black",
+        "WhiteRatingDiff",
+        "BlackRatingDiff",
         "WhiteFideId",
         "BlackFideId",
         "WhiteTitle",
@@ -211,7 +216,7 @@ def signature(moves):
     return hashlib.blake2b(b" ".join(plain.split()[:-1]), digest_size=16).digest()
 
 
-def broadcast_games(records, counts):
+def broadcast_games(records, counts, *, linked=False):
     ratings = {
         r["month"]: fide_ratings(RAW / "fide" / r["file"])
         for r in records
@@ -263,7 +268,13 @@ def broadcast_games(records, counts):
                 continue
             seen.add(key)
             counts["unique"] += 1
-            yield played.isoformat()[:7], g[b"BroadcastName"], *elo, SCORE[g[b"Result"]]
+            row = (
+                played.isoformat()[:7],
+                g[b"BroadcastName"],
+                *elo,
+                SCORE[g[b"Result"]],
+            )
+            yield (row, ids, verified) if linked else row
 
 
 def online_classical(g):
@@ -271,7 +282,7 @@ def online_classical(g):
     return tc is not None and int(tc[1]) + 40 * int(tc[2]) >= 1500
 
 
-def online_games(records, counts):
+def online_games(records, counts, *, linked=False):
     for r in records:
         if r["source"] != "online":
             continue
@@ -296,12 +307,12 @@ def online_games(records, counts):
             ):
                 continue
             counts["played"] += 1
-            yield r["month"], None, *elo, SCORE[g[b"Result"]]
+            row = (r["month"], None, *elo, SCORE[g[b"Result"]])
+            yield (row, g) if linked else row
 
 
-def write_sample(path, sample):
-    """Store scores and ratings only. Number broadcasts by first appearance."""
-    groups = {}
+def write_csv(path, fields, records):
+    """Write a reproducible gzip file without embedding a filename or timestamp."""
     temp = path.with_suffix(".tmp")
     with (
         temp.open("wb") as raw,
@@ -309,15 +320,25 @@ def write_sample(path, sample):
         io.TextIOWrapper(compressed, encoding="ascii", newline="") as f,
     ):
         writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(
-            ("month", "broadcast", "white_rating", "black_rating", "white_score")
-        )
-        for month, label, white, black, score in sample:
-            group = (
-                groups.setdefault(label, len(groups) + 1) if label is not None else ""
-            )
-            writer.writerow((month, group, white, black, score))
+        writer.writerow(fields)
+        writer.writerows(records)
     temp.replace(path)
+
+
+def numbered(row, groups):
+    month, label, white, black, score = row
+    group = groups.setdefault(label, len(groups) + 1) if label is not None else ""
+    return month, group, white, black, score
+
+
+def write_sample(path, sample):
+    """Store scores and ratings only. Number broadcasts by first appearance."""
+    groups = {}
+    write_csv(
+        path,
+        ("month", "broadcast", "white_rating", "black_rating", "white_score"),
+        (numbered(row, groups) for row in sample),
+    )
 
 
 def main():
