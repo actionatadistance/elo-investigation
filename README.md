@@ -256,3 +256,10 @@ the larger samples.
 
 The broadcast comparison uses adapted [Lichess broadcast data](https://database.lichess.org/#broadcasts)
 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## A separate chess variant
+
+In [Either Side](either-side/), a draw sends the players backward through
+their game. They vote on where to resume, may swap colors, and must try a
+new move. The [one-page rules](either-side/either-side.pdf) illustrate a
+rook ending you can play through.
